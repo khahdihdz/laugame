@@ -15,7 +15,7 @@ export default function GameCard({ game }: { game: Game }) {
   if (game.offline) badges.push("Offline");
 
   return (
-    <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-sm">
+    <article className="flex h-full w-full min-w-0 flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-sm">
       <Link href={`/game/${game.slug}`} className="relative block aspect-video bg-surface2" aria-label={`Xem chi tiết ${game.name}`}>
         <Image
           src={game.banner}
@@ -46,7 +46,7 @@ export default function GameCard({ game }: { game: Game }) {
           </ul>
         )}
 
-        <dl className="grid grid-cols-2 gap-x-3 gap-y-1 text-xs text-muted">
+        <dl className="grid grid-cols-2 gap-x-3 gap-y-1 text-xs text-muted [&>div]:min-w-0 [&>div]:[overflow-wrap:anywhere]">
           <div>Phiên bản <span className="font-semibold text-ink">{game.version}</span></div>
           <div>Dung lượng <span className="font-semibold text-ink">{formatSize(game.fileSizeBytes)}</span></div>
           <div>Android <span className="font-semibold text-ink">{game.minAndroid}+</span></div>

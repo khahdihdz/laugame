@@ -25,7 +25,7 @@ export default function GuidePage() {
 
       <nav aria-label="Mục lục" className="mt-6 rounded-2xl border border-line bg-surface p-5">
         <h2 className="font-extrabold">Mục lục</h2>
-        <ul className="mt-2 grid gap-1 text-sm">
+        <ul className="mt-2 grid grid-cols-1 gap-1 text-sm">
           {TOC.map(([href, label]) => (
             <li key={href}>
               <a href={href} className="flex min-h-11 items-center font-semibold text-accent underline">{label}</a>

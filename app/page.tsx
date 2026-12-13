@@ -63,7 +63,7 @@ export default function HomePage() {
 
           <dl className="mx-auto mt-8 grid max-w-xl grid-cols-3 gap-3">
             {stats.map((s) => (
-              <div key={s.label} className="rounded-2xl border border-line bg-bg px-2 py-4">
+              <div key={s.label} className="min-w-0 rounded-2xl border border-line bg-bg px-2 py-4">
                 <dt className="order-2 mt-1 block text-xs text-muted">{s.label}</dt>
                 <dd className="text-2xl font-black">{s.value}</dd>
               </div>
@@ -76,7 +76,7 @@ export default function HomePage() {
       </section>
 
       <Section id="noi-bat" title="Game nổi bật" description="Những món được chọn đưa lên đầu nồi.">
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {featured.map((game) => (
             <GameCard key={game.slug} game={game} />
           ))}
@@ -84,7 +84,7 @@ export default function HomePage() {
       </Section>
 
       <Section id="moi-cap-nhat" title="Mới cập nhật" description="Sắp xếp theo ngày cập nhật phiên bản mới nhất.">
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {recentlyUpdated.map((game) => (
             <GameCard key={game.slug} game={game} />
           ))}
@@ -96,12 +96,12 @@ export default function HomePage() {
         title="Game hot"
         description="Xếp theo lượt tải ghi nhận trong dữ liệu của web (hiện là số liệu mẫu)."
       >
-        <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <ol className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {hot.map((game, i) => (
-            <li key={game.slug} className="relative">
+            <li key={game.slug} className="relative min-w-0">
               <span
                 aria-hidden="true"
-                className="absolute -left-1 -top-2 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-accent2 text-sm font-black text-white"
+                className="absolute left-2 -top-2 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-accent2 text-sm font-black text-white"
               >
                 {i + 1}
               </span>
@@ -117,7 +117,7 @@ export default function HomePage() {
             <Link
               key={cat.slug}
               href={`/the-loai/${cat.slug}`}
-              className="rounded-2xl border border-line bg-surface p-4 hover:bg-surface2"
+              className="min-w-0 rounded-2xl border border-line bg-surface p-4 hover:bg-surface2"
             >
               <span className="font-bold">{cat.name}</span>
               <span className="mt-1 block text-xs text-muted">{cat.description}</span>

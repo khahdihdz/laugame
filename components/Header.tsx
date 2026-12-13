@@ -40,9 +40,9 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-bg/95 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3">
-        <Link href="/" className="flex min-h-11 items-center gap-2 font-extrabold text-lg" aria-label={`${SITE_NAME} — về trang chủ`}>
+        <Link href="/" className="flex min-h-11 min-w-0 shrink items-center gap-2 font-extrabold text-lg" aria-label={`${SITE_NAME} — về trang chủ`}>
           <Image src="/icon.svg" alt="" width={36} height={36} className="rounded-lg" />
-          <span>{SITE_NAME}</span>
+          <span className="truncate">{SITE_NAME}</span>
         </Link>
 
         <nav className="ml-2 hidden items-center gap-1 lg:flex" aria-label="Điều hướng chính">
@@ -101,7 +101,7 @@ export default function Header() {
               Tìm
             </button>
           </form>
-          <nav className="grid gap-1" aria-label="Điều hướng trên điện thoại">
+          <nav className="grid grid-cols-1 gap-1" aria-label="Điều hướng trên điện thoại">
             {NAV.map((item) => (
               <Link
                 key={item.href}

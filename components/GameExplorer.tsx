@@ -94,8 +94,8 @@ export default function GameExplorer({
   return (
     <div>
       <div className="rounded-2xl border border-line bg-surface p-4">
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="sm:col-span-2">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="min-w-0 sm:col-span-2">
             <label className={labelClass} htmlFor="explorer-q">Từ khóa</label>
             <input
               id="explorer-q"
@@ -191,7 +191,7 @@ export default function GameExplorer({
           </button>
         </div>
       ) : (
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {results.map((game) => (
             <GameCard key={game.slug} game={game} />
           ))}

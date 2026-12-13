@@ -8,7 +8,7 @@ export default function Gallery({ screenshots, gameName }: { screenshots: string
 
   return (
     <div>
-      <div className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0">
+      <div className="no-scrollbar flex max-w-full snap-x snap-mandatory gap-3 overflow-x-auto pb-2">
         {screenshots.map((src, i) => (
           <button
             key={src}

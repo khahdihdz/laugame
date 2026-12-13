@@ -46,6 +46,19 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Chặn cuộn ngang toàn trang (lớp bảo vệ cuối; nguyên nhân tràn đã sửa ở từng component).
+   Dùng clip thay vì hidden để header sticky vẫn hoạt động. */
+html,
+body {
+  overflow-x: clip;
+}
+
+img,
+video,
+svg {
+  max-width: 100%;
+}
+
 body {
   background: var(--bg);
   color: var(--ink);

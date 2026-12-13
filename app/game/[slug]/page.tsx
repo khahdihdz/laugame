@@ -137,7 +137,7 @@ export default async function GameDetailPage({
       <div className="mt-6 flex flex-wrap items-start gap-4">
         <Image src={game.icon} alt="" width={84} height={84} className="rounded-2xl border border-line" />
         <div className="min-w-0 flex-1">
-          <h1 className="text-3xl font-black leading-tight">{game.name}</h1>
+          <h1 className="text-3xl font-black leading-tight [overflow-wrap:anywhere]">{game.name}</h1>
           <p className="mt-1 text-muted">
             {game.developer} · {game.categories.map(categoryName).join(" · ")}
           </p>
@@ -157,7 +157,7 @@ export default async function GameDetailPage({
           Phiên bản {game.version} · {formatSize(game.fileSizeBytes)} · {game.fileType} · Android {game.minAndroid} trở lên.
           Link tải hiện là link mẫu, sẽ thay bằng link thật khi đăng game chính thức.
         </p>
-        <div className="mt-4 grid gap-3 sm:grid-cols-2">
+        <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
           {game.downloadLinks.map((link, i) => (
             <a
               key={`${link.provider}-${i}`}
@@ -204,7 +204,7 @@ export default async function GameDetailPage({
         </p>
       </section>
 
-      <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_360px]">
+      <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_360px]">
         <div className="min-w-0">
           <section>
             <h2 className="text-xl font-extrabold">Giới thiệu game</h2>
@@ -261,13 +261,13 @@ export default async function GameDetailPage({
           </section>
         </div>
 
-        <aside className="h-fit rounded-2xl border border-line bg-surface p-5">
+        <aside className="h-fit min-w-0 rounded-2xl border border-line bg-surface p-5">
           <h2 className="text-lg font-extrabold">Thông tin game</h2>
           <dl className="mt-3 divide-y divide-line text-sm">
             {info.map(([label, value]) => (
               <div key={label} className="flex gap-3 py-2.5">
-                <dt className="w-36 shrink-0 font-semibold text-muted">{label}</dt>
-                <dd className="min-w-0 break-words">{value}</dd>
+                <dt className="w-28 shrink-0 font-semibold text-muted sm:w-36">{label}</dt>
+                <dd className="min-w-0 [overflow-wrap:anywhere]">{value}</dd>
               </div>
             ))}
           </dl>
@@ -277,7 +277,7 @@ export default async function GameDetailPage({
       {related.length > 0 && (
         <section className="mt-14">
           <h2 className="text-2xl font-extrabold">Game liên quan</h2>
-          <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {related.map((g) => (
               <GameCard key={g.slug} game={g} />
             ))}
