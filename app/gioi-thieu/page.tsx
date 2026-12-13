@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import ReportButton from "@/components/ReportButton";
 import { SITE_NAME, SITE_SUBTITLE, SITE_TAGLINE } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -26,19 +27,15 @@ export default function AboutPage() {
         <h2 className="pt-2 text-xl font-extrabold text-ink">Gửi game hoặc báo link hỏng</h2>
         <p>
           Muốn giới thiệu một game bạn có quyền chia sẻ, hoặc phát hiện link tải không còn hoạt động?
-          Hãy gửi email kèm tên game, phiên bản và link nguồn chính thức. Địa chỉ liên hệ hiện là địa chỉ mẫu,
-          sẽ được cập nhật khi web công khai chính thức.
+          Hãy nhắn qua Facebook kèm tên game, phiên bản và link nguồn chính thức để mình kiểm tra và cập nhật.
         </p>
-        <p>
-          <a
-            href="mailto:baolinkhong@example.com?subject=G%E1%BB%ADi%20game%20%2F%20b%C3%A1o%20link%20h%E1%BB%8Fng%20cho%20L%E1%BA%A9u%20Game"
-            className="font-semibold text-accent underline"
-          >
-            Gửi email cho Lẩu Game
-          </a>{" "}
-          hoặc quay lại{" "}
-          <Link href="/games" className="font-semibold text-accent underline">kho game</Link>.
-        </p>
+        <div className="flex flex-wrap items-center gap-3">
+          <ReportButton label="Nhắn Facebook cho Lẩu Game" />
+          <span>
+            hoặc quay lại{" "}
+            <Link href="/games" className="font-semibold text-accent underline">kho game</Link>.
+          </span>
+        </div>
       </div>
     </div>
   );

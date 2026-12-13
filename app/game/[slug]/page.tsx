@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Gallery from "@/components/Gallery";
+import ReportButton from "@/components/ReportButton";
 import GameCard from "@/components/GameCard";
 import { CopyButton, ShareButton } from "@/components/ShareAndCopy";
 import {
@@ -114,10 +115,6 @@ export default async function GameDetailPage({
       : {}),
   };
 
-  const reportHref = `mailto:baolinkhong@example.com?subject=${encodeURIComponent(
-    `Báo link hỏng: ${game.name} ${game.version}`,
-  )}&body=${encodeURIComponent(`Game: ${game.name}\nTrang: ${siteUrl()}/game/${game.slug}\nLink bị hỏng: `)}`;
-
   return (
     <div className="mx-auto max-w-6xl px-4 py-8">
       <script
@@ -190,18 +187,15 @@ export default async function GameDetailPage({
             <span className="text-muted">Chưa cập nhật — hãy kiểm tra nguồn tải trước khi cài.</span>
           )}
         </div>
-        <p className="mt-3 text-sm">
-          Link không tải được?{" "}
-          <a href={reportHref} className="font-semibold text-accent underline">Báo link hỏng qua email</a>
+        <div className="mt-4 flex flex-wrap items-center gap-3 text-sm">
+          <span>Link không tải được? Nhắn kèm tên game và phiên bản giúp mình nhé.</span>
+          <ReportButton label="Báo lỗi qua Facebook" />
           {game.sourceUrl && (
-            <>
-              {" · "}
-              <a href={game.sourceUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-accent underline">
-                Nguồn / trang chính thức
-              </a>
-            </>
+            <a href={game.sourceUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-accent underline">
+              Nguồn / trang chính thức
+            </a>
           )}
-        </p>
+        </div>
       </section>
 
       <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_360px]">

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ReportButton from "@/components/ReportButton";
 import { SITE_NAME, SITE_SUBTITLE, SITE_TAGLINE } from "@/lib/site";
 
 export default function Footer() {
@@ -21,13 +22,10 @@ export default function Footer() {
             {SITE_NAME} chỉ đăng game do quản trị viên có quyền chia sẻ, game miễn phí/mã nguồn mở,
             hoặc link tới nguồn chính thức. Quyền sở hữu game thuộc về nhà phát triển.
           </p>
-          <p className="mt-3">
-            Gặp link hỏng?{" "}
-            <a className="font-semibold text-accent underline" href="mailto:baolinkhong@example.com?subject=B%C3%A1o%20link%20h%E1%BB%8Fng%20tr%C3%AAn%20L%E1%BA%A9u%20Game">
-              Báo link hỏng qua email
-            </a>{" "}
-            (địa chỉ mẫu, thay bằng email thật khi công khai).
-          </p>
+          <div className="mt-3 flex flex-wrap items-center gap-3">
+            <span>Gặp link hỏng?</span>
+            <ReportButton label="Báo lỗi qua Facebook" />
+          </div>
           <p className="mt-3">Dữ liệu game hiện tại là dữ liệu mẫu hư cấu để kiểm tra giao diện.</p>
         </div>
       </div>

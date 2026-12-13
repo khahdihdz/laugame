@@ -143,7 +143,7 @@ laugame/
 - [ ] Thay mọi link `https://example.com/THAY_LINK_TAI_THAT...` và `THAY_LINK_NGUON_THAT` bằng link tải/nguồn thật.
 - [ ] Thay ảnh SVG mẫu trong `public/images/games/<slug>/` bằng icon/banner/screenshot thật.
 - [ ] Điền `sha256` thật cho từng file tải; cập nhật `rating`/`downloads` theo số liệu thật hoặc để `rating: null`, `downloads: 0`.
-- [ ] Thay email mẫu `baolinkhong@example.com` (ở footer, trang giới thiệu và nút báo link hỏng) bằng email thật.
+- [x] Nút báo lỗi link tải trỏ về Facebook `https://facebook.com/khahdihdz` (footer, trang giới thiệu và trang chi tiết game).
 - [ ] Xóa hoặc hoàn thiện game nháp `game-nhap-mau` trong `data/games.json`.
 - [ ] Đặt `NEXT_PUBLIC_SITE_URL` trên Vercel bằng domain chính thức rồi redeploy.
 
@@ -151,5 +151,5 @@ laugame/
 
 - Chưa có backend đếm lượt tải thật: `downloads` là số ghi trong dữ liệu, sửa tay khi cập nhật game.
 - Chưa có trang quản trị: thêm/sửa game bằng cách sửa `data/games.json` rồi push. Nâng cấp sau này có thể dùng Decap CMS để sửa qua web, hoặc database khi số game lớn.
-- Báo link hỏng qua email (`mailto:`), chưa có form gửi dữ liệu vì chưa có backend.
+- Báo link hỏng qua nút Facebook `https://facebook.com/khahdihdz`, chưa có form gửi dữ liệu vì chưa có backend.
 - Manifest PWA cơ bản để thêm vào màn hình chính; không có service worker cache trang tải game, tránh hiển thị link cũ.
