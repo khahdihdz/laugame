@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-label="Pixel Knight Indie">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4d7c0f"/><stop offset="1" stop-color="#1a2e05"/></linearGradient></defs>
+  <rect width="1200" height="675" fill="url(#g)"/>
+  <circle cx="983.9999999999999" cy="135" r="229.50000000000003" fill="#ffffff" opacity="0.12"/>
+  <circle cx="144" cy="594" r="175.5" fill="#ffffff" opacity="0.1"/>
+  <text x="50%" y="47%" text-anchor="middle" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="108" font-weight="800" fill="#ffffff">Pixel Knight Indie</text>
+  <text x="50%" y="63%" text-anchor="middle" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="37" fill="#ffffff" opacity="0.85">Ảnh bìa mẫu — Lẩu Game</text>
+</svg>

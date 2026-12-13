@@ -1,0 +1,880 @@
+[
+  {
+    "slug": "dua-xe-duong-pho-mau",
+    "name": "Đua Xe Đường Phố (Mẫu)",
+    "developer": "Studio Mẫu Tốc Độ",
+    "publisher": null,
+    "categories": [
+      "dua-xe",
+      "hanh-dong"
+    ],
+    "tags": [
+      "offline",
+      "viet-hoa"
+    ],
+    "shortDescription": "Đua xe đường phố tốc độ cao, né xe ngược chiều và nâng cấp động cơ theo từng chặng.",
+    "description": "Đua xe đường phố tốc độ cao, né xe ngược chiều và nâng cấp động cơ theo từng chặng.\n\nĐây là dữ liệu mẫu hư cấu để kiểm tra giao diện Lẩu Game, không phải game thật. Khi đăng game thật, hãy thay toàn bộ thông tin, ảnh và link tải của mục này.\n\nPhiên bản 2.4.1 tập trung vào độ ổn định và sửa các lỗi được báo cáo ở bản trước.",
+    "features": [
+      "Lối chơi dễ làm quen, điều khiển cảm ứng mượt",
+      "Lưu tiến trình tự động trên máy",
+      "Cập nhật nội dung theo phiên bản",
+      "Hiển thị rõ dung lượng và yêu cầu Android trước khi tải"
+    ],
+    "icon": "/images/games/dua-xe-duong-pho-mau/icon.svg",
+    "banner": "/images/games/dua-xe-duong-pho-mau/banner.svg",
+    "screenshots": [
+      "/images/games/dua-xe-duong-pho-mau/shot-1.svg",
+      "/images/games/dua-xe-duong-pho-mau/shot-2.svg",
+      "/images/games/dua-xe-duong-pho-mau/shot-3.svg"
+    ],
+    "version": "2.4.1",
+    "versionCode": 241,
+    "packageName": "com.example.duaxe",
+    "fileType": "XAPK",
+    "fileSizeBytes": 509607936,
+    "minAndroid": "9.0",
+    "architectures": [
+      "arm64-v8a"
+    ],
+    "languages": [
+      "vi",
+      "en"
+    ],
+    "offline": true,
+    "hasAds": true,
+    "hasInAppPurchases": true,
+    "rating": 4.6,
+    "downloads": 152340,
+    "releasedAt": "2025-08-12",
+    "updatedAt": "2026-12-10",
+    "sha256": null,
+    "sourceUrl": "https://example.com/THAY_LINK_NGUON_THAT",
+    "downloadLinks": [
+      {
+        "label": "Link chính",
+        "provider": "GitHub Releases",
+        "url": "https://example.com/THAY_LINK_TAI_THAT-dua-xe-duong-pho-mau.xapk"
+      },
+      {
+        "label": "Link dự phòng 1",
+        "provider": "Gofile",
+        "url": "https://example.com/THAY_LINK_TAI_THAT-dua-xe-duong-pho-mau.xapk"
+      }
+    ],
+    "changelog": [
+      {
+        "version": "2.4.1",
+        "date": "2026-12-10",
+        "notes": [
+          "Cập nhật nội dung và cân bằng lối chơi.",
+          "Sửa lỗi văng game trên một số máy Android.",
+          "Tối ưu dung lượng cài đặt."
+        ]
+      },
+      {
+        "version": "1.0.0",
+        "date": "2025-08-12",
+        "notes": [
+          "Phát hành đầu tiên (dữ liệu mẫu)."
+        ]
+      }
+    ],
+    "featured": true,
+    "status": "published"
+  },
+  {
+    "slug": "hiep-si-rong-mau",
+    "name": "Hiệp Sĩ Rồng (Mẫu)",
+    "developer": "Studio Mẫu Kiếm Hiệp",
+    "publisher": null,
+    "categories": [
+      "nhap-vai",
+      "phieu-luu",
+      "viet-hoa"
+    ],
+    "tags": [
+      "viet-hoa"
+    ],
+    "shortDescription": "Nhập vai hiệp sĩ săn rồng, rèn kiếm, học kỹ năng và khám phá vương quốc rộng lớn.",
+    "description": "Nhập vai hiệp sĩ săn rồng, rèn kiếm, học kỹ năng và khám phá vương quốc rộng lớn.\n\nĐây là dữ liệu mẫu hư cấu để kiểm tra giao diện Lẩu Game, không phải game thật. Khi đăng game thật, hãy thay toàn bộ thông tin, ảnh và link tải của mục này.\n\nPhiên bản 1.9.0 tập trung vào độ ổn định và sửa các lỗi được báo cáo ở bản trước.",
+    "features": [
+      "Lối chơi dễ làm quen, điều khiển cảm ứng mượt",
+      "Lưu tiến trình tự động trên máy",
+      "Cập nhật nội dung theo phiên bản",
+      "Hiển thị rõ dung lượng và yêu cầu Android trước khi tải"
+    ],
+    "icon": "/images/games/hiep-si-rong-mau/icon.svg",
+    "banner": "/images/games/hiep-si-rong-mau/banner.svg",
+    "screenshots": [
+      "/images/games/hiep-si-rong-mau/shot-1.svg",
+      "/images/games/hiep-si-rong-mau/shot-2.svg",
+      "/images/games/hiep-si-rong-mau/shot-3.svg"
+    ],
+    "version": "1.9.0",
+    "versionCode": 190,
+    "packageName": "com.example.hiepsirong",
+    "fileType": "APK",
+    "fileSizeBytes": 1300234240,
+    "minAndroid": "10.0",
+    "architectures": [
+      "arm64-v8a"
+    ],
+    "languages": [
+      "vi"
+    ],
+    "offline": false,
+    "hasAds": false,
+    "hasInAppPurchases": true,
+    "rating": 4.8,
+    "downloads": 98410,
+    "releasedAt": "2025-03-02",
+    "updatedAt": "2026-12-05",
+    "sha256": null,
+    "sourceUrl": "https://example.com/THAY_LINK_NGUON_THAT",
+    "downloadLinks": [
+      {
+        "label": "Link chính",
+        "provider": "GitHub Releases",
+        "url": "https://example.com/THAY_LINK_TAI_THAT-hiep-si-rong-mau.apk"
+      },
+      {
+        "label": "Link dự phòng 1",
+        "provider": "Pixeldrain",
+        "url": "https://example.com/THAY_LINK_TAI_THAT-hiep-si-rong-mau.apk"
+      }
+    ],
+    "changelog": [
+      {
+        "version": "1.9.0",
+        "date": "2026-12-05",
+        "notes": [
+          "Cập nhật nội dung và cân bằng lối chơi.",
+          "Sửa lỗi văng game trên một số máy Android.",
+          "Tối ưu dung lượng cài đặt."
+        ]
+      },
+      {
+        "version": "1.0.0",
+        "date": "2025-03-02",
+        "notes": [
+          "Phát hành đầu tiên (dữ liệu mẫu)."
+        ]
+      }
+    ],
+    "featured": true,
+    "status": "published"
+  },
+  {
+    "slug": "chien-thuat-de-che-mau",
+    "name": "Chiến Thuật Đế Chế (Mẫu)",
+    "developer": "Studio Mẫu Bàn Cờ",
+    "publisher": null,
+    "categories": [
+      "chien-thuat"
+    ],
+    "tags": [
+      "offline"
+    ],
+    "shortDescription": "Xây thành, luyện quân và điều binh theo lượt trên bản đồ lục giác.",
+    "description": "Xây thành, luyện quân và điều binh theo lượt trên bản đồ lục giác.\n\nĐây là dữ liệu mẫu hư cấu để kiểm tra giao diện Lẩu Game, không phải game thật. Khi đăng game thật, hãy thay toàn bộ thông tin, ảnh và link tải của mục này.\n\nPhiên bản 3.2.0 tập trung vào độ ổn định và sửa các lỗi được báo cáo ở bản trước.",
+    "features": [
+      "Lối chơi dễ làm quen, điều khiển cảm ứng mượt",
+      "Lưu tiến trình tự động trên máy",
+      "Cập nhật nội dung theo phiên bản",
+      "Hiển thị rõ dung lượng và yêu cầu Android trước khi tải"
+    ],
+    "icon": "/images/games/chien-thuat-de-che-mau/icon.svg",
+    "banner": "/images/games/chien-thuat-de-che-mau/banner.svg",
+    "screenshots": [
+      "/images/games/chien-thuat-de-che-mau/shot-1.svg",
+      "/images/games/chien-thuat-de-che-mau/shot-2.svg",
+      "/images/games/chien-thuat-de-che-mau/shot-3.svg"
+    ],
+    "version": "3.2.0",
+    "versionCode": 320,
+    "packageName": "com.example.deche",
+    "fileType": "APK",
+    "fileSizeBytes": 220200960,
+    "minAndroid": "8.0",
+    "architectures": [
+      "arm64-v8a",
+      "armeabi-v7a"
+    ],
+    "languages": [
+      "en",
+      "vi"
+    ],
+    "offline": true,
+    "hasAds": false,
+    "hasInAppPurchases": false,
+    "rating": 4.5,
+    "downloads": 45200,
+    "releasedAt": "2024-11-20",
+    "updatedAt": "2026-11-28",
+    "sha256": null,
+    "sourceUrl": "https://example.com/THAY_LINK_NGUON_THAT",
+    "downloadLinks": [
+      {
+        "label": "Link chính",
+        "provider": "GitHub Releases",
+        "url": "https://example.com/THAY_LINK_TAI_THAT-chien-thuat-de-che-mau.apk"
+      }
+    ],
+    "changelog": [
+      {
+        "version": "3.2.0",
+        "date": "2026-11-28",
+        "notes": [
+          "Cập nhật nội dung và cân bằng lối chơi.",
+          "Sửa lỗi văng game trên một số máy Android.",
+          "Tối ưu dung lượng cài đặt."
+        ]
+      },
+      {
+        "version": "1.0.0",
+        "date": "2024-11-20",
+        "notes": [
+          "Phát hành đầu tiên (dữ liệu mẫu)."
+        ]
+      }
+    ],
+    "featured": false,
+    "status": "published"
+  },
+  {
+    "slug": "giai-do-keo-ngot-mau",
+    "name": "Giải Đố Kẹo Ngọt (Mẫu)",
+    "developer": "Studio Mẫu Kẹo",
+    "publisher": null,
+    "categories": [
+      "giai-do"
+    ],
+    "tags": [
+      "offline",
+      "viet-hoa"
+    ],
+    "shortDescription": "Ghép ba viên kẹo cùng màu, vượt hàng trăm màn giải đố nhẹ nhàng.",
+    "description": "Ghép ba viên kẹo cùng màu, vượt hàng trăm màn giải đố nhẹ nhàng.\n\nĐây là dữ liệu mẫu hư cấu để kiểm tra giao diện Lẩu Game, không phải game thật. Khi đăng game thật, hãy thay toàn bộ thông tin, ảnh và link tải của mục này.\n\nPhiên bản 5.1.3 tập trung vào độ ổn định và sửa các lỗi được báo cáo ở bản trước.",
+    "features": [
+      "Lối chơi dễ làm quen, điều khiển cảm ứng mượt",
+      "Lưu tiến trình tự động trên máy",
+      "Cập nhật nội dung theo phiên bản",
+      "Hiển thị rõ dung lượng và yêu cầu Android trước khi tải"
+    ],
+    "icon": "/images/games/giai-do-keo-ngot-mau/icon.svg",
+    "banner": "/images/games/giai-do-keo-ngot-mau/banner.svg",
+    "screenshots": [
+      "/images/games/giai-do-keo-ngot-mau/shot-1.svg",
+      "/images/games/giai-do-keo-ngot-mau/shot-2.svg",
+      "/images/games/giai-do-keo-ngot-mau/shot-3.svg"
+    ],
+    "version": "5.1.3",
+    "versionCode": 513,
+    "packageName": "com.example.keongot",
+    "fileType": "APK",
+    "fileSizeBytes": 100663296,
+    "minAndroid": "7.0",
+    "architectures": [
+      "arm64-v8a",
+      "armeabi-v7a",
+      "x86_64"
+    ],
+    "languages": [
+      "vi",
+      "en"
+    ],
+    "offline": true,
+    "hasAds": true,
+    "hasInAppPurchases": true,
+    "rating": 4.4,
+    "downloads": 231000,
+    "releasedAt": "2023-06-15",
+    "updatedAt": "2026-12-12",
+    "sha256": null,
+    "sourceUrl": "https://example.com/THAY_LINK_NGUON_THAT",
+    "downloadLinks": [
+      {
+        "label": "Link chính",
+        "provider": "Gofile",
+        "url": "https://example.com/THAY_LINK_TAI_THAT-giai-do-keo-ngot-mau.apk"
+      },
+      {
+        "label": "Link dự phòng 1",
+        "provider": "GitHub Releases",
+        "url": "https://example.com/THAY_LINK_TAI_THAT-giai-do-keo-ngot-mau.apk"
+      }
+    ],
+    "changelog": [
+      {
+        "version": "5.1.3",
+        "date": "2026-12-12",
+        "notes": [
+          "Cập nhật nội dung và cân bằng lối chơi.",
+          "Sửa lỗi văng game trên một số máy Android.",
+          "Tối ưu dung lượng cài đặt."
+        ]
+      },
+      {
+        "version": "1.0.0",
+        "date": "2023-06-15",
+        "notes": [
+          "Phát hành đầu tiên (dữ liệu mẫu)."
+        ]
+      }
+    ],
+    "featured": true,
+    "status": "published"
+  },
+  {
+    "slug": "nong-trai-xanh-mau",
+    "name": "Nông Trại Xanh (Mẫu)",
+    "developer": "Studio Mẫu Đồng Quê",
+    "publisher": null,
+    "categories": [
+      "mo-phong",
+      "giai-do"
+    ],
+    "tags": [
+      "offline",
+      "viet-hoa"
+    ],
+    "shortDescription": "Trồng rau, nuôi gà, mở rộng nông trại và buôn bán ở chợ quê.",
+    "description": "Trồng rau, nuôi gà, mở rộng nông trại và buôn bán ở chợ quê.\n\nĐây là dữ liệu mẫu hư cấu để kiểm tra giao diện Lẩu Game, không phải game thật. Khi đăng game thật, hãy thay toàn bộ thông tin, ảnh và link tải của mục này.\n\nPhiên bản 4.0.2 tập trung vào độ ổn định và sửa các lỗi được báo cáo ở bản trước.",
+    "features": [
+      "Lối chơi dễ làm quen, điều khiển cảm ứng mượt",
+      "Lưu tiến trình tự động trên máy",
+      "Cập nhật nội dung theo phiên bản",
+      "Hiển thị rõ dung lượng và yêu cầu Android trước khi tải"
+    ],
+    "icon": "/images/games/nong-trai-xanh-mau/icon.svg",
+    "banner": "/images/games/nong-trai-xanh-mau/banner.svg",
+    "screenshots": [
+      "/images/games/nong-trai-xanh-mau/shot-1.svg",
+      "/images/games/nong-trai-xanh-mau/shot-2.svg",
+      "/images/games/nong-trai-xanh-mau/shot-3.svg"
+    ],
+    "version": "4.0.2",
+    "versionCode": 402,
+    "packageName": "com.example.nongtrai",
+    "fileType": "APKS",
+    "fileSizeBytes": 375390208,
+    "minAndroid": "8.1",
+    "architectures": [
+      "arm64-v8a"
+    ],
+    "languages": [
+      "vi",
+      "en"
+    ],
+    "offline": true,
+    "hasAds": true,
+    "hasInAppPurchases": true,
+    "rating": 4.7,
+    "downloads": 87650,
+    "releasedAt": "2024-04-01",
+    "updatedAt": "2026-11-20",
+    "sha256": null,
+    "sourceUrl": "https://example.com/THAY_LINK_NGUON_THAT",
+    "downloadLinks": [
+      {
+        "label": "Link chính",
+        "provider": "Pixeldrain",
+        "url": "https://example.com/THAY_LINK_TAI_THAT-nong-trai-xanh-mau.apks"
+      },
+      {
+        "label": "Link dự phòng 1",
+        "provider": "Gofile",
+        "url": "https://example.com/THAY_LINK_TAI_THAT-nong-trai-xanh-mau.apks"
+      }
+    ],
+    "changelog": [
+      {
+        "version": "4.0.2",
+        "date": "2026-11-20",
+        "notes": [
+          "Cập nhật nội dung và cân bằng lối chơi.",
+          "Sửa lỗi văng game trên một số máy Android.",
+          "Tối ưu dung lượng cài đặt."
+        ]
+      },
+      {
+        "version": "1.0.0",
+        "date": "2024-04-01",
+        "notes": [
+          "Phát hành đầu tiên (dữ liệu mẫu)."
+        ]
+      }
+    ],
+    "featured": false,
+    "status": "published"
+  },
+  {
+    "slug": "bong-da-duong-pho-mau",
+    "name": "Bóng Đá Đường Phố (Mẫu)",
+    "developer": "Studio Mẫu Sân Cỏ",
+    "publisher": null,
+    "categories": [
+      "the-thao",
+      "hanh-dong"
+    ],
+    "tags": [],
+    "shortDescription": "Đá bóng 3 đấu 3 trên sân phố, kỹ thuật qua người và sút xa đẹp mắt.",
+    "description": "Đá bóng 3 đấu 3 trên sân phố, kỹ thuật qua người và sút xa đẹp mắt.\n\nĐây là dữ liệu mẫu hư cấu để kiểm tra giao diện Lẩu Game, không phải game thật. Khi đăng game thật, hãy thay toàn bộ thông tin, ảnh và link tải của mục này.\n\nPhiên bản 2.0.7 tập trung vào độ ổn định và sửa các lỗi được báo cáo ở bản trước.",
+    "features": [
+      "Lối chơi dễ làm quen, điều khiển cảm ứng mượt",
+      "Lưu tiến trình tự động trên máy",
+      "Cập nhật nội dung theo phiên bản",
+      "Hiển thị rõ dung lượng và yêu cầu Android trước khi tải"
+    ],
+    "icon": "/images/games/bong-da-duong-pho-mau/icon.svg",
+    "banner": "/images/games/bong-da-duong-pho-mau/banner.svg",
+    "screenshots": [
+      "/images/games/bong-da-duong-pho-mau/shot-1.svg",
+      "/images/games/bong-da-duong-pho-mau/shot-2.svg",
+      "/images/games/bong-da-duong-pho-mau/shot-3.svg"
+    ],
+    "version": "2.0.7",
+    "versionCode": 207,
+    "packageName": "com.example.bongda",
+    "fileType": "XAPK",
+    "fileSizeBytes": 933232640,
+    "minAndroid": "9.0",
+    "architectures": [
+      "arm64-v8a"
+    ],
+    "languages": [
+      "en"
+    ],
+    "offline": false,
+    "hasAds": true,
+    "hasInAppPurchases": true,
+    "rating": 4.3,
+    "downloads": 66420,
+    "releasedAt": "2025-01-25",
+    "updatedAt": "2026-10-30",
+    "sha256": null,
+    "sourceUrl": "https://example.com/THAY_LINK_NGUON_THAT",
+    "downloadLinks": [
+      {
+        "label": "Link chính",
+        "provider": "GitHub Releases",
+        "url": "https://example.com/THAY_LINK_TAI_THAT-bong-da-duong-pho-mau.xapk"
+      }
+    ],
+    "changelog": [
+      {
+        "version": "2.0.7",
+        "date": "2026-10-30",
+        "notes": [
+          "Cập nhật nội dung và cân bằng lối chơi.",
+          "Sửa lỗi văng game trên một số máy Android.",
+          "Tối ưu dung lượng cài đặt."
+        ]
+      },
+      {
+        "version": "1.0.0",
+        "date": "2025-01-25",
+        "notes": [
+          "Phát hành đầu tiên (dữ liệu mẫu)."
+        ]
+      }
+    ],
+    "featured": false,
+    "status": "published"
+  },
+  {
+    "slug": "phieu-luu-rung-sau-mau",
+    "name": "Phiêu Lưu Rừng Sâu (Mẫu)",
+    "developer": "Studio Mẫu Rừng",
+    "publisher": null,
+    "categories": [
+      "phieu-luu",
+      "indie"
+    ],
+    "tags": [
+      "offline"
+    ],
+    "shortDescription": "Khám phá rừng sâu, giải câu đố cổ và tìm kho báu thất lạc.",
+    "description": "Khám phá rừng sâu, giải câu đố cổ và tìm kho báu thất lạc.\n\nĐây là dữ liệu mẫu hư cấu để kiểm tra giao diện Lẩu Game, không phải game thật. Khi đăng game thật, hãy thay toàn bộ thông tin, ảnh và link tải của mục này.\n\nPhiên bản 1.3.5 tập trung vào độ ổn định và sửa các lỗi được báo cáo ở bản trước.",
+    "features": [
+      "Lối chơi dễ làm quen, điều khiển cảm ứng mượt",
+      "Lưu tiến trình tự động trên máy",
+      "Cập nhật nội dung theo phiên bản",
+      "Hiển thị rõ dung lượng và yêu cầu Android trước khi tải"
+    ],
+    "icon": "/images/games/phieu-luu-rung-sau-mau/icon.svg",
+    "banner": "/images/games/phieu-luu-rung-sau-mau/banner.svg",
+    "screenshots": [
+      "/images/games/phieu-luu-rung-sau-mau/shot-1.svg",
+      "/images/games/phieu-luu-rung-sau-mau/shot-2.svg",
+      "/images/games/phieu-luu-rung-sau-mau/shot-3.svg"
+    ],
+    "version": "1.3.5",
+    "versionCode": 135,
+    "packageName": "com.example.rungsau",
+    "fileType": "APK",
+    "fileSizeBytes": 161480704,
+    "minAndroid": "8.0",
+    "architectures": [
+      "arm64-v8a",
+      "armeabi-v7a"
+    ],
+    "languages": [
+      "en",
+      "vi"
+    ],
+    "offline": true,
+    "hasAds": false,
+    "hasInAppPurchases": false,
+    "rating": 4.9,
+    "downloads": 32110,
+    "releasedAt": "2025-09-09",
+    "updatedAt": "2026-12-01",
+    "sha256": null,
+    "sourceUrl": "https://example.com/THAY_LINK_NGUON_THAT",
+    "downloadLinks": [
+      {
+        "label": "Link chính",
+        "provider": "GitHub Releases",
+        "url": "https://example.com/THAY_LINK_TAI_THAT-phieu-luu-rung-sau-mau.apk"
+      },
+      {
+        "label": "Link dự phòng 1",
+        "provider": "Pixeldrain",
+        "url": "https://example.com/THAY_LINK_TAI_THAT-phieu-luu-rung-sau-mau.apk"
+      }
+    ],
+    "changelog": [
+      {
+        "version": "1.3.5",
+        "date": "2026-12-01",
+        "notes": [
+          "Cập nhật nội dung và cân bằng lối chơi.",
+          "Sửa lỗi văng game trên một số máy Android.",
+          "Tối ưu dung lượng cài đặt."
+        ]
+      },
+      {
+        "version": "1.0.0",
+        "date": "2025-09-09",
+        "notes": [
+          "Phát hành đầu tiên (dữ liệu mẫu)."
+        ]
+      }
+    ],
+    "featured": true,
+    "status": "published"
+  },
+  {
+    "slug": "ban-sung-khong-gian-mau",
+    "name": "Bắn Súng Không Gian (Mẫu)",
+    "developer": "Studio Mẫu Vũ Trụ",
+    "publisher": null,
+    "categories": [
+      "hanh-dong"
+    ],
+    "tags": [
+      "viet-hoa"
+    ],
+    "shortDescription": "Điều khiển phi thuyền, né thiên thạch và bắn hạ hạm đội ngoài hành tinh.",
+    "description": "Điều khiển phi thuyền, né thiên thạch và bắn hạ hạm đội ngoài hành tinh.\n\nĐây là dữ liệu mẫu hư cấu để kiểm tra giao diện Lẩu Game, không phải game thật. Khi đăng game thật, hãy thay toàn bộ thông tin, ảnh và link tải của mục này.\n\nPhiên bản 6.6.0 tập trung vào độ ổn định và sửa các lỗi được báo cáo ở bản trước.",
+    "features": [
+      "Lối chơi dễ làm quen, điều khiển cảm ứng mượt",
+      "Lưu tiến trình tự động trên máy",
+      "Cập nhật nội dung theo phiên bản",
+      "Hiển thị rõ dung lượng và yêu cầu Android trước khi tải"
+    ],
+    "icon": "/images/games/ban-sung-khong-gian-mau/icon.svg",
+    "banner": "/images/games/ban-sung-khong-gian-mau/banner.svg",
+    "screenshots": [
+      "/images/games/ban-sung-khong-gian-mau/shot-1.svg",
+      "/images/games/ban-sung-khong-gian-mau/shot-2.svg",
+      "/images/games/ban-sung-khong-gian-mau/shot-3.svg"
+    ],
+    "version": "6.6.0",
+    "versionCode": 660,
+    "packageName": "com.example.khonggian",
+    "fileType": "XAPK",
+    "fileSizeBytes": 1610612736,
+    "minAndroid": "11.0",
+    "architectures": [
+      "arm64-v8a"
+    ],
+    "languages": [
+      "vi",
+      "en"
+    ],
+    "offline": false,
+    "hasAds": false,
+    "hasInAppPurchases": true,
+    "rating": 4.2,
+    "downloads": 120980,
+    "releasedAt": "2024-12-12",
+    "updatedAt": "2026-09-18",
+    "sha256": null,
+    "sourceUrl": "https://example.com/THAY_LINK_NGUON_THAT",
+    "downloadLinks": [
+      {
+        "label": "Link chính",
+        "provider": "Gofile",
+        "url": "https://example.com/THAY_LINK_TAI_THAT-ban-sung-khong-gian-mau.xapk"
+      }
+    ],
+    "changelog": [
+      {
+        "version": "6.6.0",
+        "date": "2026-09-18",
+        "notes": [
+          "Cập nhật nội dung và cân bằng lối chơi.",
+          "Sửa lỗi văng game trên một số máy Android.",
+          "Tối ưu dung lượng cài đặt."
+        ]
+      },
+      {
+        "version": "1.0.0",
+        "date": "2024-12-12",
+        "notes": [
+          "Phát hành đầu tiên (dữ liệu mẫu)."
+        ]
+      }
+    ],
+    "featured": false,
+    "status": "published"
+  },
+  {
+    "slug": "indie-pixel-knight-mau",
+    "name": "Pixel Knight Indie (Mẫu)",
+    "developer": "Studio Mẫu Pixel",
+    "publisher": null,
+    "categories": [
+      "indie",
+      "nhap-vai"
+    ],
+    "tags": [
+      "offline"
+    ],
+    "shortDescription": "Game indie đồ họa pixel: hiệp sĩ nhỏ, hầm ngục sâu và boss khó nhằn.",
+    "description": "Game indie đồ họa pixel: hiệp sĩ nhỏ, hầm ngục sâu và boss khó nhằn.\n\nĐây là dữ liệu mẫu hư cấu để kiểm tra giao diện Lẩu Game, không phải game thật. Khi đăng game thật, hãy thay toàn bộ thông tin, ảnh và link tải của mục này.\n\nPhiên bản 0.9.8 tập trung vào độ ổn định và sửa các lỗi được báo cáo ở bản trước.",
+    "features": [
+      "Lối chơi dễ làm quen, điều khiển cảm ứng mượt",
+      "Lưu tiến trình tự động trên máy",
+      "Cập nhật nội dung theo phiên bản",
+      "Hiển thị rõ dung lượng và yêu cầu Android trước khi tải"
+    ],
+    "icon": "/images/games/indie-pixel-knight-mau/icon.svg",
+    "banner": "/images/games/indie-pixel-knight-mau/banner.svg",
+    "screenshots": [
+      "/images/games/indie-pixel-knight-mau/shot-1.svg",
+      "/images/games/indie-pixel-knight-mau/shot-2.svg",
+      "/images/games/indie-pixel-knight-mau/shot-3.svg"
+    ],
+    "version": "0.9.8",
+    "versionCode": 98,
+    "packageName": "com.example.pixelknight",
+    "fileType": "APK",
+    "fileSizeBytes": 67108864,
+    "minAndroid": "7.1",
+    "architectures": [
+      "arm64-v8a",
+      "armeabi-v7a",
+      "x86_64"
+    ],
+    "languages": [
+      "en"
+    ],
+    "offline": true,
+    "hasAds": false,
+    "hasInAppPurchases": false,
+    "rating": 4.8,
+    "downloads": 18930,
+    "releasedAt": "2026-02-14",
+    "updatedAt": "2026-11-11",
+    "sha256": null,
+    "sourceUrl": "https://example.com/THAY_LINK_NGUON_THAT",
+    "downloadLinks": [
+      {
+        "label": "Link chính",
+        "provider": "GitHub Releases",
+        "url": "https://example.com/THAY_LINK_TAI_THAT-indie-pixel-knight-mau.apk"
+      }
+    ],
+    "changelog": [
+      {
+        "version": "0.9.8",
+        "date": "2026-11-11",
+        "notes": [
+          "Cập nhật nội dung và cân bằng lối chơi.",
+          "Sửa lỗi văng game trên một số máy Android.",
+          "Tối ưu dung lượng cài đặt."
+        ]
+      },
+      {
+        "version": "1.0.0",
+        "date": "2026-02-14",
+        "notes": [
+          "Phát hành đầu tiên (dữ liệu mẫu)."
+        ]
+      }
+    ],
+    "featured": false,
+    "status": "published"
+  },
+  {
+    "slug": "thanh-pho-mo-phong-mau",
+    "name": "Thành Phố Mô Phỏng (Mẫu)",
+    "developer": "Studio Mẫu Đô Thị",
+    "publisher": null,
+    "categories": [
+      "mo-phong",
+      "chien-thuat",
+      "viet-hoa"
+    ],
+    "tags": [
+      "viet-hoa"
+    ],
+    "shortDescription": "Quy hoạch thành phố, cân đối ngân sách và giữ cư dân hạnh phúc.",
+    "description": "Quy hoạch thành phố, cân đối ngân sách và giữ cư dân hạnh phúc.\n\nĐây là dữ liệu mẫu hư cấu để kiểm tra giao diện Lẩu Game, không phải game thật. Khi đăng game thật, hãy thay toàn bộ thông tin, ảnh và link tải của mục này.\n\nPhiên bản 7.3.1 tập trung vào độ ổn định và sửa các lỗi được báo cáo ở bản trước.",
+    "features": [
+      "Lối chơi dễ làm quen, điều khiển cảm ứng mượt",
+      "Lưu tiến trình tự động trên máy",
+      "Cập nhật nội dung theo phiên bản",
+      "Hiển thị rõ dung lượng và yêu cầu Android trước khi tải"
+    ],
+    "icon": "/images/games/thanh-pho-mo-phong-mau/icon.svg",
+    "banner": "/images/games/thanh-pho-mo-phong-mau/banner.svg",
+    "screenshots": [
+      "/images/games/thanh-pho-mo-phong-mau/shot-1.svg",
+      "/images/games/thanh-pho-mo-phong-mau/shot-2.svg",
+      "/images/games/thanh-pho-mo-phong-mau/shot-3.svg"
+    ],
+    "version": "7.3.1",
+    "versionCode": 731,
+    "packageName": "com.example.thanhpho",
+    "fileType": "APKS",
+    "fileSizeBytes": 704643072,
+    "minAndroid": "10.0",
+    "architectures": [
+      "arm64-v8a"
+    ],
+    "languages": [
+      "vi"
+    ],
+    "offline": false,
+    "hasAds": true,
+    "hasInAppPurchases": true,
+    "rating": 4.5,
+    "downloads": 54321,
+    "releasedAt": "2023-10-05",
+    "updatedAt": "2026-08-25",
+    "sha256": null,
+    "sourceUrl": "https://example.com/THAY_LINK_NGUON_THAT",
+    "downloadLinks": [
+      {
+        "label": "Link chính",
+        "provider": "Pixeldrain",
+        "url": "https://example.com/THAY_LINK_TAI_THAT-thanh-pho-mo-phong-mau.apks"
+      },
+      {
+        "label": "Link dự phòng 1",
+        "provider": "GitHub Releases",
+        "url": "https://example.com/THAY_LINK_TAI_THAT-thanh-pho-mo-phong-mau.apks"
+      }
+    ],
+    "changelog": [
+      {
+        "version": "7.3.1",
+        "date": "2026-08-25",
+        "notes": [
+          "Cập nhật nội dung và cân bằng lối chơi.",
+          "Sửa lỗi văng game trên một số máy Android.",
+          "Tối ưu dung lượng cài đặt."
+        ]
+      },
+      {
+        "version": "1.0.0",
+        "date": "2023-10-05",
+        "notes": [
+          "Phát hành đầu tiên (dữ liệu mẫu)."
+        ]
+      }
+    ],
+    "featured": false,
+    "status": "published"
+  },
+  {
+    "slug": "game-nhap-mau",
+    "name": "Game Nháp Chưa Đăng (Mẫu)",
+    "developer": "Studio Mẫu Tốc Độ",
+    "publisher": null,
+    "categories": [
+      "dua-xe",
+      "hanh-dong"
+    ],
+    "tags": [
+      "offline",
+      "viet-hoa"
+    ],
+    "shortDescription": "Đua xe đường phố tốc độ cao, né xe ngược chiều và nâng cấp động cơ theo từng chặng.",
+    "description": "Đua xe đường phố tốc độ cao, né xe ngược chiều và nâng cấp động cơ theo từng chặng.\n\nĐây là dữ liệu mẫu hư cấu để kiểm tra giao diện Lẩu Game, không phải game thật. Khi đăng game thật, hãy thay toàn bộ thông tin, ảnh và link tải của mục này.\n\nPhiên bản 2.4.1 tập trung vào độ ổn định và sửa các lỗi được báo cáo ở bản trước.",
+    "features": [
+      "Lối chơi dễ làm quen, điều khiển cảm ứng mượt",
+      "Lưu tiến trình tự động trên máy",
+      "Cập nhật nội dung theo phiên bản",
+      "Hiển thị rõ dung lượng và yêu cầu Android trước khi tải"
+    ],
+    "icon": "/images/games/game-nhap-mau/icon.svg",
+    "banner": "/images/games/game-nhap-mau/banner.svg",
+    "screenshots": [
+      "/images/games/game-nhap-mau/shot-1.svg"
+    ],
+    "version": "2.4.1",
+    "versionCode": 241,
+    "packageName": "com.example.duaxe",
+    "fileType": "XAPK",
+    "fileSizeBytes": 509607936,
+    "minAndroid": "9.0",
+    "architectures": [
+      "arm64-v8a"
+    ],
+    "languages": [
+      "vi",
+      "en"
+    ],
+    "offline": true,
+    "hasAds": true,
+    "hasInAppPurchases": true,
+    "rating": 4.6,
+    "downloads": 152340,
+    "releasedAt": "2025-08-12",
+    "updatedAt": "2026-12-10",
+    "sha256": null,
+    "sourceUrl": "https://example.com/THAY_LINK_NGUON_THAT",
+    "downloadLinks": [
+      {
+        "label": "Link chính",
+        "provider": "GitHub Releases",
+        "url": "https://example.com/THAY_LINK_TAI_THAT-game-nhap-mau.apk"
+      }
+    ],
+    "changelog": [
+      {
+        "version": "2.4.1",
+        "date": "2026-12-10",
+        "notes": [
+          "Cập nhật nội dung và cân bằng lối chơi.",
+          "Sửa lỗi văng game trên một số máy Android.",
+          "Tối ưu dung lượng cài đặt."
+        ]
+      },
+      {
+        "version": "1.0.0",
+        "date": "2025-08-12",
+        "notes": [
+          "Phát hành đầu tiên (dữ liệu mẫu)."
+        ]
+      }
+    ],
+    "featured": false,
+    "status": "draft"
+  }
+]

@@ -1,0 +1,31 @@
+{
+  "dependencies": {
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "description": "Lẩu Game — Kho tải game Android: rõ phiên bản, rõ dung lượng, rõ nguồn tải.",
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "eslint": "10.17.0",
+    "eslint-config-next": "16.5.1",
+    "postcss": "8.5.35",
+    "tailwindcss": "4.3.5",
+    "typescript": "6.0.3"
+  },
+  "name": "laugame",
+  "private": true,
+  "scripts": {
+    "build": "next build",
+    "dev": "next dev",
+    "generate:placeholders": "node scripts/generate-placeholders.mjs",
+    "lint": "eslint .",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "validate:games": "node scripts/validate-games.mjs"
+  },
+  "version": "0.1.0"
+}

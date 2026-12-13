@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Lẩu Game">
+  <rect width="512" height="512" rx="96" fill="#0b1020"/>
+  <path d="M96 240h320a160 140 0 0 1-320 0z" fill="#b91c1c"/>
+  <rect x="80" y="216" width="352" height="28" rx="14" fill="#f59e0b"/>
+  <path d="M176 168c0-28 24-28 24-56M256 168c0-28 24-28 24-56M336 168c0-28 24-28 24-56" stroke="#10b981" stroke-width="22" stroke-linecap="round" fill="none"/>
+  <circle cx="256" cy="322" r="34" fill="#ffffff" opacity="0.9"/>
+</svg>
