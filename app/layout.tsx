@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_NAME}`,
   },
   description: `${SITE_SUBTITLE}. Tìm game Android theo thể loại, xem rõ phiên bản, dung lượng, yêu cầu Android và nguồn tải trước khi cài.`,
-  icons: { icon: "/icon.svg" },
+  icons: { icon: "/logo.png" },
   openGraph: {
     type: "website",
     locale: "vi_VN",

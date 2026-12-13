@@ -41,7 +41,7 @@ export default function Header() {
     <header className="sticky top-0 z-40 border-b border-line bg-bg/95 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3">
         <Link href="/" className="flex min-h-11 min-w-0 shrink items-center gap-2 font-extrabold text-lg" aria-label={`${SITE_NAME} — về trang chủ`}>
-          <Image src="/icon.svg" alt="" width={36} height={36} className="rounded-lg" />
+          <Image src="/logo.png" alt="" width={36} height={36} className="rounded-lg" />
           <span className="truncate">{SITE_NAME}</span>
         </Link>
 
