@@ -1,4 +1,7 @@
 import gamesData from "@/data/games.json";
+import { normalizeText } from "./text";
+
+export { normalizeText, formatDate } from "./text";
 
 export type FileType = "APK" | "XAPK" | "APKS";
 
@@ -98,17 +101,6 @@ export function isVietnamese(game: Game): boolean {
   return game.languages.includes("vi") || game.tags.includes("viet-hoa") || game.categories.includes("viet-hoa");
 }
 
-/** Bỏ dấu tiếng Việt để tìm kiếm không dấu: "dua xe" khớp "Đua Xe". */
-export function normalizeText(value: string): string {
-  return value
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/đ/g, "d")
-    .replace(/Đ/g, "D")
-    .toLowerCase()
-    .trim();
-}
-
 export function matchesQuery(game: Game, query: string): boolean {
   const q = normalizeText(query);
   if (!q) return true;
@@ -136,12 +128,6 @@ export function formatSize(bytes: number): string {
   }
   const text = value >= 100 || unit === 0 ? value.toFixed(0) : value.toFixed(1).replace(".", ",");
   return `${text} ${units[unit]}`;
-}
-
-export function formatDate(iso: string): string {
-  const [y, m, d] = iso.split("-");
-  if (!y || !m || !d) return iso;
-  return `${d}/${m}/${y}`;
 }
 
 export function formatNumber(n: number): string {

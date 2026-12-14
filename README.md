@@ -97,6 +97,51 @@ Quy ước dữ liệu:
 - `downloadLinks[].url`: bắt buộc HTTPS. Link đầu tiên là nút tải chính, các link sau là dự phòng.
 - Chỉ đăng game bạn có quyền chia sẻ, game miễn phí/mã nguồn mở, hoặc link tới nguồn chính thức.
 
+## Đăng bài viết
+
+Web có chuyên mục bài viết như blog: danh sách ở `/bai-viet` (tìm kiếm không dấu, lọc chuyên mục, phân trang 6 bài/trang), chi tiết ở `/bai-viet/<slug>`, chuyên mục ở `/chuyen-muc/<slug>`, RSS ở `/rss.xml`. Bốn chuyên mục: **Tin game** (`tin-game`), **Hướng dẫn** (`huong-dan`), **Việt hóa** (`viet-hoa`), **Cập nhật** (`cap-nhat`). Ba bài khởi đầu ngày 14/12/2026 là bài mẫu thật, sửa/xóa thoải mái trong `/admin`.
+
+### Cách 1: Đăng qua trang quản trị `/admin` (Decap CMS)
+
+Trang quản trị đã có sẵn tại https://laugame.vercel.app/admin — đăng nhập bằng GitHub, viết bài trên điện thoại, bấm Công bố là bài được commit vào `content/posts` và Vercel tự deploy. **Nhưng đăng nhập chỉ hoạt động sau khi quản trị viên tự thiết lập GitHub OAuth App một lần** (bước này cần tài khoản GitHub của bạn nên không ai làm thay được):
+
+1. Vào GitHub → **Settings → Developer settings → OAuth Apps → New OAuth App**.
+2. Điền: Application name `Lẩu Game Admin`, Homepage URL `https://laugame.vercel.app`, Authorization callback URL `https://laugame.vercel.app/api/callback`. Bấm **Register application**.
+3. Copy **Client ID**, bấm **Generate a new client secret** và copy **Client Secret** (chỉ hiện một lần).
+4. Vào Vercel → project **laugame** → **Settings → Environment Variables**, thêm hai biến cho môi trường **Production**:
+   - `OAUTH_GITHUB_CLIENT_ID` = Client ID vừa copy.
+   - `OAUTH_GITHUB_CLIENT_SECRET` = Client Secret vừa copy.
+5. Vào **Deployments**, bấm **Redeploy** bản production mới nhất để biến môi trường có hiệu lực.
+6. Mở https://laugame.vercel.app/admin, bấm đăng nhập GitHub, cấp quyền cho OAuth App. Từ đó đăng bài trực tiếp trên web được.
+
+Không dán Client Secret vào chat, vào code hay vào `.env.example`; chỉ đặt trên Vercel. Nếu chưa làm bước này, mở `/admin` vẫn thấy giao diện quản trị nhưng bấm đăng nhập sẽ hiện trang giải thích thiếu cấu hình — web và bài viết vẫn chạy bình thường.
+
+### Cách 2: Thêm file Markdown rồi push (dùng được ngay, không cần OAuth)
+
+Tạo file `content/posts/<slug-khong-dau>.md` với frontmatter:
+
+```markdown
+---
+title: "Tiêu đề bài viết"
+date: 2026-12-14
+category: tin-game
+description: "Mô tả ngắn hiện trên thẻ bài và khi chia sẻ."
+thumbnail: "/og-image.png"
+tags: ["android", "huong-dan"]
+draft: false
+source: "Lẩu Game"
+sourceUrl: ""
+---
+
+Nội dung bài viết bằng Markdown…
+```
+
+- `category` là một trong: `tin-game`, `huong-dan`, `viet-hoa`, `cap-nhat`.
+- `draft: true` thì bài bị ẩn khỏi web, sitemap và RSS; mở trực tiếp URL bài nháp trả 404.
+- `thumbnail` để trống hoặc `/og-image.png` nếu chưa có ảnh riêng; ảnh tải lên qua `/admin` nằm ở `public/images/posts`, đường dẫn trên web là `/images/posts/<ten-anh>`.
+- `source`/`sourceUrl`: bài gốc để `Lẩu Game` và `sourceUrl` trống; bài sưu tầm/dịch lại ghi tên nguồn và link đúng bài gốc.
+- Push lên nhánh `main` là Vercel tự deploy; bài mới hiện ở `/bai-viet`, trang chủ mục Bài viết mới nhất, sitemap và RSS.
+
 ## Deploy Vercel qua Import GitHub
 
 1. Tạo repo GitHub trống tên `laugame` (public hoặc private đều được), nhánh chính `main`, không thêm README/.gitignore/license mẫu nếu sẽ push code có sẵn lên.
@@ -133,7 +178,7 @@ laugame/
 ├─ public/icon.svg, og-image.svg
 ├─ scripts/validate-games.mjs  # Kiểm tra dữ liệu
 ├─ scripts/generate-placeholders.mjs
-├─ .env.example                # Chỉ NEXT_PUBLIC_SITE_URL
+├─ .env.example                # NEXT_PUBLIC_SITE_URL + OAUTH_GITHUB_CLIENT_ID/SECRET (chỉ tên biến)
 └─ package.json
 ```
 
@@ -150,6 +195,6 @@ laugame/
 ## Giới hạn hiện tại
 
 - Chưa có backend đếm lượt tải thật: `downloads` là số ghi trong dữ liệu, sửa tay khi cập nhật game.
-- Chưa có trang quản trị: thêm/sửa game bằng cách sửa `data/games.json` rồi push. Nâng cấp sau này có thể dùng Decap CMS để sửa qua web, hoặc database khi số game lớn.
+- Thêm/sửa game bằng cách sửa `data/games.json` rồi push (trang quản trị `/admin` hiện chỉ quản lý bài viết, chưa quản lý game). Đăng nhập `/admin` cần quản trị viên tự tạo GitHub OAuth App và đặt `OAUTH_GITHUB_CLIENT_ID`/`OAUTH_GITHUB_CLIENT_SECRET` trên Vercel theo mục Đăng bài viết; chưa làm bước đó thì đăng bài bằng file Markdown trong `content/posts`.
 - Báo link hỏng qua nút Facebook `https://facebook.com/khahdihdz`, chưa có form gửi dữ liệu vì chưa có backend.
 - Manifest PWA cơ bản để thêm vào màn hình chính; không có service worker cache trang tải game, tránh hiển thị link cũ.

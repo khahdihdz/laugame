@@ -1,0 +1,74 @@
+backend:
+  name: github
+  repo: khahdihdz/laugame
+  branch: main
+  # OAuth provider nằm ngay trong app Next.js này (app/api/auth + app/api/callback),
+  # không dùng dịch vụ OAuth ngoài. base_url trỏ về chính trang web.
+  # Decap mở popup tới {base_url}/{auth_endpoint}?provider=github&site_id=<host>&scope=repo.
+  # Callback của OAuth App phải là https://laugame.vercel.app/api/callback.
+  base_url: https://laugame.vercel.app
+  auth_endpoint: api/auth
+
+# Ảnh tải lên từ trang admin sẽ nằm trong repo, thư mục public/images/posts
+media_folder: "public/images/posts"
+public_folder: "/images/posts"
+
+# Đăng bài kiểu đơn giản: bấm Công bố là lên luôn, không qua board nhiều cột
+# của editorial_workflow (rất chật trên điện thoại).
+publish_mode: simple
+
+site_url: https://laugame.vercel.app
+display_url: https://laugame.vercel.app
+logo_url: /logo.png
+
+locale: "vi"
+
+# Slug sinh từ tiêu đề, bỏ dấu tiếng Việt (Decap slugify mặc định giữ ký tự
+# Unicode; encoding ascii + clean_accents ép về chữ không dấu cho URL đẹp).
+slug:
+  encoding: "ascii"
+  clean_accents: true
+  sanitize_replacement: "-"
+
+collections:
+  - name: "posts"
+    label: "Bài viết"
+    folder: "content/posts"
+    create: true
+    slug: "{{slug}}"
+    extension: "md"
+    format: "frontmatter"
+    editor:
+      # Tắt pane xem trước: trên điện thoại pane preview đẩy trang tràn ngang.
+      # Viết xong xem trực tiếp trên web thật.
+      preview: false
+    fields:
+      - { label: "Tiêu đề", name: "title", widget: "string" }
+      - { label: "Ngày đăng", name: "date", widget: "datetime", format: "YYYY-MM-DD", time_format: false }
+      - label: "Chuyên mục"
+        name: "category"
+        widget: "select"
+        options:
+          - { label: "Tin game", value: "tin-game" }
+          - { label: "Hướng dẫn", value: "huong-dan" }
+          - { label: "Việt hóa", value: "viet-hoa" }
+          - { label: "Cập nhật", value: "cap-nhat" }
+        default: "tin-game"
+      - { label: "Mô tả ngắn", name: "description", widget: "text" }
+      # Ảnh thumbnail hiện trên thẻ bài và làm ảnh chia sẻ. Không bắt buộc:
+      # bài không chọn ảnh sẽ tự dùng /og-image.png của web.
+      # Ảnh tải lên qua widget này nằm ở public/images/posts (media_folder ở trên).
+      - { label: "Ảnh thumbnail", name: "thumbnail", widget: "image", required: false, default: "/og-image.png" }
+      - { label: "Thẻ (tags)", name: "tags", widget: "list", default: [] }
+      # Bật nháp thì bài không hiện trên web, không vào sitemap/RSS.
+      - { label: "Bài nháp (ẩn khỏi web)", name: "draft", widget: "boolean", default: false }
+      # Nguồn bài viết: mặc định "Lẩu Game" cho bài gốc; bài sưu tầm/dịch lại
+      # thì ghi tên nguồn và dán link của ĐÚNG bài viết gốc vào "Link bài viết nguồn".
+      - { label: "Nguồn bài viết", name: "source", widget: "string", required: false, default: "Lẩu Game" }
+      - { label: "Link bài viết nguồn", name: "sourceUrl", widget: "string", required: false, hint: "Link tới đúng bài viết gốc (để trống nếu là bài gốc của Lẩu Game)" }
+      - label: "Nội dung"
+        name: "body"
+        widget: "markdown"
+        # Toolbar rút gọn cho vừa chiều ngang điện thoại; định dạng nâng cao
+        # vẫn gõ Markdown trực tiếp được.
+        buttons: ["bold", "italic", "heading-two", "heading-three", "link", "quote", "bulleted-list", "numbered-list", "code"]

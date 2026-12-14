@@ -1,6 +1,8 @@
 import Link from "next/link";
 import GameCard from "@/components/GameCard";
 import LatestGames from "@/components/LatestGames";
+import PostCard from "@/components/PostCard";
+import { getAllPosts } from "@/lib/posts";
 import { CATEGORIES, PUBLISHED_GAMES, gamesByCategory, siteStats } from "@/lib/games";
 import { SITE_NAME, SITE_SUBTITLE, SITE_TAGLINE } from "@/lib/site";
 
@@ -135,6 +137,25 @@ export default function HomePage() {
           Muốn lọc theo Android, dung lượng, offline?{" "}
           <Link href="/games" className="font-bold text-accent underline">
             Mở trang tất cả game
+          </Link>
+        </p>
+      </Section>
+
+      <Section
+        id="bai-viet"
+        title="Bài viết mới nhất"
+        description="Tin game, hướng dẫn cài đặt, Việt hóa và cập nhật từ Lẩu Game."
+      >
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {getAllPosts()
+            .slice(0, 3)
+            .map((post) => (
+              <PostCard key={post.slug} post={post} />
+            ))}
+        </div>
+        <p className="mt-6 text-center text-sm">
+          <Link href="/bai-viet" className="font-bold text-accent underline">
+            Xem tất cả bài viết
           </Link>
         </p>
       </Section>
