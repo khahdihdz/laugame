@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
-<title>Nhảy Qua Mây — Game nhỏ kiểm chứng Game Loop</title>
+<title>Nhảy Qua Mây</title>
 <style>
   * { box-sizing: border-box; }
   :root{
@@ -107,12 +107,6 @@
   button:focus-visible{outline:3px solid var(--accent2);outline-offset:2px;}
   button[disabled]{opacity:.45;cursor:default;}
   .hint{color:var(--muted);font-size:14px;line-height:1.45;margin:0;}
-  .verify{
-    background:var(--panel);border:1px solid var(--line);border-radius:16px;
-    padding:10px 14px;font-size:13.5px;line-height:1.55;color:var(--muted);
-    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-  }
-  .verify strong{color:var(--ink);}
   .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
   @media (max-width:560px){
     body{padding:10px 10px max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));}
@@ -181,26 +175,6 @@
   }
   .controls button{flex:0 1 auto;min-height:42px;padding:8px 14px;font-size:14.5px;line-height:1.15;}
 
-  .verify-backdrop{
-    position:absolute;inset:0;z-index:9;display:flex;align-items:center;justify-content:center;
-    background:rgba(30,15,45,.48);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
-    padding:calc(14px + env(safe-area-inset-top,0px)) calc(12px + env(safe-area-inset-right,0px))
-            calc(14px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))
-            calc(12px + env(safe-area-inset-left,0px));
-  }
-  .verify-backdrop[hidden]{display:none;}
-  .verify-panel{
-    width:min(640px,100%);max-height:100%;overflow:auto;text-align:left;
-    background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:20px;
-    padding:18px 20px;box-shadow:var(--shadow);
-    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-    font-size:14.5px;line-height:1.6;
-  }
-  .verify-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px;}
-  .verify-head h2{margin:0;font-size:22px;line-height:1.2;font-weight:900;}
-  .verify-head button{flex:0 0 auto;min-height:40px;padding:7px 14px;font-size:14px;}
-  .verify-panel p{margin:8px 0;color:var(--muted);}
-  .verify-panel strong{color:var(--ink);}
 
   .toast{
     position:absolute;z-index:10;left:50%;pointer-events:none;
@@ -282,7 +256,6 @@
     }
     .controls button{flex:0 1 auto;min-height:38px;padding:6px 10px;font-size:13px;white-space:nowrap;}
     .toast{bottom:calc(58px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));}
-    .verify-panel{padding:14px 16px;}
   }
 </style>
 </head>
@@ -346,21 +319,6 @@
       <button id="btnQuality2" type="button" aria-pressed="true">Đồ họa: Cao</button>
       <button id="btnRestart2" type="button">↻ Chơi lại</button>
       <button class="btn-fullscreen" type="button" aria-pressed="false">⛶ <span class="fs-text">Toàn màn hình</span></button>
-      <button id="btnVerify" type="button" aria-haspopup="dialog">Kiểm chứng</button>
-    </div>
-
-    <div class="verify-backdrop" id="verifyBackdrop" hidden>
-      <div class="verify-panel" id="verifyPanel" role="dialog" aria-modal="true" aria-labelledby="verifyTitle">
-        <div class="verify-head">
-          <h2 id="verifyTitle">Kiểm chứng Game Loop</h2>
-          <button id="btnVerifyClose" type="button">✕ Đóng</button>
-        </div>
-        <p><strong>Kiểm chứng Game Loop</strong> — ngân sách Quick Play (tối đa 3 lượt cải tiến sau bản chơi được đầu tiên).
-        Skill đã dùng: <strong>gamedev_router</strong>, <strong>game_loop</strong>, <strong>platformer</strong>,
-        <strong>game_feel</strong>, <strong>game_ui_ux</strong>, <strong>game_visuals</strong>, <strong>web_game_playtest</strong>.
-        <span id="passNote">Đã dùng <strong>3/3 lượt cải tiến</strong>: (1) mây mở đầu dài hơn, khe đầu tiên nhỏ và sao dạy chơi ngay trên mây đầu; (2) căn mặt mây đúng mặt đáp, thêm bóng nhân vật để canh điểm đáp, giới hạn tổ hợp khe rộng + mây cao và nới mây khi tốc độ tăng; (3) nâng cấp đồ họa — hoàng hôn nhiều lớp thị sai, mây có chiều sâu và viền sáng, nhân vật chi tiết hơn, sao phát sáng, hiệu ứng bụi/vệt chuyển động và nút Đồ họa Cao/Thấp; vật lý, độ khó và điểm số giữ nguyên.</span></p>
-        <p>Mẹo: bấm nhảy hơi sớm trước khi chạm mây vẫn được — game nhớ cú bấm trong 0,12 giây, và rời mép mây rồi vẫn nhảy được trong 0,10 giây.</p>
-      </div>
     </div>
 
     <div class="toast" id="toast" aria-hidden="true"></div>
@@ -412,12 +370,8 @@
   var btnSound = document.getElementById("btnSound");
   var btnQuality = document.getElementById("btnQuality");
   var btnQuality2 = document.getElementById("btnQuality2");
-  var btnVerify = document.getElementById("btnVerify");
-  var btnVerifyClose = document.getElementById("btnVerifyClose");
-  var verifyBackdrop = document.getElementById("verifyBackdrop");
   var toast = document.getElementById("toast");
   var liveRegion = document.getElementById("liveRegion");
-  var verifyOpen = false;
 
   var viewW = 960, viewH = 540;
   var platformMinY = viewH * 0.54, platformMaxY = viewH * 0.80;
@@ -683,7 +637,6 @@
   }
 
   stage.addEventListener("pointerdown", function(ev){
-    if(verifyOpen) return;                    // đang đọc panel kiểm chứng: không nhảy/bắt đầu phía sau
     if(ev.target.closest("button")) return;   // nút bấm không bao giờ kích hoạt nhảy
     if(state !== "playing" && ev.target.closest(".card")) return; // chạm vào thẻ chữ không bắt đầu ván
     ev.preventDefault();
@@ -695,11 +648,6 @@
   stage.addEventListener("contextmenu", function(ev){ ev.preventDefault(); });
 
   window.addEventListener("keydown", function(ev){
-    if(verifyOpen){
-      if(ev.code === "Escape") closeVerify();
-      if(ev.code === "Space" || ev.code === "ArrowUp" || ev.code === "KeyW") ev.preventDefault();
-      return;
-    }
     if(ev.code === "Space" || ev.code === "ArrowUp" || ev.code === "KeyW"){
       ev.preventDefault(); // Space luôn là nhảy, không kích hoạt lại nút đang giữ tiêu điểm
       if(!ev.repeat) pressJump();
@@ -800,24 +748,6 @@
     window.setTimeout(resize, 30);
   });
   syncFullscreen();
-
-  // ---------- Panel kiểm chứng: lớp phủ thu gọn, không chiếm chỗ của sân chơi ----------
-  function openVerify(){
-    verifyOpen = true;
-    verifyBackdrop.hidden = false;
-    if(state === "playing") setState("paused"); // đọc panel thì ván chờ, không thua oan phía sau
-    btnVerifyClose.focus();
-  }
-  function closeVerify(){
-    verifyOpen = false;
-    verifyBackdrop.hidden = true;
-    btnVerify.focus();
-  }
-  btnVerify.addEventListener("click", function(){ openVerify(); });
-  btnVerifyClose.addEventListener("click", function(){ closeVerify(); });
-  verifyBackdrop.addEventListener("pointerdown", function(ev){
-    if(ev.target === verifyBackdrop) closeVerify();
-  });
 
   document.addEventListener("visibilitychange", function(){
     if(document.hidden && state === "playing") setState("paused");
@@ -1979,7 +1909,7 @@
   updateHud(true);
   requestAnimationFrame(frame);
 
-  // Móc kiểm chứng cho lượt chơi thử tự động (chỉ đọc trạng thái + gửi phím thật qua DOM)
+  // Móc kiểm tra cho lượt chơi thử tự động (chỉ đọc trạng thái + gửi phím thật qua DOM)
   window.__nhayQuaMay = {
     state: function(){ return state; },
     score: function(){ return score; },
@@ -1991,7 +1921,6 @@
     quality: function(){ return quality; },
     particles: function(){ return particles.length; },
     view: function(){ return {w:Math.round(viewW), h:Math.round(viewH)}; },
-    verifyOpen: function(){ return verifyOpen; },
     fullscreen: function(){ return !!document.fullscreenElement; }
   };
 })();

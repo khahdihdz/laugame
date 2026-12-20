@@ -120,11 +120,11 @@
       "/images/games/nhay-qua-may/shot-2.svg",
       "/images/games/nhay-qua-may/shot-3.svg"
     ],
-    "version": "1.1.0",
+    "version": "1.1.1",
     "versionCode": null,
     "packageName": "",
     "fileType": "Web",
-    "fileSizeBytes": 88239,
+    "fileSizeBytes": 83690,
     "minAndroid": "",
     "architectures": [],
     "languages": [
@@ -136,8 +136,8 @@
     "rating": null,
     "downloads": 0,
     "releasedAt": "2026-12-20",
-    "updatedAt": "2026-12-20",
-    "sha256": "6cae2cfa60185db08d2027b19f84369d5914791708a88d45bdd2bc081aecd925",
+    "updatedAt": "2026-12-21",
+    "sha256": "aed30b68714f4209219cf473b9709b07247e548be36eb9b878c3d99a5a03a794",
     "sourceUrl": "https://github.com/khahdihdz/laugame",
     "downloadLinks": [
       {
@@ -147,6 +147,14 @@
       }
     ],
     "changelog": [
+      {
+        "version": "1.1.1",
+        "date": "2026-12-21",
+        "notes": [
+          "Loại bỏ nút và bảng kiểm chứng Game Loop khỏi màn hình chơi, hàng nút dưới gọn hơn.",
+          "Lối chơi giữ nguyên: vật lý nhảy, điểm sao +25, trần tốc độ 2,0× và kỷ lục trên máy không đổi."
+        ]
+      },
       {
         "version": "1.1.0",
         "date": "2026-12-20",
