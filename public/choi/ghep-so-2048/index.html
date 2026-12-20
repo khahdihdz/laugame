@@ -1,0 +1,55 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Ghép Số 2048 — Lẩu Game</title><style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#171208;color:#fff7e6;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
+body{display:flex;flex-direction:column;align-items:center;padding:10px;gap:8px}
+h1{font-size:20px;margin:0}.hud{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;font-size:14px}
+.pill{background:#2e2410;border:1px solid #6b551f;border-radius:999px;padding:5px 12px}
+#wrap{position:relative;width:min(94vw,58dvh,480px);aspect-ratio:1}
+#board{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;background:#241b0c;border:2px solid #6b551f;border-radius:16px;padding:8px;width:100%;height:100%;touch-action:none}
+.cell{display:flex;align-items:center;justify-content:center;border-radius:10px;background:#332813;font-weight:900;font-size:clamp(18px,6vw,34px);transition:transform .08s}
+#overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(20,14,4,.82);border-radius:16px;text-align:center;padding:16px}
+#overlay[hidden]{display:none}button{min-height:44px;padding:10px 18px;border:0;border-radius:12px;background:#f59e0b;color:#1c1204;font-weight:800;font-size:16px;cursor:pointer}
+button.ghost{background:#2e2410;color:#fff7e6;border:1px solid #6b551f}.hint{font-size:13px;color:#d8c391;text-align:center;margin:0}
+</style></head><body>
+<h1>🔢 Ghép Số 2048</h1>
+<div class="hud"><span class="pill">Điểm: <b id="score">0</b></span><span class="pill">Kỷ lục: <b id="best">0</b></span><span class="pill">Ô lớn nhất: <b id="maxTile">2</b></span></div>
+<div id="wrap"><div id="board" aria-label="Bàn chơi Ghép Số 2048"></div>
+<div id="overlay" hidden><div id="msg" style="font-size:20px;font-weight:800"></div><div style="display:flex;gap:8px"><button id="continueBtn">Chơi tiếp</button><button class="ghost" id="againBtn">↻ Ván mới</button></div></div></div>
+<button class="ghost" id="restartBtn">↻ Chơi lại từ đầu</button>
+<p class="hint">Vuốt hoặc bấm phím mũi tên để trượt các ô. Hai ô giống nhau chạm nhau sẽ ghép thành một ô gấp đôi. Đạt ô 2048 là thắng — bạn vẫn chơi tiếp được. Hết nước đi là thua.</p>
+<script>
+"use strict";var grid,score,won,over,best=+(localStorage.getItem("ghep-so-2048-best")||0);
+var COLORS={2:"#eee4da",4:"#ede0c8",8:"#f2b179",16:"#f59563",32:"#f67c5f",64:"#f65e3b",128:"#edcf72",256:"#edcc61",512:"#edc850",1024:"#edc53f",2048:"#edc22e"};
+function emptyCells(){var r=[];for(var i=0;i<16;i++)if(!grid[i])r.push(i);return r}
+function addTile(){var e=emptyCells();if(!e.length)return;grid[e[(Math.random()*e.length)|0]]=Math.random()<0.9?2:4}
+function reset(){grid=new Array(16).fill(0);score=0;won=false;over=false;addTile();addTile();document.getElementById("overlay").hidden=true;render()}
+function render(){var b=document.getElementById("board");b.innerHTML="";
+grid.forEach(function(v){var d=document.createElement("div");d.className="cell";d.textContent=v||"";
+if(v){d.style.background=COLORS[v]||"#3c3a32";d.style.color=v<=4?"#776e65":"#f9f6f2";if(v>=1024)d.style.fontSize="clamp(15px,5vw,28px)"}b.appendChild(d)});
+document.getElementById("score").textContent=score;document.getElementById("best").textContent=best;
+document.getElementById("maxTile").textContent=Math.max.apply(null,grid)}
+function slide(row){var a=row.filter(function(v){return v});for(var i=0;i<a.length-1;i++){if(a[i]===a[i+1]){a[i]*=2;score+=a[i];a.splice(i+1,1)}}while(a.length<4)a.push(0);return a}
+function move(dir){if(over)return;var before=grid.join(",");
+for(var i=0;i<4;i++){var idx=[],row=[];
+for(var j=0;j<4;j++){var k=dir==="left"?i*4+j:dir==="right"?i*4+(3-j):dir==="up"?j*4+i:(3-j)*4+i;idx.push(k);row.push(grid[k])}
+var out=slide(row);idx.forEach(function(k,n){grid[k]=out[n]})}
+if(grid.join(",")===before)return;
+addTile();
+if(score>best){best=score;localStorage.setItem("ghep-so-2048-best",best)}
+render();
+if(!won&&grid.indexOf(2048)>=0){won=true;showOverlay("🎉 Thắng rồi! Bạn đã đạt ô 2048 với "+score+" điểm. Chơi tiếp để phá kỷ lục nhé!");return}
+if(!canMove()){over=true;showOverlay("Hết nước đi rồi! Điểm của bạn: "+score)}}
+function canMove(){if(emptyCells().length)return true;
+for(var i=0;i<4;i++)for(var j=0;j<4;j++){var v=grid[i*4+j];if(j<3&&grid[i*4+j+1]===v)return true;if(i<3&&grid[(i+1)*4+j]===v)return true}return false}
+function showOverlay(t){document.getElementById("msg").textContent=t;document.getElementById("continueBtn").style.display=over?"none":"";document.getElementById("overlay").hidden=false}
+document.getElementById("continueBtn").onclick=function(){document.getElementById("overlay").hidden=true};
+document.getElementById("againBtn").onclick=reset;
+document.getElementById("restartBtn").onclick=reset;
+addEventListener("keydown",function(e){var m={ArrowUp:"up",ArrowDown:"down",ArrowLeft:"left",ArrowRight:"right",w:"up",s:"down",a:"left",d:"right"};
+if(m[e.key]){move(m[e.key]);e.preventDefault()}});
+var tx=0,ty=0,board=document.getElementById("board");
+board.addEventListener("touchstart",function(e){tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+board.addEventListener("touchend",function(e){var dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;
+if(Math.max(Math.abs(dx),Math.abs(dy))<24)return;
+move(Math.abs(dx)>Math.abs(dy)?(dx>0?"right":"left"):(dy>0?"down":"up"))},{passive:true});
+reset();
+</script></body></html>

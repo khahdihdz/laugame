@@ -5,7 +5,7 @@ import { siteUrl } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = siteUrl();
-  const staticPages = ["", "/games", "/bai-viet", "/huong-dan-cai-dat", "/gioi-thieu", "/dieu-khoan"];
+  const staticPages = ["", "/choi", "/games", "/bai-viet", "/huong-dan-cai-dat", "/gioi-thieu", "/dieu-khoan"];
   return [
     ...staticPages.map((path) => ({
       url: `${base}${path}`,
@@ -28,6 +28,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: post.date ? new Date(`${post.date}T00:00:00Z`) : undefined,
       changeFrequency: "monthly" as const,
       priority: 0.8,
+    })),
+    ...PUBLISHED_GAMES.filter((g) => g.fileType === "Web").map((game) => ({
+      url: `${base}/choi/${game.slug}`,
+      lastModified: new Date(`${game.updatedAt}T00:00:00Z`),
+      changeFrequency: "weekly" as const,
+      priority: 0.9,
     })),
     // Chỉ game đã đăng mới vào sitemap; game nháp bị loại bởi PUBLISHED_GAMES.
     ...PUBLISHED_GAMES.map((game) => ({

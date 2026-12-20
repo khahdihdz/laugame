@@ -1,6 +1,7 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
+import ServiceWorkerRegister from "@/components/ServiceWorkerRegister";
 import { SITE_NAME, SITE_SUBTITLE, SITE_TAGLINE, siteUrl } from "@/lib/site";
 import "./globals.css";
 
@@ -11,7 +12,10 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_NAME}`,
   },
   description: `${SITE_SUBTITLE}. Tìm game Android theo thể loại, xem rõ phiên bản, dung lượng, yêu cầu Android và nguồn tải trước khi cài.`,
-  icons: { icon: "/logo.png" },
+  icons: { icon: "/logo.png", apple: "/logo.png" },
+  manifest: "/manifest.webmanifest",
+  appleWebApp: { capable: true, title: SITE_NAME, statusBarStyle: "black-translucent" },
+  other: { "mobile-web-app-capable": "yes" },
   openGraph: {
     type: "website",
     locale: "vi_VN",
@@ -28,6 +32,13 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = {
+  themeColor: "#0b1020",
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
+
 const themeScript = `(function(){try{var t=localStorage.getItem("laugame-theme");if(t==="light"){document.documentElement.classList.remove("dark")}else{document.documentElement.classList.add("dark")}}catch(e){document.documentElement.classList.add("dark")}})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -40,6 +51,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <main>{children}</main>
         <Footer />
+        <ServiceWorkerRegister />
       </body>
     </html>
   );

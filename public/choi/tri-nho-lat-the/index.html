@@ -1,0 +1,56 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Trí Nhớ Lật Thẻ — Lẩu Game</title><style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#120b24;color:#f1eaff;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
+body{display:flex;flex-direction:column;align-items:center;padding:10px;gap:8px}
+h1{font-size:20px;margin:0}.hud{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;font-size:14px}
+.pill{background:#241743;border:1px solid #55408f;border-radius:999px;padding:5px 12px}
+.levels{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+button{min-height:44px;padding:8px 14px;border:1px solid #55408f;border-radius:12px;background:#241743;color:#f1eaff;font-weight:700;font-size:14px;cursor:pointer}
+button.active{background:#8b5cf6;color:#fff;border-color:#8b5cf6}
+#board{display:grid;gap:8px;width:min(94vw,56dvh,520px)}
+.card{aspect-ratio:3/4;border-radius:12px;border:2px solid #55408f;background:linear-gradient(145deg,#3b2a6e,#241743);font-size:clamp(24px,7vw,42px);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;color:#c4b5fd}
+.card.open{background:#f5f0ff;border-color:#a78bfa}
+.card.done{background:#14532d;border-color:#22c55e;cursor:default}
+#msg{font-weight:800;min-height:22px;text-align:center}.hint{font-size:13px;color:#b7a8e0;text-align:center;margin:0}
+</style></head><body>
+<h1>🃏 Trí Nhớ Lật Thẻ</h1>
+<div class="levels" role="group" aria-label="Chọn mức độ">
+<button data-level="de">Dễ · 6 cặp</button><button data-level="vua">Vừa · 8 cặp</button><button data-level="kho">Khó · 12 cặp</button>
+</div>
+<div class="hud"><span class="pill">Lượt lật: <b id="moves">0</b></span><span class="pill">Đã ghép: <b id="pairs">0</b></span><span class="pill">Thời gian: <b id="time">0:00</b></span><span class="pill">Kỷ lục ít lượt nhất: <b id="best">—</b></span></div>
+<div id="board" aria-label="Bàn thẻ Trí Nhớ Lật Thẻ"></div>
+<div id="msg"></div>
+<button id="restartBtn">↻ Chơi lại</button>
+<p class="hint">Chạm để lật thẻ, ghép đúng hai thẻ giống nhau. Một lượt tính khi bạn lật đủ hai thẻ. Ghép hết các cặp với càng ít lượt càng giỏi.</p>
+<script>
+"use strict";var ICONS=["🍎","🍌","🍇","🍓","🍊","🍍","🥝","🍑","🍒","🥭","🍋","🫐"];
+var LEVELS={de:{pairs:6,cols:4},vua:{pairs:8,cols:4},kho:{pairs:12,cols:6}};
+var level="de",open=[],done=0,moves=0,lock=false,startAt=null,timer=null,seconds=0;
+function bestKey(){return "tri-nho-lat-the-best-"+level}
+function showBest(){var b=localStorage.getItem(bestKey());document.getElementById("best").textContent=b?b+" lượt":"—"}
+function fmt(s){return ((s/60)|0)+":"+String(s%60).padStart(2,"0")}
+function reset(){var cfg=LEVELS[level];open=[];done=0;moves=0;lock=false;startAt=null;seconds=0;clearInterval(timer);
+document.getElementById("moves").textContent=0;document.getElementById("pairs").textContent="0/"+cfg.pairs;
+document.getElementById("time").textContent="0:00";document.getElementById("msg").textContent="";showBest();
+document.querySelectorAll("[data-level]").forEach(function(b){b.classList.toggle("active",b.dataset.level===level)});
+var deck=ICONS.slice(0,cfg.pairs).concat(ICONS.slice(0,cfg.pairs));
+for(var i=deck.length-1;i>0;i--){var j=(Math.random()*(i+1))|0;var t=deck[i];deck[i]=deck[j];deck[j]=t}
+var board=document.getElementById("board");board.innerHTML="";board.style.gridTemplateColumns="repeat("+cfg.cols+",1fr)";
+deck.forEach(function(icon){var c=document.createElement("button");c.className="card";c.textContent="❔";c.dataset.icon=icon;
+c.setAttribute("aria-label","Thẻ úp");c.onclick=function(){flip(c)};board.appendChild(c)})}
+function flip(card){if(lock||card.classList.contains("open")||card.classList.contains("done"))return;
+if(!startAt){startAt=Date.now();timer=setInterval(function(){seconds=((Date.now()-startAt)/1000)|0;document.getElementById("time").textContent=fmt(seconds)},500)}
+card.classList.add("open");card.textContent=card.dataset.icon;open.push(card);
+if(open.length<2)return;
+moves++;document.getElementById("moves").textContent=moves;lock=true;
+var a=open[0],b=open[1];open=[];
+if(a.dataset.icon===b.dataset.icon){setTimeout(function(){a.classList.add("done");b.classList.add("done");done++;
+document.getElementById("pairs").textContent=done+"/"+LEVELS[level].pairs;lock=false;checkWin()},300)}
+else setTimeout(function(){a.classList.remove("open");b.classList.remove("open");a.textContent="❔";b.textContent="❔";lock=false},750)}
+function checkWin(){if(done<LEVELS[level].pairs)return;clearInterval(timer);
+var prev=+(localStorage.getItem(bestKey())||0);var isBest=!prev||moves<prev;
+if(isBest)localStorage.setItem(bestKey(),moves);showBest();
+document.getElementById("msg").textContent="🎉 Thắng rồi! Ghép hết "+done+" cặp trong "+moves+" lượt, "+fmt(seconds)+(isBest?" — kỷ lục mới!":"")}
+document.querySelectorAll("[data-level]").forEach(function(b){b.onclick=function(){level=b.dataset.level;reset()}});
+document.getElementById("restartBtn").onclick=reset;
+reset();
+</script></body></html>
