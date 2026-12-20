@@ -16,6 +16,7 @@ import {
   isVietnamese,
   languageName,
   relatedGames,
+  type Game,
 } from "@/lib/games";
 import { SITE_NAME, siteUrl } from "@/lib/site";
 
@@ -56,13 +57,29 @@ export async function generateMetadata({
   };
 }
 
-function installNotes(fileType: string): string[] {
+function installNotes(game: Game): string[] {
+  const fileType = game.fileType;
   if (fileType === "Web") {
+    if (game.slug === "co-ty-phu-3d") {
+      return [
+        "Bấm “Chơi ngay”, chọn 2–4 người chơi (đấu bot hoặc chơi chung máy) và mẫu quân cờ 3D, rồi bấm Bắt đầu để camera hạ thấp xuống sau quân.",
+        "Tới lượt, bấm Tung xúc xắc; xúc xắc hiện rõ kết quả rồi quân tự nhảy từng ô, camera chạy theo sau quân ở góc nhìn thứ ba.",
+        "Dừng ở ô đất trống thì chọn mua hoặc bỏ qua để đấu giá; đủ bộ màu mới xây được nhà, xây đều tối đa 4 nhà rồi nâng khách sạn.",
+        "Chạm vào ô để xem tên, giá và tiền thuê; dùng nút Toàn bàn để xem tổng thể, Theo quân 3D để quay lại sau quân, và giảm Chất lượng nếu máy yếu.",
+      ];
+    }
+    if (game.slug === "nhay-qua-may") {
+      return [
+        "Bấm “Chơi ngay” để mở game ngay trên trình duyệt, không cần tải hay cài đặt gì thêm.",
+        "Chạm màn hình, bấm chuột hoặc nhấn Space/phím ↑ để nhảy; giữ lâu hơn để nhảy cao hơn.",
+        "Ăn sao được +25 điểm, tốc độ tăng dần tới trần 2,0×; rơi khỏi mây là thua, bấm chơi lại để vào ván mới.",
+        "Bạn có thể bật Toàn màn hình, tạm dừng, tắt âm thanh hoặc chọn Đồ họa Thấp nếu máy yếu; kỷ lục được lưu trên máy của bạn.",
+      ];
+    }
     return [
       "Bấm “Chơi ngay” để mở game ngay trên trình duyệt, không cần tải hay cài đặt gì thêm.",
-      "Chạm màn hình, bấm chuột hoặc nhấn Space/phím ↑ để nhảy; giữ lâu hơn để nhảy cao hơn.",
-      "Ăn sao được +25 điểm, tốc độ tăng dần tới trần 2,0×; rơi khỏi mây là thua, bấm chơi lại để vào ván mới.",
-      "Bạn có thể bật Toàn màn hình, tạm dừng, tắt âm thanh hoặc chọn Đồ họa Thấp nếu máy yếu; kỷ lục được lưu trên máy của bạn.",
+      "Điều khiển bằng chạm màn hình, chuột hoặc bàn phím theo hướng dẫn hiện trong game.",
+      "Sau lần mở đầu, game chơi offline được khi trình duyệt còn giữ bộ nhớ đệm hoặc đã cài ứng dụng PWA.",
     ];
   }
   if (fileType === "APK") {
@@ -275,7 +292,7 @@ export default async function GameDetailPage({
           <section className="mt-10">
             <h2 className="text-xl font-extrabold">{isWeb ? "Cách chơi" : `Hướng dẫn cài đặt ${game.fileType}`}</h2>
             <ol className="mt-3 list-decimal space-y-2 pl-5 leading-relaxed text-muted">
-              {installNotes(game.fileType).map((note) => (
+              {installNotes(game).map((note) => (
                 <li key={note}>{note}</li>
               ))}
             </ol>
