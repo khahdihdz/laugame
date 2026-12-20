@@ -112,6 +112,10 @@ for (const game of games) {
   }
   checkLocalImage(slug, "icon", game.icon);
   checkLocalImage(slug, "banner", game.banner);
+  if (game.shareImage !== undefined) checkLocalImage(slug, "shareImage", game.shareImage);
+  if (game.shareDescription !== undefined && (typeof game.shareDescription !== "string" || game.shareDescription.trim() === "")) {
+    fail(slug, "shareDescription phải là chuỗi không rỗng khi có mặt.");
+  }
   if (!Array.isArray(game.screenshots) || game.screenshots.length === 0) {
     fail(slug, "cần ít nhất 1 ảnh chụp màn hình.");
   } else {

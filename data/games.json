@@ -18,13 +18,14 @@
       "3d",
       "nhieu-nguoi-choi"
     ],
-    "shortDescription": "Cờ tỷ phú 3D tiếng Việt: quân cờ và nhà cửa 3D, tên in rõ trên từng ô đất, camera chạy theo sau quân — chơi ngay trên trình duyệt.",
+    "shortDescription": "Cờ tỷ phú 3D tiếng Việt: quân cờ và nhà cửa 3D, tên in rõ trên từng ô đất, camera chạy theo sau quân, chơi online P2P bằng mã phòng — ngay trên trình duyệt.",
     "description": "Cờ Tỷ Phú 3D là game cờ bàn 40 ô địa danh Việt Nam với đồ họa 3D: 6 mẫu quân cờ (ô tô, xe máy, máy bay, chó, mũ, thuyền) nhảy từng ô theo xúc xắc, nhà cấp 1–4 và khách sạn mọc trên ô đất, tên và giá in lớn ngay trên mặt ô. Trước khi chơi camera hiện toàn bộ bàn cờ, bấm Bắt đầu máy quay hạ thấp xuống sau quân và chạy theo ở góc nhìn thứ ba; xúc xắc tung ở vùng trống phía trước quân cho dễ nhìn.\n\nChơi 2–4 người đấu bot AI hoặc nhiều người chung một máy, đủ luật mua đất, tiền thuê, xây nhà theo bộ màu, bán nhà/cầm cố, thẻ Cơ Hội/Khí Vận, nhà tù, đấu giá, giao dịch và phá sản. Khung cảnh thành phố thu nhỏ Việt Nam quanh bàn, có nút chất lượng và tắt bóng/hiệu ứng cho máy yếu, lưu ván bằng file tải về máy. Chạy thẳng trên trình duyệt điện thoại và máy tính, không cần cài đặt, không quảng cáo và không mua trong ứng dụng.",
     "features": [
       "Quân cờ 3D 6 mẫu: ô tô, xe máy, máy bay, chó, mũ, thuyền",
       "Nhà cấp 1–4 và khách sạn 3D trên ô đất, tên và giá in rõ trên mặt ô",
       "Camera toàn bàn trước khi chơi, hạ thấp sau quân và chạy theo góc nhìn thứ ba",
       "Xúc xắc 3D tung ở nơi dễ nhìn, hiện rõ tổng điểm trước khi quân đi",
+      "Chơi online P2P WebRTC bằng mã phòng 5 ký tự, chat trong phòng, bot lấp ghế",
       "2–4 người chơi: đấu bot AI hoặc nhiều người chung một máy",
       "Đủ luật mua đất, tiền thuê, xây nhà, cầm cố, đấu giá, giao dịch, phá sản",
       "Khung cảnh thành phố thu nhỏ, nút chất lượng Nhẹ/Vừa/Cao cho máy yếu",
@@ -37,11 +38,11 @@
       "/images/games/co-ty-phu-3d/shot-2.svg",
       "/images/games/co-ty-phu-3d/shot-3.svg"
     ],
-    "version": "1.0.0",
+    "version": "1.1.0",
     "versionCode": null,
     "packageName": "",
     "fileType": "Web",
-    "fileSizeBytes": 1332110,
+    "fileSizeBytes": 1402683,
     "minAndroid": "",
     "architectures": [],
     "languages": [
@@ -54,7 +55,7 @@
     "downloads": 0,
     "releasedAt": "2026-12-20",
     "updatedAt": "2026-12-20",
-    "sha256": "b7f438b6edb02d88ecbdd8272d6724ef4ef3a4e630e4affe722468de24f21ca9",
+    "sha256": "4542ce002cc2c41d1d34f18cce82ad35c9d338917b11f4b0104d0f8bfdc13e1a",
     "sourceUrl": "https://github.com/khahdihdz/laugame",
     "downloadLinks": [
       {
@@ -64,6 +65,14 @@
       }
     ],
     "changelog": [
+      {
+        "version": "1.1.0",
+        "date": "2026-12-20",
+        "notes": [
+          "Thêm chơi online P2P WebRTC: tạo/vào phòng bằng mã 5 ký tự hoặc link mời, phòng chờ, chat, bot lấp ghế, bot tạm điều khiển khi khách mất kết nối.",
+          "Cần máy chủ signaling Cloudflare Worker (mã nguồn trong repo cotyphu/signaling) để tạo phòng; chơi offline với bot/hotseat giữ nguyên."
+        ]
+      },
       {
         "version": "1.0.0",
         "date": "2026-12-20",
@@ -104,6 +113,8 @@
     ],
     "icon": "/images/games/nhay-qua-may/icon.svg",
     "banner": "/images/games/nhay-qua-may/banner.svg",
+    "shareImage": "/og-image.png",
+    "shareDescription": "Chơi Nhảy Qua Mây trên trình duyệt, không cần cài đặt: chạm/giữ để mèo con nhảy qua mây hoàng hôn, ăn sao +25, tốc độ tăng tới trần 2,0×, kỷ lục lưu trên máy. Miễn phí, không quảng cáo trên Lẩu Game.",
     "screenshots": [
       "/images/games/nhay-qua-may/shot-1.svg",
       "/images/games/nhay-qua-may/shot-2.svg",

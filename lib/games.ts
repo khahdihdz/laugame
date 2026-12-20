@@ -29,6 +29,10 @@ export interface Game {
   features: string[];
   icon: string;
   banner: string;
+  /** Ảnh thumbnail 1200x630 khi chia sẻ; bỏ trống thì dùng banner. */
+  shareImage?: string;
+  /** Mô tả thẻ chia sẻ (meta/OG/Twitter); bỏ trống thì dùng shortDescription. */
+  shareDescription?: string;
   screenshots: string[];
   version: string;
   versionCode: number | null;

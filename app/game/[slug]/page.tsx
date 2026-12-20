@@ -36,23 +36,28 @@ export async function generateMetadata({
     game.fileType === "Web"
       ? `Chơi ${game.name} trên trình duyệt — không cần cài đặt`
       : `Tải ${game.name} ${game.version} cho Android (${game.fileType}, ${formatSize(game.fileSizeBytes)})`;
+  const shareDescription = game.shareDescription ?? game.shortDescription;
+  const shareImage = game.shareImage
+    ? { url: game.shareImage, width: 1200, height: 630, alt: `${game.name} trên ${SITE_NAME}` }
+    : { url: game.banner, width: 1200, height: 675, alt: `Ảnh bìa ${game.name}` };
   return {
     title,
-    description: game.shortDescription,
+    description: shareDescription,
     alternates: { canonical: `/game/${game.slug}` },
     openGraph: {
       type: "website",
       locale: "vi_VN",
       siteName: SITE_NAME,
+      ...(game.shareImage ? { url: `${siteUrl()}/game/${game.slug}` } : {}),
       title,
-      description: game.shortDescription,
-      images: [{ url: game.banner, width: 1200, height: 675, alt: `Ảnh bìa ${game.name}` }],
+      description: shareDescription,
+      images: [shareImage],
     },
     twitter: {
       card: "summary_large_image",
       title,
-      description: game.shortDescription,
-      images: [game.banner],
+      description: shareDescription,
+      images: [shareImage.url],
     },
   };
 }
