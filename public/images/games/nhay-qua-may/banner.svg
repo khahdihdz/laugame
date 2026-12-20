@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="Nhảy Qua Mây — chơi ngay trên trình duyệt">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#24104d"/>
+      <stop offset="0.4" stop-color="#5f7fce"/>
+      <stop offset="0.72" stop-color="#ff8f6b"/>
+      <stop offset="1" stop-color="#ffd194"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fff7cc"/>
+      <stop offset="0.5" stop-color="#ffd166"/>
+      <stop offset="1" stop-color="#ff9a76" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#sky)"/>
+  <circle cx="930" cy="210" r="210" fill="url(#sun)"/>
+  <circle cx="930" cy="210" r="88" fill="#ffe9a8"/>
+  <g fill="#ffffff">
+    <path d="M120 96l8 20 20 8-20 8-8 20-8-20-20-8 20-8z" opacity="0.9"/>
+    <path d="M700 84l6 15 15 6-15 6-6 15-6-15-15-6 15-6z" opacity="0.8"/>
+    <path d="M1080 392l7 17 17 7-17 7-7 17-7-17-17-7 17-7z" opacity="0.9"/>
+    <circle cx="300" cy="70" r="4"/><circle cx="520" cy="120" r="3"/><circle cx="820" cy="60" r="4"/>
+  </g>
+  <path d="M0 470 L180 360 L340 455 L520 350 L700 460 L880 370 L1050 455 L1200 390 L1200 675 L0 675Z" fill="#4a3a6b" opacity="0.45"/>
+  <g fill="#ffffff" opacity="0.35">
+    <ellipse cx="220" cy="330" rx="170" ry="42"/>
+    <ellipse cx="620" cy="270" rx="200" ry="46"/>
+    <ellipse cx="1010" cy="350" rx="180" ry="44"/>
+  </g>
+  <g fill="#fff4e6">
+    <ellipse cx="230" cy="560" rx="250" ry="78"/>
+    <ellipse cx="360" cy="512" rx="180" ry="80"/>
+    <ellipse cx="820" cy="592" rx="260" ry="82"/>
+    <ellipse cx="970" cy="540" rx="190" ry="76"/>
+  </g>
+  <g fill="#ffd9c2" opacity="0.9">
+    <ellipse cx="250" cy="596" rx="220" ry="42"/>
+    <ellipse cx="850" cy="628" rx="230" ry="40"/>
+  </g>
+  <g>
+    <path d="M596 392q-86 10-128 66 56 8 104-18z" fill="#e63946"/>
+    <path d="M600 414q-70 22-96 62 48-2 88-30z" fill="#c1123b"/>
+    <ellipse cx="652" cy="424" rx="72" ry="56" fill="#3a2e4f"/>
+    <circle cx="716" cy="382" r="47" fill="#3a2e4f"/>
+    <path d="M686 350l-12-40 38 22zM732 344l12-38 18 38z" fill="#3a2e4f"/>
+    <path d="M688 348l-6-22 20 12zM736 344l7-20 11 20z" fill="#ffb3c1"/>
+    <circle cx="732" cy="378" r="7" fill="#fff"/>
+    <path d="M752 394q13 6 22 0" stroke="#ffb3c1" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <path d="M618 472l-28 46M692 474l24 44" stroke="#3a2e4f" stroke-width="20" stroke-linecap="round"/>
+    <path d="M580 522h42M706 522h44" stroke="#ffd166" stroke-width="17" stroke-linecap="round"/>
+    <path d="M586 430q-54 28-48 76" stroke="#3a2e4f" stroke-width="17" fill="none" stroke-linecap="round"/>
+  </g>
+  <path d="M880 420l13 33 33 13-33 13-13 33-13-33-33-13 33-13z" fill="#ffd166" stroke="#fff3bf" stroke-width="5"/>
+  <path d="M470 300l9 23 23 9-23 9-9 23-9-23-23-9 23-9z" fill="#ffd166" stroke="#fff3bf" stroke-width="4"/>
+  <text x="72" y="150" font-family="system-ui, 'Segoe UI', Arial, sans-serif" font-size="92" font-weight="900" fill="#ffffff" stroke="#2b1055" stroke-width="3">Nhảy Qua Mây</text>
+  <text x="76" y="212" font-family="system-ui, 'Segoe UI', Arial, sans-serif" font-size="36" font-weight="700" fill="#fff3bf">Chơi ngay trên trình duyệt — không cần cài đặt</text>
+  <text x="76" y="262" font-family="system-ui, 'Segoe UI', Arial, sans-serif" font-size="27" fill="#ffffff">Chạm để nhảy · Giữ lâu nhảy cao hơn · Ăn sao +25 điểm</text>
+</svg>

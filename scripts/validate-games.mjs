@@ -11,7 +11,7 @@ const CATEGORY_SLUGS = new Set([
   "hanh-dong", "nhap-vai", "chien-thuat", "dua-xe", "giai-do",
   "mo-phong", "the-thao", "phieu-luu", "indie", "viet-hoa",
 ]);
-const FILE_TYPES = new Set(["APK", "XAPK", "APKS"]);
+const FILE_TYPES = new Set(["APK", "XAPK", "APKS", "Web"]);
 const errors = [];
 const seenSlugs = new Set();
 
@@ -46,7 +46,9 @@ for (const game of games) {
   if (seenSlugs.has(slug)) fail(slug, "slug bị trùng.");
   seenSlugs.add(slug);
 
-  for (const field of ["name", "developer", "shortDescription", "description", "version", "packageName", "minAndroid"]) {
+  const requiredFields = ["name", "developer", "shortDescription", "description", "version"];
+  if (game.fileType !== "Web") requiredFields.push("packageName", "minAndroid");
+  for (const field of requiredFields) {
     if (typeof game[field] !== "string" || game[field].trim() === "") {
       fail(slug, `thiếu trường bắt buộc: ${field}`);
     }
@@ -58,7 +60,7 @@ for (const game of games) {
       if (!CATEGORY_SLUGS.has(cat)) fail(slug, `thể loại không hợp lệ: ${cat}`);
     }
   }
-  if (!FILE_TYPES.has(game.fileType)) fail(slug, `fileType phải là APK/XAPK/APKS (đang là: ${game.fileType})`);
+  if (!FILE_TYPES.has(game.fileType)) fail(slug, `fileType phải là APK/XAPK/APKS/Web (đang là: ${game.fileType})`);
   if (typeof game.fileSizeBytes !== "number" || !Number.isFinite(game.fileSizeBytes) || game.fileSizeBytes <= 0) {
     fail(slug, "fileSizeBytes phải là số byte dương.");
   }
@@ -85,6 +87,12 @@ for (const game of games) {
   } else {
     for (const link of game.downloadLinks) {
       if (!link.label || !link.provider) fail(slug, "mỗi link tải cần label và provider.");
+      if (game.fileType === "Web" && typeof link.url === "string" && link.url.startsWith("/")) {
+        if (!existsSync(join(root, "public", link.url))) {
+          fail(slug, `link chơi Web không tồn tại trong public/: ${link.url}`);
+        }
+        continue;
+      }
       let url;
       try {
         url = new URL(link.url);
@@ -128,5 +136,5 @@ if (errors.length > 0) {
   process.exit(1);
 }
 console.log(
-  `validate:games OK — ${games.length} mục (${published} đã đăng, ${drafts} nháp bị ẩn khỏi web và sitemap), mọi link tải HTTPS, ảnh local đầy đủ.`,
+  `validate:games OK — ${games.length} mục (${published} đã đăng, ${drafts} nháp bị ẩn khỏi web và sitemap), link tải HTTPS hoặc link chơi Web local, ảnh local đầy đủ.`,
 );

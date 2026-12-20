@@ -51,7 +51,7 @@ export default function GameExplorer({
       if (category && !g.categories.includes(category)) return false;
       if (language && !g.languages.includes(language)) return false;
       if (fileType && g.fileType !== fileType) return false;
-      if (android && androidValue(g.minAndroid) > androidValue(android)) return false;
+      if (android && g.fileType !== "Web" && androidValue(g.minAndroid) > androidValue(android)) return false;
       if (iap === "no" && g.hasInAppPurchases) return false;
       if (iap === "yes" && !g.hasInAppPurchases) return false;
       if (offline === "offline" && !g.offline) return false;
@@ -136,10 +136,11 @@ export default function GameExplorer({
           <div>
             <label className={labelClass} htmlFor="explorer-file">Định dạng file</label>
             <select id="explorer-file" value={fileType} onChange={(e) => setFileType(e.target.value)} className={selectClass}>
-              <option value="">APK / XAPK / APKS</option>
+              <option value="">APK / XAPK / APKS / Web</option>
               <option value="APK">APK</option>
               <option value="XAPK">XAPK</option>
               <option value="APKS">APKS</option>
+              <option value="Web">Web — chơi trên trình duyệt</option>
             </select>
           </div>
           <div>

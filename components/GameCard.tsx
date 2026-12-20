@@ -49,7 +49,11 @@ export default function GameCard({ game }: { game: Game }) {
         <dl className="grid grid-cols-2 gap-x-3 gap-y-1 text-xs text-muted [&>div]:min-w-0 [&>div]:[overflow-wrap:anywhere]">
           <div>Phiên bản <span className="font-semibold text-ink">{game.version}</span></div>
           <div>Dung lượng <span className="font-semibold text-ink">{formatSize(game.fileSizeBytes)}</span></div>
-          <div>Android <span className="font-semibold text-ink">{game.minAndroid}+</span></div>
+          {game.fileType === "Web" ? (
+            <div>Nền tảng <span className="font-semibold text-ink">Web</span></div>
+          ) : (
+            <div>Android <span className="font-semibold text-ink">{game.minAndroid}+</span></div>
+          )}
           <div>Cập nhật <span className="font-semibold text-ink">{formatDate(game.updatedAt)}</span></div>
         </dl>
 
@@ -64,7 +68,7 @@ export default function GameCard({ game }: { game: Game }) {
             href={`/game/${game.slug}#tai-xuong`}
             className="flex min-h-11 flex-1 items-center justify-center rounded-lg bg-accent px-3 text-sm font-bold text-accentink"
           >
-            Tải {game.fileType}
+            {game.fileType === "Web" ? "Chơi ngay" : `Tải ${game.fileType}`}
           </Link>
         </div>
       </div>

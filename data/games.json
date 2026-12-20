@@ -1,5 +1,77 @@
 [
   {
+    "slug": "nhay-qua-may",
+    "name": "Nhảy Qua Mây",
+    "developer": "khahdihdz",
+    "publisher": null,
+    "categories": [
+      "hanh-dong",
+      "indie",
+      "viet-hoa"
+    ],
+    "tags": [
+      "web",
+      "choi-tren-trinh-duyet",
+      "khong-can-cai-dat"
+    ],
+    "shortDescription": "Chạm để nhảy qua những đám mây lúc hoàng hôn, ăn sao và phá kỷ lục của chính bạn — chơi ngay trên trình duyệt, không cần cài đặt.",
+    "description": "Nhảy Qua Mây là game phản xạ một nút bấm: nhân vật mèo tự chạy trên những đám mây lúc hoàng hôn, bạn chạm màn hình, bấm chuột hoặc nhấn Space/phím ↑ để nhảy qua các khoảng trống. Chạm nhanh nhảy thấp, giữ lâu nhảy cao hơn; ăn sao được +25 điểm, tốc độ tăng dần tới trần 2,0× hiện rõ trên màn hình, rơi khỏi mây là thua và chơi lại ngay chỉ một chạm.\n\nGame chạy thẳng trên trình duyệt điện thoại và máy tính, hiển thị full màn hình, không cần cài đặt, không quảng cáo và không mua trong ứng dụng. Kỷ lục được lưu trên máy của bạn. Nếu máy yếu, bạn có thể chuyển Đồ họa sang mức Thấp ngay ở màn hình bắt đầu.",
+    "features": [
+      "Chạm, bấm chuột, Space hoặc phím ↑ để nhảy; giữ lâu nhảy cao hơn",
+      "Hỗ trợ nhảy muộn và đệm phím nhảy để cú nhảy luôn công bằng",
+      "Ăn sao +25 điểm, tốc độ tăng dần tới trần 2,0× hiện rõ trên màn hình",
+      "Hiển thị full màn hình, có nút Toàn màn hình, tạm dừng và bật/tắt âm thanh",
+      "Đồ họa Cao/Thấp cho máy yếu, kỷ lục lưu trên máy",
+      "Không quảng cáo, không mua trong ứng dụng, không cần cài đặt"
+    ],
+    "icon": "/images/games/nhay-qua-may/icon.svg",
+    "banner": "/images/games/nhay-qua-may/banner.svg",
+    "screenshots": [
+      "/images/games/nhay-qua-may/shot-1.svg",
+      "/images/games/nhay-qua-may/shot-2.svg",
+      "/images/games/nhay-qua-may/shot-3.svg"
+    ],
+    "version": "1.0.0",
+    "versionCode": null,
+    "packageName": "",
+    "fileType": "Web",
+    "fileSizeBytes": 70371,
+    "minAndroid": "",
+    "architectures": [],
+    "languages": [
+      "vi"
+    ],
+    "offline": false,
+    "hasAds": false,
+    "hasInAppPurchases": false,
+    "rating": null,
+    "downloads": 0,
+    "releasedAt": "2026-12-20",
+    "updatedAt": "2026-12-20",
+    "sha256": "adbc5c8add98bc9ef7aa405f08050e1bd9ca6bc313205af3b3a6e3d821fa3f9d",
+    "sourceUrl": "https://github.com/khahdihdz/laugame",
+    "downloadLinks": [
+      {
+        "label": "Chơi ngay",
+        "provider": "Lẩu Game",
+        "url": "/choi/nhay-qua-may/index.html"
+      }
+    ],
+    "changelog": [
+      {
+        "version": "1.0.0",
+        "date": "2026-12-20",
+        "notes": [
+          "Phát hành đầu tiên trên Lẩu Game: chơi trực tiếp trên trình duyệt, không cần cài đặt.",
+          "Đồ họa hoàng hôn nhiều lớp, nhân vật mèo, sao +25 điểm và trần tốc độ 2,0×.",
+          "Hiển thị full màn hình, tạm dừng, âm thanh và Đồ họa Cao/Thấp."
+        ]
+      }
+    ],
+    "featured": true,
+    "status": "published"
+  },
+  {
     "slug": "dua-xe-duong-pho-mau",
     "name": "Đua Xe Đường Phố (Mẫu)",
     "developer": "Studio Mẫu Tốc Độ",

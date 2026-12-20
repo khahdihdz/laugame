@@ -3,7 +3,7 @@ import { normalizeText } from "./text";
 
 export { normalizeText, formatDate } from "./text";
 
-export type FileType = "APK" | "XAPK" | "APKS";
+export type FileType = "APK" | "XAPK" | "APKS" | "Web";
 
 export interface DownloadLink {
   label: string;

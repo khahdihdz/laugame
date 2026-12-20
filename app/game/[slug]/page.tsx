@@ -31,7 +31,10 @@ export async function generateMetadata({
   const { slug } = await params;
   const game = getGame(slug);
   if (!game) return { title: "Không tìm thấy game" };
-  const title = `Tải ${game.name} ${game.version} cho Android (${game.fileType}, ${formatSize(game.fileSizeBytes)})`;
+  const title =
+    game.fileType === "Web"
+      ? `Chơi ${game.name} trên trình duyệt — không cần cài đặt`
+      : `Tải ${game.name} ${game.version} cho Android (${game.fileType}, ${formatSize(game.fileSizeBytes)})`;
   return {
     title,
     description: game.shortDescription,
@@ -54,6 +57,14 @@ export async function generateMetadata({
 }
 
 function installNotes(fileType: string): string[] {
+  if (fileType === "Web") {
+    return [
+      "Bấm “Chơi ngay” để mở game ngay trên trình duyệt, không cần tải hay cài đặt gì thêm.",
+      "Chạm màn hình, bấm chuột hoặc nhấn Space/phím ↑ để nhảy; giữ lâu hơn để nhảy cao hơn.",
+      "Ăn sao được +25 điểm, tốc độ tăng dần tới trần 2,0×; rơi khỏi mây là thua, bấm chơi lại để vào ván mới.",
+      "Bạn có thể bật Toàn màn hình, tạm dừng, tắt âm thanh hoặc chọn Đồ họa Thấp nếu máy yếu; kỷ lục được lưu trên máy của bạn.",
+    ];
+  }
   if (fileType === "APK") {
     return [
       "Tải file APK về máy, mở file và bấm Cài đặt.",
@@ -79,23 +90,39 @@ export default async function GameDetailPage({
   if (!game) notFound();
   const related = relatedGames(game);
 
-  const info: [string, string][] = [
-    ["Phiên bản", game.version],
-    ["Version code", game.versionCode !== null ? String(game.versionCode) : "Chưa cập nhật"],
-    ["Package name", game.packageName],
-    ["Dung lượng", formatSize(game.fileSizeBytes)],
-    ["Định dạng file", game.fileType],
-    ["Android tối thiểu", `Android ${game.minAndroid} trở lên`],
-    ["Kiến trúc CPU", game.architectures.join(", ")],
-    ["Ngôn ngữ", game.languages.map(languageName).join(", ")],
-    ["Chơi offline", game.offline ? "Có, chơi offline được" : "Không, cần kết nối mạng"],
-    ["Quảng cáo", game.hasAds ? "Có quảng cáo" : "Không quảng cáo"],
-    ["Mua trong ứng dụng", game.hasInAppPurchases ? "Có" : "Không"],
-    ["Nhà phát triển", game.developer],
-    ["Nhà phát hành", game.publisher ?? "Chưa cập nhật"],
-    ["Ngày phát hành", formatDate(game.releasedAt)],
-    ["Ngày cập nhật", formatDate(game.updatedAt)],
-  ];
+  const isWeb = game.fileType === "Web";
+  const info: [string, string][] = isWeb
+    ? [
+        ["Phiên bản", game.version],
+        ["Nền tảng", "Trình duyệt web (điện thoại và máy tính)"],
+        ["Định dạng", "Web — chơi trực tiếp, không cần cài đặt"],
+        ["Dung lượng", formatSize(game.fileSizeBytes)],
+        ["Ngôn ngữ", game.languages.map(languageName).join(", ")],
+        ["Chơi offline", game.offline ? "Có, chơi offline được" : "Không, cần kết nối mạng để mở game"],
+        ["Quảng cáo", game.hasAds ? "Có quảng cáo" : "Không quảng cáo"],
+        ["Mua trong ứng dụng", game.hasInAppPurchases ? "Có" : "Không"],
+        ["Nhà phát triển", game.developer],
+        ["Nhà phát hành", game.publisher ?? "Chưa cập nhật"],
+        ["Ngày phát hành", formatDate(game.releasedAt)],
+        ["Ngày cập nhật", formatDate(game.updatedAt)],
+      ]
+    : [
+        ["Phiên bản", game.version],
+        ["Version code", game.versionCode !== null ? String(game.versionCode) : "Chưa cập nhật"],
+        ["Package name", game.packageName],
+        ["Dung lượng", formatSize(game.fileSizeBytes)],
+        ["Định dạng file", game.fileType],
+        ["Android tối thiểu", `Android ${game.minAndroid} trở lên`],
+        ["Kiến trúc CPU", game.architectures.join(", ")],
+        ["Ngôn ngữ", game.languages.map(languageName).join(", ")],
+        ["Chơi offline", game.offline ? "Có, chơi offline được" : "Không, cần kết nối mạng"],
+        ["Quảng cáo", game.hasAds ? "Có quảng cáo" : "Không quảng cáo"],
+        ["Mua trong ứng dụng", game.hasInAppPurchases ? "Có" : "Không"],
+        ["Nhà phát triển", game.developer],
+        ["Nhà phát hành", game.publisher ?? "Chưa cập nhật"],
+        ["Ngày phát hành", formatDate(game.releasedAt)],
+        ["Ngày cập nhật", formatDate(game.updatedAt)],
+      ];
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -106,9 +133,9 @@ export default async function GameDetailPage({
     image: `${siteUrl()}${game.banner}`,
     author: { "@type": "Organization", name: game.developer },
     genre: game.categories.map(categoryName),
-    gamePlatform: "Android",
+    gamePlatform: isWeb ? "Web browser" : "Android",
     applicationCategory: "GameApplication",
-    operatingSystem: `Android ${game.minAndroid}+`,
+    operatingSystem: isWeb ? "Any (web browser)" : `Android ${game.minAndroid}+`,
     softwareVersion: game.version,
     ...(game.rating !== null
       ? { aggregateRating: { "@type": "AggregateRating", ratingValue: game.rating, ratingCount: 1 } }
@@ -139,8 +166,14 @@ export default async function GameDetailPage({
             {game.developer} · {game.categories.map(categoryName).join(" · ")}
           </p>
           <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
-            {game.rating !== null && <span>★ {String(game.rating).replace(".", ",")} (đánh giá mẫu)</span>}
-            <span>{formatNumber(game.downloads)} lượt tải ghi nhận (số liệu mẫu)</span>
+            {isWeb ? (
+              <span className="font-semibold text-accent">Chơi trực tiếp trên trình duyệt</span>
+            ) : (
+              <>
+                {game.rating !== null && <span>★ {String(game.rating).replace(".", ",")} (đánh giá mẫu)</span>}
+                <span>{formatNumber(game.downloads)} lượt tải ghi nhận (số liệu mẫu)</span>
+              </>
+            )}
             {isVietnamese(game) && <span className="font-semibold text-accent">Có tiếng Việt</span>}
             {game.offline && <span className="font-semibold text-accent">Chơi offline</span>}
           </p>
@@ -149,10 +182,11 @@ export default async function GameDetailPage({
       </div>
 
       <section id="tai-xuong" className="mt-8 scroll-mt-24 rounded-2xl border border-line bg-surface p-5">
-        <h2 className="text-xl font-extrabold">Tải xuống</h2>
+        <h2 className="text-xl font-extrabold">{isWeb ? "Chơi ngay" : "Tải xuống"}</h2>
         <p className="mt-1 text-sm text-muted">
-          Phiên bản {game.version} · {formatSize(game.fileSizeBytes)} · {game.fileType} · Android {game.minAndroid} trở lên.
-          Link tải hiện là link mẫu, sẽ thay bằng link thật khi đăng game chính thức.
+          {isWeb
+            ? `Phiên bản ${game.version} · ${formatSize(game.fileSizeBytes)} · Web — chơi trực tiếp trên trình duyệt điện thoại và máy tính, không cần cài đặt.`
+            : `Phiên bản ${game.version} · ${formatSize(game.fileSizeBytes)} · ${game.fileType} · Android ${game.minAndroid} trở lên. Link tải hiện là link mẫu, sẽ thay bằng link thật khi đăng game chính thức.`}
         </p>
         <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
           {game.downloadLinks.map((link, i) => (
@@ -168,7 +202,7 @@ export default async function GameDetailPage({
               }
             >
               <span>
-                {i === 0 ? `Tải ${game.fileType}` : link.label} — {link.provider}
+                {isWeb ? link.label : i === 0 ? `Tải ${game.fileType}` : link.label} — {link.provider}
               </span>
               <span className="text-xs font-medium opacity-80">
                 v{game.version} · {formatSize(game.fileSizeBytes)}
@@ -188,7 +222,7 @@ export default async function GameDetailPage({
           )}
         </div>
         <div className="mt-4 flex flex-wrap items-center gap-3 text-sm">
-          <span>Link không tải được? Nhắn kèm tên game và phiên bản giúp mình nhé.</span>
+          <span>{isWeb ? "Game không mở được? Nhắn kèm tên game và phiên bản giúp mình nhé." : "Link không tải được? Nhắn kèm tên game và phiên bản giúp mình nhé."}</span>
           <ReportButton label="Báo lỗi qua Facebook" />
           {game.sourceUrl && (
             <a href={game.sourceUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-accent underline">
@@ -239,19 +273,21 @@ export default async function GameDetailPage({
           </section>
 
           <section className="mt-10">
-            <h2 className="text-xl font-extrabold">Hướng dẫn cài đặt {game.fileType}</h2>
+            <h2 className="text-xl font-extrabold">{isWeb ? "Cách chơi" : `Hướng dẫn cài đặt ${game.fileType}`}</h2>
             <ol className="mt-3 list-decimal space-y-2 pl-5 leading-relaxed text-muted">
               {installNotes(game.fileType).map((note) => (
                 <li key={note}>{note}</li>
               ))}
             </ol>
-            <p className="mt-3 text-sm">
-              Xem hướng dẫn đầy đủ và cách xử lý lỗi tại{" "}
-              <Link href="/huong-dan-cai-dat" className="font-semibold text-accent underline">
-                trang Hướng dẫn cài đặt
-              </Link>
-              .
-            </p>
+            {!isWeb && (
+              <p className="mt-3 text-sm">
+                Xem hướng dẫn đầy đủ và cách xử lý lỗi tại{" "}
+                <Link href="/huong-dan-cai-dat" className="font-semibold text-accent underline">
+                  trang Hướng dẫn cài đặt
+                </Link>
+                .
+              </p>
+            )}
           </section>
         </div>
 
