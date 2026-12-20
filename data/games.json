@@ -31,11 +31,11 @@
       "/images/games/nhay-qua-may/shot-2.svg",
       "/images/games/nhay-qua-may/shot-3.svg"
     ],
-    "version": "1.0.0",
+    "version": "1.1.0",
     "versionCode": null,
     "packageName": "",
     "fileType": "Web",
-    "fileSizeBytes": 70371,
+    "fileSizeBytes": 88239,
     "minAndroid": "",
     "architectures": [],
     "languages": [
@@ -48,7 +48,7 @@
     "downloads": 0,
     "releasedAt": "2026-12-20",
     "updatedAt": "2026-12-20",
-    "sha256": "adbc5c8add98bc9ef7aa405f08050e1bd9ca6bc313205af3b3a6e3d821fa3f9d",
+    "sha256": "6cae2cfa60185db08d2027b19f84369d5914791708a88d45bdd2bc081aecd925",
     "sourceUrl": "https://github.com/khahdihdz/laugame",
     "downloadLinks": [
       {
@@ -58,6 +58,15 @@
       }
     ],
     "changelog": [
+      {
+        "version": "1.1.0",
+        "date": "2026-12-20",
+        "notes": [
+          "Làm đẹp khung cảnh: tia nắng hoàng hôn, cầu vồng mờ, đảo bay có tháp chùa, đèn lồng trời, cánh hoa rơi, đom đóm và biển mây dưới chân trời.",
+          "Nhân vật mèo dễ thương hơn: chớp mắt, cười vui khi ăn sao, ba lô, chuông cổ, khăn quàng họa tiết và tư thế bay rõ ràng.",
+          "Lối chơi giữ nguyên: vật lý nhảy, điểm sao +25, trần tốc độ 2,0× và kỷ lục trên máy không đổi."
+        ]
+      },
       {
         "version": "1.0.0",
         "date": "2026-12-20",

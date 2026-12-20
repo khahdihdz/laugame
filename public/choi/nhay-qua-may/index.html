@@ -519,6 +519,8 @@
   var starsEaten = 0, score = 0, best = 0, newRecord = false;
   var platforms = [], stars = [], particles = [], popups = [], trail = [];
   var bgClouds = [], bgStars = [];
+  var petals = [], fireflies = [], islands = [], lanterns = [], mistWisps = [];
+  var happyUntil = 0; // mốc thời gian mèo cười vui sau khi ăn sao (chỉ hình ảnh)
   var shake = 0, overAt = 0, runPhase = 0, timeNow = 0;
 
   try{ best = parseInt(localStorage.getItem(BEST_KEY) || "0", 10) || 0; }catch(e){ best = 0; }
@@ -555,6 +557,14 @@
     for(var j=0;j<95;j++){
       bgStars.push({x:Math.random()*1200, y:Math.pow(Math.random(),1.4)*250*f, r:rand(0.7,2.1), tw:rand(0,6.28)});
     }
+    // Lớp trang trí 1.1.0: cánh hoa rơi, đom đóm, đảo bay, đèn lồng, vệt sương tiền cảnh.
+    // Tất cả chỉ là hình ảnh, alpha thấp và nằm sau mây đáp/sao để không che lối chơi.
+    petals = []; fireflies = []; islands = []; lanterns = []; mistWisps = [];
+    for(var k=0;k<26;k++) petals.push({x:Math.random()*1300, y:Math.random()*viewH, s:rand(3,6.5), ph:rand(0,6.28), v:rand(14,34), rot:rand(0,6.28)});
+    for(var m=0;m<22;m++) fireflies.push({x:Math.random()*1300, y:rand(viewH*0.3,viewH*0.92), ph:rand(0,6.28), v:rand(6,16)});
+    for(var n=0;n<4;n++) islands.push({x:n*360+rand(0,160), y:rand(viewH*0.16,viewH*0.42), s:rand(0.7,1.25), kind:n%2, ph:rand(0,6.28)});
+    for(var q=0;q<5;q++) lanterns.push({x:q*300+rand(0,180), y:rand(viewH*0.2,viewH*0.55), s:rand(0.7,1.1), ph:rand(0,6.28)});
+    for(var w=0;w<3;w++) mistWisps.push({x:Math.random()*1300, y:rand(viewH*0.55,viewH*0.95), s:rand(1,1.8), v:rand(22,40)});
   }
 
   function spawnPlatform(x, y, w, forceStars){
@@ -594,7 +604,7 @@
     tick = 0; elapsed = 0; distance = 0; speed = SPEED_START;
     starsEaten = 0; score = 0; newRecord = false;
     platforms = []; stars = []; particles = []; popups = []; trail = [];
-    shake = 0;
+    shake = 0; happyUntil = 0;
     // Mây mở đầu dài ~2,5 giây chạy để người mới kịp đọc gợi ý trước khe đầu tiên;
     // cao độ nằm trong dải mây của khung nhìn hiện tại (màn dọc thấp hơn, màn ngang cao hơn)
     var firstY = platformMinY + (platformMaxY - platformMinY) * 0.62;
@@ -955,6 +965,7 @@
         burst(s.x, s.y, 14, "#ffd94d", 180);
         ring(s.x, s.y);
         popup(s.x, s.y - 18, "+" + STAR_POINTS, "#ffe27a");
+        happyUntil = timeNow + 0.8;
         sfx.star();
       }
     }
@@ -998,6 +1009,32 @@
       if(trail[i].t > 0.34) trail.splice(i,1);
     }
 
+    // Trang trí trôi nhẹ (giảm chuyển động thì gần như đứng yên)
+    var amb = reduceMotion ? 0.12 : 1;
+    var runF = state === "playing" ? speed/SPEED_START : 0.35;
+    for(i=0;i<petals.length;i++){ var pe=petals[i];
+      pe.x -= (pe.v + 26*runF) * dt * amb; pe.y += Math.sin(timeNow*1.6+pe.ph)*16*dt*amb + 9*dt*amb; pe.rot += dt*1.4*amb;
+      if(pe.x < -30){ pe.x = viewW + rand(0,160); pe.y = rand(0, viewH*0.7); }
+      if(pe.y > viewH+20) pe.y = -16;
+    }
+    for(i=0;i<fireflies.length;i++){ var ff=fireflies[i];
+      ff.x -= ff.v * dt * amb * runF; ff.y += Math.sin(timeNow*1.1+ff.ph)*11*dt*amb;
+      if(ff.x < -24){ ff.x = viewW + rand(0,140); ff.y = rand(viewH*0.3, viewH*0.92); }
+    }
+    for(i=0;i<islands.length;i++){ var is= islands[i];
+      is.x -= 9 * dt * amb * runF;
+      if(is.x < -260){ is.x = viewW + rand(60,320); is.y = rand(viewH*0.14, viewH*0.42); is.kind = Math.floor(rand(0,2)); }
+    }
+    for(i=0;i<lanterns.length;i++){ var la=lanterns[i];
+      la.x -= 17 * dt * amb * runF; la.y += Math.sin(timeNow*0.9+la.ph)*7*dt*amb - 2.5*dt*amb;
+      if(la.x < -50){ la.x = viewW + rand(0,220); la.y = rand(viewH*0.35, viewH*0.6); }
+      if(la.y < viewH*0.08) la.y = viewH*0.55;
+    }
+    for(i=0;i<mistWisps.length;i++){ var mw=mistWisps[i];
+      mw.x -= mw.v * dt * amb * (0.6+runF);
+      if(mw.x < -420){ mw.x = viewW + rand(80,380); mw.y = rand(viewH*0.55, viewH*0.95); }
+    }
+
     var parallaxFactor = reduceMotion ? 0.25 : 1;
     for(i=0;i<bgClouds.length;i++){
       var c = bgClouds[i];
@@ -1013,12 +1050,14 @@
     var key = Math.round(viewW) + "x" + viewH;
     if(gradCache.key === key) return gradCache;
     var sky = ctx.createLinearGradient(0,0,0,viewH);
-    sky.addColorStop(0,"#1e1245");
-    sky.addColorStop(0.30,"#4c2a85");
-    sky.addColorStop(0.52,"#93386f");
+    sky.addColorStop(0,"#160b38");
+    sky.addColorStop(0.20,"#35206e");
+    sky.addColorStop(0.38,"#6d2f7d");
+    sky.addColorStop(0.55,"#a83a6e");
     sky.addColorStop(0.70,"#e4572e");
-    sky.addColorStop(0.86,"#ff9a4d");
-    sky.addColorStop(1,"#ffc46b");
+    sky.addColorStop(0.84,"#ff9a4d");
+    sky.addColorStop(0.94,"#ffb35c");
+    sky.addColorStop(1,"#ffd98a");
     var vignette = ctx.createRadialGradient(viewW/2,viewH*0.46,viewH*0.42,viewW/2,viewH*0.52,viewH*0.98);
     vignette.addColorStop(0,"rgba(30,10,50,0)");
     vignette.addColorStop(1,"rgba(30,10,50,0.34)");
@@ -1120,6 +1159,25 @@
     ctx.stroke();
     ctx.restore();
 
+    // quầng vàng ấm hắt dưới bụng mây + chấm hoa nhỏ trên gờ (trang trí, không che mặt đáp)
+    if(quality === "high"){
+      ctx.save();
+      var under = ctx.createRadialGradient(x+w/2,y+44,4,x+w/2,y+44,w*0.52);
+      under.addColorStop(0,"rgba(255,176,92,0.34)");
+      under.addColorStop(1,"rgba(255,150,90,0)");
+      ctx.fillStyle = under;
+      ctx.beginPath(); ctx.ellipse(x+w/2,y+44,w*0.52,20,0,0,Math.PI*2); ctx.fill();
+      ctx.fillStyle = "rgba(255,183,213,0.9)";
+      for(i=0;i<bumps;i++){
+        var fx = x + (i+0.5)*(w/bumps) + 13*Math.sin(seed*2+i*2.7);
+        ctx.beginPath(); ctx.arc(fx, y+1+2*Math.cos(seed+i), 2.1, 0, Math.PI*2); ctx.fill();
+        ctx.fillStyle = "rgba(255,231,160,0.95)";
+        ctx.beginPath(); ctx.arc(fx, y+1+2*Math.cos(seed+i), 0.9, 0, Math.PI*2); ctx.fill();
+        ctx.fillStyle = "rgba(255,183,213,0.9)";
+      }
+      ctx.restore();
+    }
+
     // sương mù trôi nhẹ dưới mây (chỉ đồ họa Cao)
     if(quality === "high" && !reduceMotion){
       ctx.save();
@@ -1168,6 +1226,203 @@
     ctx.fill();
   }
 
+
+  // ---------- Khung cảnh 1.1.0: tia nắng, cầu vồng, đảo bay, biển mây, hoa rơi ----------
+  function drawGodRays(sunX, sunY){
+    if(quality !== "high" || reduceMotion) return;
+    ctx.save();
+    ctx.translate(sunX, sunY);
+    ctx.rotate(Math.sin(timeNow*0.05)*0.05);
+    for(var i=0;i<7;i++){
+      var a = -2.75 + i*0.42;
+      var len = viewH*1.15;
+      var grad = ctx.createLinearGradient(0,0,Math.cos(a)*len,Math.sin(a)*len);
+      grad.addColorStop(0,"rgba(255,214,140,0.13)");
+      grad.addColorStop(1,"rgba(255,190,110,0)");
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.moveTo(0,0);
+      ctx.lineTo(Math.cos(a-0.055)*len, Math.sin(a-0.055)*len);
+      ctx.lineTo(Math.cos(a+0.055)*len, Math.sin(a+0.055)*len);
+      ctx.closePath(); ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function drawRainbow(){
+    if(quality !== "high") return;
+    var cols = ["255,120,120","255,180,100","255,230,140","150,230,170","130,190,255","190,150,255"];
+    ctx.save();
+    ctx.lineCap = "round";
+    for(var i=0;i<cols.length;i++){
+      ctx.strokeStyle = "rgba(" + cols[i] + ",0.10)";
+      ctx.lineWidth = 9;
+      ctx.beginPath();
+      ctx.arc(viewW*0.16, viewH*0.98, viewH*0.86 - i*10, Math.PI*1.08, Math.PI*1.62);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  // Đảo bay xa: bóng tím trầm + tháp chùa hoặc cây tùng, đèn lồng nhỏ phát sáng
+  function drawIsland(is){
+    var bobY = reduceMotion ? 0 : Math.sin(timeNow*0.7+is.ph)*5;
+    ctx.save();
+    ctx.translate(is.x, is.y+bobY);
+    ctx.scale(is.s, is.s);
+    ctx.globalAlpha = 0.82;
+    // thân đảo hình giọt ngược
+    var rock = ctx.createLinearGradient(0,-6,0,64);
+    rock.addColorStop(0,"#6d3a78"); rock.addColorStop(1,"#3c2158");
+    ctx.fillStyle = rock;
+    ctx.beginPath();
+    ctx.moveTo(-64,0); ctx.quadraticCurveTo(-40,34,-6,62);
+    ctx.quadraticCurveTo(2,66,8,58); ctx.quadraticCurveTo(42,30,64,0);
+    ctx.quadraticCurveTo(0,-14,-64,0); ctx.closePath(); ctx.fill();
+    // mặt cỏ trên đảo hứng nắng
+    ctx.fillStyle = "#7a4a86";
+    ctx.beginPath(); ctx.ellipse(0,-3,64,11,0,0,Math.PI*2); ctx.fill();
+    ctx.strokeStyle = "rgba(255,205,140,0.75)"; ctx.lineWidth = 2.2; ctx.lineCap="round";
+    ctx.beginPath(); ctx.ellipse(0,-3,64,11,0,Math.PI*1.05,Math.PI*1.95); ctx.stroke();
+    if(is.kind === 0){
+      // tháp chùa 3 tầng
+      ctx.fillStyle = "#47255f";
+      ctx.fillRect(-13,-34,26,30);
+      ctx.fillRect(-9,-52,18,18);
+      ctx.fillRect(-5,-66,10,14);
+      ctx.fillStyle = "#5d2f6e";
+      function roof(rx,ry,rw){ ctx.beginPath(); ctx.moveTo(rx-rw,ry); ctx.quadraticCurveTo(rx,ry-11,rx+rw,ry); ctx.quadraticCurveTo(rx,ry+4,rx-rw,ry); ctx.fill(); }
+      roof(0,-34,26); roof(0,-52,20); roof(0,-66,14);
+      ctx.strokeStyle = "#47255f"; ctx.lineWidth = 2.4;
+      ctx.beginPath(); ctx.moveTo(0,-72); ctx.lineTo(0,-82); ctx.stroke();
+      // cửa sổ ấm sáng
+      ctx.fillStyle = "rgba(255,205,110,0.95)";
+      ctx.fillRect(-3,-28,6,9); ctx.fillRect(-2.5,-47,5,7);
+      ctx.beginPath(); ctx.arc(0,-83,2.6,0,Math.PI*2); ctx.fill();
+    }else{
+      // cây tùng cong + đèn lồng treo
+      ctx.strokeStyle = "#47255f"; ctx.lineWidth = 5; ctx.lineCap="round";
+      ctx.beginPath(); ctx.moveTo(-6,-4); ctx.quadraticCurveTo(-2,-26,10,-38); ctx.stroke();
+      ctx.fillStyle = "#4c2a6b";
+      ctx.beginPath(); ctx.ellipse(16,-44,30,11,0,0,Math.PI*2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(-12,-32,22,9,0,0,Math.PI*2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(4,-56,20,9,0,0,Math.PI*2); ctx.fill();
+      ctx.strokeStyle = "rgba(255,205,140,0.5)"; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(34,-40); ctx.lineTo(34,-28); ctx.stroke();
+      var lg = ctx.createRadialGradient(34,-21,1,34,-21,15);
+      lg.addColorStop(0,"rgba(255,214,130,0.95)"); lg.addColorStop(1,"rgba(255,170,90,0)");
+      ctx.fillStyle = lg; ctx.beginPath(); ctx.arc(34,-21,15,0,Math.PI*2); ctx.fill();
+      ctx.fillStyle = "#ffcf7d";
+      ctx.beginPath(); ctx.ellipse(34,-21,5,7,0,0,Math.PI*2); ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  // Đèn lồng trời trôi xa, quầng ấm nhỏ
+  function drawLantern(la){
+    ctx.save();
+    ctx.translate(la.x, la.y);
+    ctx.scale(la.s, la.s);
+    var flick = reduceMotion ? 0.9 : 0.82 + 0.18*Math.sin(timeNow*3+la.ph);
+    var glow = ctx.createRadialGradient(0,0,2,0,0,34);
+    glow.addColorStop(0,"rgba(255,205,120," + (0.5*flick).toFixed(3) + ")");
+    glow.addColorStop(1,"rgba(255,170,90,0)");
+    ctx.fillStyle = glow;
+    ctx.beginPath(); ctx.arc(0,0,34,0,Math.PI*2); ctx.fill();
+    var body = ctx.createLinearGradient(0,-13,0,13);
+    body.addColorStop(0,"#ffe9b8"); body.addColorStop(0.6,"#ffb35c"); body.addColorStop(1,"#f08a3c");
+    ctx.fillStyle = body;
+    ctx.beginPath();
+    ctx.moveTo(-8,-11); ctx.lineTo(8,-11); ctx.lineTo(10,9);
+    ctx.quadraticCurveTo(0,14,-10,9); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "rgba(255,240,200,0.9)";
+    ctx.beginPath(); ctx.ellipse(0,0,3.4,5.4,0,0,Math.PI*2); ctx.fill();
+    ctx.restore();
+  }
+
+  // Biển mây dưới chân trời: sóng mây mềm chồng lớp, luôn dưới dải mây đáp
+  function drawCloudSea(){
+    var baseY = viewH*0.965;
+    var layers = quality === "high" ? 3 : 2;
+    for(var L=0;L<layers;L++){
+      var y = baseY - L*viewH*0.028;
+      var drift = (distance*(0.05+L*0.035)) % 190;
+      ctx.save();
+      ctx.globalAlpha = 0.34 + L*0.16;
+      var g = ctx.createLinearGradient(0,y-34,0,viewH+10);
+      g.addColorStop(0, L===2 ? "#ffe3ec" : "#f9c6d8");
+      g.addColorStop(1,"#c95d8f");
+      ctx.fillStyle = g;
+      for(var x=-190-drift; x<viewW+190; x+=95){
+        var wob = reduceMotion ? 0 : Math.sin(timeNow*0.6 + x*0.02 + L*1.7)*3.5;
+        ctx.beginPath();
+        ctx.ellipse(x+47, y+wob, 78, 24-L*3, 0, 0, Math.PI*2);
+        ctx.fill();
+      }
+      ctx.fillRect(-30, y+8, viewW+60, viewH-y+30);
+      ctx.restore();
+    }
+    // viền nắng trên sóng mây gần nhất
+    if(quality === "high"){
+      ctx.save();
+      ctx.strokeStyle = "rgba(255,214,150,0.55)"; ctx.lineWidth = 2.4; ctx.lineCap="round";
+      var drift2 = (distance*0.12) % 190;
+      for(var x2=-190-drift2; x2<viewW+190; x2+=95){
+        var wob2 = reduceMotion ? 0 : Math.sin(timeNow*0.6 + x2*0.02 + 3.4)*3.5;
+        ctx.beginPath();
+        ctx.ellipse(x2+47, baseY-viewH*0.056+wob2, 74, 19, 0, Math.PI*1.12, Math.PI*1.88);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+  }
+
+  // Cánh hoa anh đào + đom đóm trong không khí (nhỏ, mờ, sau sao ăn được)
+  function drawPetalsAndFireflies(){
+    var i;
+    if(quality === "high"){
+      for(i=0;i<petals.length;i++){
+        var pe = petals[i];
+        ctx.save();
+        ctx.translate(pe.x, pe.y); ctx.rotate(pe.rot);
+        ctx.globalAlpha = 0.5;
+        ctx.fillStyle = "#ffc2d9";
+        ctx.beginPath(); ctx.ellipse(0,0,pe.s,pe.s*0.55,0,0,Math.PI*2); ctx.fill();
+        ctx.globalAlpha = 0.35; ctx.fillStyle = "#fff0f6";
+        ctx.beginPath(); ctx.ellipse(-pe.s*0.25,-pe.s*0.18,pe.s*0.45,pe.s*0.26,0,0,Math.PI*2); ctx.fill();
+        ctx.restore();
+      }
+    }
+    var n = quality === "high" ? fireflies.length : 8;
+    for(i=0;i<n;i++){
+      var ff = fireflies[i];
+      var tw = reduceMotion ? 0.6 : 0.35 + 0.65*Math.abs(Math.sin(timeNow*1.8+ff.ph));
+      ctx.save();
+      ctx.globalAlpha = 0.75*tw;
+      var g = ctx.createRadialGradient(ff.x,ff.y,0.5,ff.x,ff.y,9);
+      g.addColorStop(0,"rgba(255,240,170,1)");
+      g.addColorStop(1,"rgba(255,210,110,0)");
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(ff.x,ff.y,9,0,Math.PI*2); ctx.fill();
+      ctx.restore();
+    }
+  }
+
+  // Vệt sương tiền cảnh thỉnh thoảng lướt qua, rất mờ để không che nhân vật/mây đáp
+  function drawMistWisps(){
+    if(quality !== "high" || reduceMotion) return;
+    for(var i=0;i<mistWisps.length;i++){
+      var mw = mistWisps[i];
+      ctx.save();
+      ctx.globalAlpha = 0.10;
+      ctx.fillStyle = "#ffe9f4";
+      ctx.beginPath(); ctx.ellipse(mw.x, mw.y, 190*mw.s, 17*mw.s, 0, 0, Math.PI*2); ctx.fill();
+      ctx.globalAlpha = 0.07;
+      ctx.beginPath(); ctx.ellipse(mw.x+70*mw.s, mw.y+14*mw.s, 130*mw.s, 12*mw.s, 0, 0, Math.PI*2); ctx.fill();
+      ctx.restore();
+    }
+  }
+
   function drawStar(x, y, r, rot){
     ctx.save();
     ctx.translate(x,y);
@@ -1200,11 +1455,15 @@
     var squash = player.squash, stretch = player.stretch;
     var sx = 1 + squash*0.28 - stretch*0.14;
     var sy = 1 - squash*0.30 + stretch*0.22;
-    var bob = player.grounded && state === "playing" ? Math.abs(Math.sin(runPhase))*4 : 0;
+    var running = player.grounded && state === "playing";
+    var bob = running ? Math.abs(Math.sin(runPhase))*4.5 : 0;
     var cy = feet - player.r*sy - bob;
     // nghiêng nhẹ theo đà bay (chỉ hình ảnh, không đổi va chạm)
     var tilt = player.grounded ? Math.sin(runPhase)*0.03
       : Math.max(-0.22, Math.min(0.30, player.vy*0.00028));
+    var happy = timeNow < happyUntil;
+    var dizzy = state === "over";
+    var blink = !happy && !dizzy && !reduceMotion && (timeNow % 3.4) > 3.26;
 
     ctx.save();
     ctx.translate(x, cy);
@@ -1214,143 +1473,236 @@
     var wave = Math.sin(timeNow*11)*5;
     var wave2 = Math.sin(timeNow*11 - 1.2)*6;
     var speedWave = state === "playing" ? speed/SPEED_START : 0.5;
+    var legSwing = running ? Math.sin(runPhase)*13 : 0;
 
-    // đuôi cong phía sau, đầu đuôi sáng
+    // đuôi cong có vằn, chóp đuôi trắng
     ctx.strokeStyle = "#e07f2e";
-    ctx.lineWidth = 7; ctx.lineCap = "round";
+    ctx.lineWidth = 7.5; ctx.lineCap = "round";
     ctx.beginPath();
-    ctx.moveTo(-16, 12);
-    ctx.quadraticCurveTo(-34, 16+wave2*0.5, -40, 2+wave2);
+    ctx.moveTo(-15, 13);
+    ctx.quadraticCurveTo(-35, 18+wave2*0.5, -42, 1+wave2);
     ctx.stroke();
-    ctx.strokeStyle = "#fff1dd";
-    ctx.lineWidth = 7;
+    ctx.strokeStyle = "rgba(180,95,25,0.8)"; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(-31,13+wave2*0.45); ctx.lineTo(-28,8+wave2*0.45); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-38,7+wave2*0.8); ctx.lineTo(-34,3+wave2*0.8); ctx.stroke();
+    ctx.strokeStyle = "#fff1dd"; ctx.lineWidth = 7.5;
     ctx.beginPath();
-    ctx.moveTo(-38, 6+wave2*0.85);
-    ctx.quadraticCurveTo(-40, 2+wave2, -40, 0+wave2);
+    ctx.moveTo(-40, 5+wave2*0.9);
+    ctx.quadraticCurveTo(-42, 1+wave2, -41, -2+wave2);
     ctx.stroke();
 
-    // khăn quàng bay hai lớp phía sau
-    ctx.fillStyle = "#b93a1a";
-    ctx.beginPath();
-    ctx.moveTo(-11, 8);
-    ctx.quadraticCurveTo(-34-8*speedWave, 6+wave2, -50-10*speedWave, 16+wave2);
-    ctx.quadraticCurveTo(-32, 20+wave2, -11, 16);
-    ctx.closePath(); ctx.fill();
-    var scarf = ctx.createLinearGradient(-56,0,-8,0);
-    scarf.addColorStop(0,"#ff8a5c");
+    // ba lô nhỏ sau lưng: thân xanh ngọc, nắp, khóa sao, quai đeo
+    ctx.save();
+    ctx.translate(-15, 4); ctx.rotate(0.10 + Math.sin(runPhase*0.5)*0.03);
+    var pack = ctx.createLinearGradient(0,-13,0,15);
+    pack.addColorStop(0,"#2dd4bf"); pack.addColorStop(1,"#0d9488");
+    ctx.fillStyle = pack;
+    roundRect(-9,-13,17,27,7); ctx.fill();
+    ctx.fillStyle = "#0f766e";
+    roundRect(-9,-13,17,10,7); ctx.fill();
+    ctx.fillStyle = "#f0fdfa";
+    roundRect(-5.5,3,10,8,3.5); ctx.fill();
+    ctx.fillStyle = "#ffd94d";
+    ctx.beginPath(); ctx.arc(0,-6.5,2.6,0,Math.PI*2); ctx.fill();
+    ctx.strokeStyle = "rgba(255,255,255,0.75)"; ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.moveTo(-7,-10); ctx.quadraticCurveTo(0,-14,7,-10); ctx.stroke();
+    ctx.restore();
+
+    // khăn quàng bay hai lớp, sóng theo tốc độ + họa tiết chấm/sọc
+    function scarfLayer(y0, len, lift, fill){
+      ctx.fillStyle = fill;
+      ctx.beginPath();
+      ctx.moveTo(-11, y0);
+      ctx.quadraticCurveTo(-11-len*0.55, y0-lift+wave, -11-len, y0+2+wave);
+      ctx.quadraticCurveTo(-11-len*0.55, y0+9+wave*0.8, -11, y0+10);
+      ctx.closePath(); ctx.fill();
+    }
+    scarfLayer(7, 40+11*speedWave, 1+wave2*0.4, "#b93a1a");
+    var scarf = ctx.createLinearGradient(-62,0,-8,0);
+    scarf.addColorStop(0,"#ffb35c");
+    scarf.addColorStop(0.55,"#ff8a5c");
     scarf.addColorStop(1,"#e4572e");
-    ctx.fillStyle = scarf;
+    scarfLayer(0, 46+12*speedWave, 8, scarf);
+    // sọc vàng + chấm trắng chạy dọc khăn trên
+    ctx.strokeStyle = "rgba(255,231,160,0.9)"; ctx.lineWidth = 2.2; ctx.lineCap="round";
     ctx.beginPath();
-    ctx.moveTo(-12, 1);
-    ctx.quadraticCurveTo(-38-9*speedWave, -6+wave, -56-11*speedWave, 4+wave);
-    ctx.quadraticCurveTo(-38, 12+wave, -12, 11);
-    ctx.closePath(); ctx.fill();
-    ctx.strokeStyle = "rgba(255,214,160,0.8)";
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(-50-10*speedWave, 2+wave);
-    ctx.quadraticCurveTo(-36, -2+wave*0.7, -14, 2);
+    ctx.moveTo(-52-11*speedWave, 2+wave);
+    ctx.quadraticCurveTo(-34, -3+wave*0.7, -14, 1);
     ctx.stroke();
+    ctx.fillStyle = "rgba(255,255,255,0.85)";
+    for(var d=0;d<4;d++){
+      var dxp = -20 - d*10 - speedWave*3;
+      ctx.beginPath(); ctx.arc(dxp, 5+wave*(0.5+d*0.16)+Math.sin(d*2)*1.6, 1.7, 0, Math.PI*2); ctx.fill();
+    }
+    // tua khăn ở đầu bay
+    ctx.strokeStyle = "#ff8a5c"; ctx.lineWidth = 2.4;
+    for(var tI=-1;tI<=1;tI++){
+      ctx.beginPath();
+      ctx.moveTo(-56-12*speedWave, 3+wave+tI*3.4);
+      ctx.lineTo(-63-13*speedWave, 4+wave+tI*4.6);
+      ctx.stroke();
+    }
 
-    // chân chạy + giày
-    var legSwing = player.grounded && state === "playing" ? Math.sin(runPhase)*13 : 0;
+    // chân chạy + giày có sọc, đế trắng, ngón chân
     function leg(hipX, footX, footY, shoe){
       ctx.strokeStyle = "#5b3a6e";
       ctx.lineWidth = 6.5; ctx.lineCap = "round";
       ctx.beginPath(); ctx.moveTo(hipX,15); ctx.lineTo(footX,footY-2); ctx.stroke();
       ctx.fillStyle = shoe;
-      ctx.beginPath(); ctx.ellipse(footX+3, footY, 6.5, 3.6, 0, 0, Math.PI*2); ctx.fill();
-      ctx.fillStyle = "rgba(255,255,255,0.85)";
-      ctx.beginPath(); ctx.ellipse(footX+3, footY+2.4, 6.5, 1.6, 0, 0, Math.PI); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(footX+3.4, footY, 7, 3.9, 0, 0, Math.PI*2); ctx.fill();
+      ctx.strokeStyle = "rgba(255,255,255,0.9)"; ctx.lineWidth = 1.7;
+      ctx.beginPath(); ctx.moveTo(footX+0.5,footY-2.6); ctx.lineTo(footX+3.4,footY+0.6); ctx.stroke();
+      ctx.fillStyle = "rgba(255,255,255,0.92)";
+      ctx.beginPath(); ctx.ellipse(footX+3.4, footY+2.6, 7, 1.7, 0, 0, Math.PI); ctx.fill();
     }
-    if(player.grounded && state === "playing"){
-      leg(-5, -5+legSwing, 26-Math.max(0,Math.cos(runPhase))*5, "#7c3aed");
-      leg(7, 7-legSwing, 26-Math.max(0,-Math.cos(runPhase))*5, "#db2777");
+    if(running){
+      leg(-5, -5+legSwing, 26-Math.max(0,Math.cos(runPhase))*5.5, "#7c3aed");
+      leg(7, 7-legSwing, 26-Math.max(0,-Math.cos(runPhase))*5.5, "#db2777");
     }else if(!player.grounded){
-      var tuck = player.vy < 0 ? 0 : 3;
-      leg(-5, -13, 24-tuck, "#7c3aed");
-      leg(7, 15, 22+tuck, "#db2777");
+      if(player.vy < 0){ leg(-5,-14,22,"#7c3aed"); leg(7,13,24,"#db2777"); }
+      else{ leg(-5,-10,27,"#7c3aed"); leg(7,16,25,"#db2777"); }
     }else{
       leg(-5, -5, 26, "#7c3aed");
       leg(7, 7, 26, "#db2777");
     }
 
-    // tai + tai trong
+    // tai nhọn, tai trong hồng, chỏm lông tai
     ctx.fillStyle = "#f59e4c";
-    ctx.beginPath(); ctx.moveTo(-16,-12); ctx.lineTo(-20,-31); ctx.lineTo(-3,-20); ctx.closePath(); ctx.fill();
-    ctx.beginPath(); ctx.moveTo(13,-15); ctx.lineTo(19,-32); ctx.lineTo(3,-21); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(-16,-11); ctx.lineTo(-21,-32); ctx.lineTo(-2,-20); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(12,-15); ctx.lineTo(19,-33); ctx.lineTo(2,-21); ctx.closePath(); ctx.fill();
     ctx.fillStyle = "#ffb3c8";
-    ctx.beginPath(); ctx.moveTo(-14,-16); ctx.lineTo(-16,-26); ctx.lineTo(-7,-19); ctx.closePath(); ctx.fill();
-    ctx.beginPath(); ctx.moveTo(12,-18); ctx.lineTo(15,-27); ctx.lineTo(6,-20); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(-14,-15); ctx.lineTo(-17,-27); ctx.lineTo(-6,-19); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(11,-18); ctx.lineTo(15,-28); ctx.lineTo(5,-20); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = "#f59e4c"; ctx.lineWidth = 2.4; ctx.lineCap="round";
+    ctx.beginPath(); ctx.moveTo(-20,-31); ctx.quadraticCurveTo(-25,-34,-27,-31); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(18,-32); ctx.quadraticCurveTo(23,-36,25,-33); ctx.stroke();
 
-    // thân tròn có viền sáng hoàng hôn phía trên-phải
-    var grad = ctx.createRadialGradient(-7,-9,4,0,0,27);
-    grad.addColorStop(0,"#ffd9a3");
-    grad.addColorStop(0.55,"#f9b25e");
+    // thân tròn chuyển màu, viền sáng hoàng hôn, lông má xù hai bên
+    var grad = ctx.createRadialGradient(-7,-10,4,0,0,28);
+    grad.addColorStop(0,"#ffe3b3");
+    grad.addColorStop(0.5,"#f9b25e");
     grad.addColorStop(1,"#ef8f35");
     ctx.fillStyle = grad;
     ctx.beginPath(); ctx.arc(0,0,22,0,Math.PI*2); ctx.fill();
-    ctx.strokeStyle = "rgba(255,205,140,0.9)";
-    ctx.lineWidth = 2.4; ctx.lineCap = "round";
-    ctx.beginPath(); ctx.arc(0,0,21,-1.15,-0.25); ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(-20,2); ctx.lineTo(-26,6); ctx.lineTo(-19,8);
+    ctx.lineTo(-25,13); ctx.lineTo(-16,13); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = "rgba(255,214,150,0.95)";
+    ctx.lineWidth = 2.6; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.arc(0,0,21.2,-1.2,-0.2); ctx.stroke();
 
-    // vằn trên đầu và lưng
+    // vằn đầu/lưng + chỏm tóc bay hai sợi
     ctx.strokeStyle = "rgba(180,95,25,0.75)";
     ctx.lineWidth = 3;
-    ctx.beginPath(); ctx.moveTo(-3,-21); ctx.quadraticCurveTo(-1,-16,0,-13); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(5,-20); ctx.quadraticCurveTo(6,-15,7,-12); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(-19,-4); ctx.quadraticCurveTo(-14,-2,-12,1); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-4,-21); ctx.quadraticCurveTo(-2,-16,-1,-13); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(4,-21); ctx.quadraticCurveTo(5,-16,6,-12); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-19,-5); ctx.quadraticCurveTo(-14,-3,-12,0); ctx.stroke();
+    ctx.strokeStyle = "#ef8f35"; ctx.lineWidth = 3.4;
+    ctx.beginPath(); ctx.moveTo(0,-21); ctx.quadraticCurveTo(-5,-30+wave*0.4,-13,-29+wave*0.6); ctx.stroke();
+    ctx.lineWidth = 2.6;
+    ctx.beginPath(); ctx.moveTo(3,-21); ctx.quadraticCurveTo(0,-28+wave*0.3,-6,-30+wave*0.5); ctx.stroke();
 
-    // chỏm tóc bay
-    ctx.strokeStyle = "#ef8f35";
-    ctx.lineWidth = 3.4;
-    ctx.beginPath();
-    ctx.moveTo(1,-21);
-    ctx.quadraticCurveTo(-4,-29+wave*0.4,-11,-28+wave*0.6);
-    ctx.stroke();
-
-    // bụng sáng
+    // bụng sáng + đốm lông
     ctx.fillStyle = "#fff4e2";
-    ctx.beginPath(); ctx.ellipse(5,11,12,9,0,0,Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(5,11.5,12,9,0,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle = "rgba(249,178,94,0.55)";
+    ctx.beginPath(); ctx.ellipse(1,14,3.4,2.4,0,0,Math.PI*2); ctx.fill();
 
-    // tay vung theo nhịp chạy / dang ra khi bay
-    ctx.strokeStyle = "#e07f2e";
-    ctx.lineWidth = 6; ctx.lineCap = "round";
-    if(player.grounded && state === "playing"){
-      ctx.beginPath(); ctx.moveTo(10,7); ctx.lineTo(10-legSwing*0.75, 16); ctx.stroke();
-    }else if(!player.grounded){
-      ctx.beginPath(); ctx.moveTo(10,6); ctx.lineTo(21, player.vy<0?-3:11); ctx.stroke();
-    }else{
-      ctx.beginPath(); ctx.moveTo(10,7); ctx.lineTo(16,15); ctx.stroke();
+    // tay: vung khi chạy, giơ cao khi bay lên, dang ra khi rơi; bàn chân trắng có ngón
+    function arm(sxA, syA, px, py){
+      ctx.strokeStyle = "#e07f2e"; ctx.lineWidth = 6; ctx.lineCap="round";
+      ctx.beginPath(); ctx.moveTo(sxA,syA); ctx.lineTo(px,py); ctx.stroke();
+      ctx.fillStyle = "#fff1dd";
+      ctx.beginPath(); ctx.arc(px,py,4,0,Math.PI*2); ctx.fill();
+      ctx.strokeStyle = "rgba(224,127,46,0.8)"; ctx.lineWidth = 1.3;
+      ctx.beginPath(); ctx.moveTo(px+1.6,py-2.4); ctx.lineTo(px+2.2,py-0.4); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(px+3,py-0.8); ctx.lineTo(px+3.2,py+1.2); ctx.stroke();
     }
-    ctx.fillStyle = "#fff1dd";
-    var pawX = player.grounded && state === "playing" ? 10-legSwing*0.75 : (!player.grounded ? 21 : 16);
-    var pawY = player.grounded && state === "playing" ? 16 : (!player.grounded ? (player.vy<0?-3:11) : 15);
-    ctx.beginPath(); ctx.arc(pawX,pawY,3.6,0,Math.PI*2); ctx.fill();
+    if(running){
+      arm(10,7, 10-legSwing*0.78, 16.5);
+      arm(-6,9, -6+legSwing*0.55, 17.5);
+    }else if(!player.grounded && player.vy < 0){
+      arm(10,5, 22,-8);
+      arm(-6,7, -17,-4);
+    }else if(!player.grounded){
+      arm(10,6, 23,9);
+      arm(-6,8, -18,12);
+    }else{
+      arm(10,7, 16,15.5);
+    }
 
-    // mặt: mắt có điểm sáng, mũi, miệng, má hồng, râu
-    ctx.fillStyle = "#3b2340";
-    ctx.beginPath(); ctx.arc(9,-4,3,0,Math.PI*2); ctx.fill();
-    ctx.beginPath(); ctx.arc(18,-3,2.6,0,Math.PI*2); ctx.fill();
-    ctx.fillStyle = "#ffffff";
-    ctx.beginPath(); ctx.arc(10,-5.2,1.1,0,Math.PI*2); ctx.fill();
-    ctx.beginPath(); ctx.arc(18.9,-4.1,0.95,0,Math.PI*2); ctx.fill();
+    // vòng cổ đỏ + chuông vàng rung nhẹ
+    ctx.strokeStyle = "#c7431f"; ctx.lineWidth = 4.4; ctx.lineCap="round";
+    ctx.beginPath(); ctx.arc(4,4,17.5,0.25*Math.PI,0.72*Math.PI); ctx.stroke();
+    var bellSwing = reduceMotion ? 0 : Math.sin(timeNow*9)*1.6;
+    var bell = ctx.createRadialGradient(11+bellSwing,17,1,12+bellSwing,18,6);
+    bell.addColorStop(0,"#fff3b0"); bell.addColorStop(1,"#f5a623");
+    ctx.fillStyle = bell;
+    ctx.beginPath(); ctx.arc(12+bellSwing,18,4.6,0,Math.PI*2); ctx.fill();
+    ctx.strokeStyle = "#b97a06"; ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.moveTo(8.4+bellSwing,19.6); ctx.lineTo(15.6+bellSwing,19.6); ctx.stroke();
+    ctx.fillStyle = "#8a5a04";
+    ctx.beginPath(); ctx.arc(12+bellSwing,21,1.3,0,Math.PI*2); ctx.fill();
+
+    // mặt biểu cảm: chớp mắt, cười vui khi ăn sao, chóng mặt khi thua
+    ctx.lineCap = "round";
+    if(dizzy){
+      ctx.strokeStyle = "#3b2340"; ctx.lineWidth = 2.3;
+      function xEye(ex,ey){ ctx.beginPath();
+        ctx.moveTo(ex-2.8,ey-2.8); ctx.lineTo(ex+2.8,ey+2.8);
+        ctx.moveTo(ex+2.8,ey-2.8); ctx.lineTo(ex-2.8,ey+2.8); ctx.stroke(); }
+      xEye(9,-4); xEye(18,-3);
+      // sao nhỏ quay quanh đầu
+      for(var si2=0;si2<3;si2++){
+        var sa = timeNow*4 + si2*2.1;
+        drawStar(Math.cos(sa)*17, -27+Math.sin(sa)*4, 4.6, sa);
+      }
+    }else if(happy || blink){
+      ctx.strokeStyle = "#3b2340"; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.arc(9,-3,3.4,Math.PI*1.08,Math.PI*1.92); ctx.stroke();
+      ctx.beginPath(); ctx.arc(18,-2,3,Math.PI*1.08,Math.PI*1.92); ctx.stroke();
+    }else{
+      ctx.fillStyle = "#3b2340";
+      ctx.beginPath(); ctx.ellipse(9,-4,3.1,3.7,0,0,Math.PI*2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(18,-3,2.7,3.3,0,0,Math.PI*2); ctx.fill();
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath(); ctx.arc(10.1,-5.6,1.25,0,Math.PI*2); ctx.fill();
+      ctx.beginPath(); ctx.arc(19,-4.4,1.05,0,Math.PI*2); ctx.fill();
+      ctx.beginPath(); ctx.arc(7.9,-2.2,0.6,0,Math.PI*2); ctx.fill();
+      // mi mắt cong
+      ctx.strokeStyle = "#3b2340"; ctx.lineWidth = 1.7;
+      ctx.beginPath(); ctx.arc(9,-4.6,3.6,Math.PI*1.15,Math.PI*1.75); ctx.stroke();
+    }
+    // mũi hồng + miệng: mở cười khi vui, mếu khi thua, cong nhẹ thường ngày
     ctx.fillStyle = "#e56b8c";
-    ctx.beginPath(); ctx.ellipse(16.5,1.4,2.1,1.5,0,0,Math.PI*2); ctx.fill();
-    ctx.strokeStyle = "#3b2340"; ctx.lineWidth = 1.9; ctx.lineCap = "round";
-    ctx.beginPath(); ctx.arc(13.4,3.4,3.6,0.1*Math.PI,0.75*Math.PI); ctx.stroke();
-    ctx.fillStyle = "rgba(244,114,182,.55)";
-    ctx.beginPath(); ctx.ellipse(1.5,3.5,5.2,3.5,0,0,Math.PI*2); ctx.fill();
-    ctx.strokeStyle = "rgba(255,244,226,0.85)";
-    ctx.lineWidth = 1.3;
-    ctx.beginPath(); ctx.moveTo(19,2); ctx.lineTo(27,0.5); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(19,4.5); ctx.lineTo(26.5,5.5); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(16.5,1.4,2.2,1.6,0,0,Math.PI*2); ctx.fill();
+    ctx.strokeStyle = "#3b2340"; ctx.lineWidth = 1.9;
+    if(happy){
+      ctx.fillStyle = "#8a3a4a";
+      ctx.beginPath(); ctx.ellipse(14.6,5.2,3.6,3,0,0,Math.PI); ctx.fill();
+      ctx.fillStyle = "#ff9eb5";
+      ctx.beginPath(); ctx.ellipse(14.6,6.8,2.2,1.4,0,0,Math.PI); ctx.fill();
+    }else if(dizzy){
+      ctx.beginPath(); ctx.arc(14.6,8.6,3.4,Math.PI*1.15,Math.PI*1.85); ctx.stroke();
+    }else{
+      ctx.beginPath(); ctx.arc(13.2,3.2,3.4,0.08*Math.PI,0.62*Math.PI); ctx.stroke();
+      ctx.beginPath(); ctx.arc(17.6,3.2,2.7,0.3*Math.PI,0.85*Math.PI); ctx.stroke();
+    }
+    // má hồng hai bên + râu
+    ctx.fillStyle = happy ? "rgba(244,114,182,.75)" : "rgba(244,114,182,.52)";
+    ctx.beginPath(); ctx.ellipse(0.5,3.6,5.6,3.7,0,0,Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(20.5,4.4,3.4,2.5,0,0,Math.PI*2); ctx.fill();
+    ctx.strokeStyle = "rgba(255,244,226,0.9)"; ctx.lineWidth = 1.3;
+    ctx.beginPath(); ctx.moveTo(19.5,1.6); ctx.lineTo(28,0); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(19.5,4.4); ctx.lineTo(27.5,5.6); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(3,2.4); ctx.lineTo(-5,1.2); ctx.stroke();
 
-    // nút khăn + ngôi sao nhỏ trên khăn
+    // nút khăn + ngôi sao nhỏ
     ctx.fillStyle = "#c7431f";
-    ctx.beginPath(); ctx.arc(-9,9,6.2,0,Math.PI*2); ctx.fill();
-    ctx.fillStyle = "#ffd94d";
-    ctx.beginPath(); ctx.arc(-9,9,2.2,0,Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.arc(-9,7,6.4,0,Math.PI*2); ctx.fill();
+    ctx.strokeStyle = "rgba(255,214,160,0.85)"; ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.arc(-9,7,6.4,Math.PI*1.1,Math.PI*1.7); ctx.stroke();
+    drawStar(-9,7,3.1,0);
 
     ctx.restore();
   }
@@ -1372,6 +1724,9 @@
     // bầu trời hoàng hôn nhiều lớp màu
     ctx.fillStyle = G.sky;
     ctx.fillRect(-30,-30,viewW+60,viewH+60);
+
+    drawRainbow();
+    drawGodRays(sunX, sunY);
 
     // sao sớm nhấp nháy nhẹ phía trên trời
     for(i=0;i<bgStars.length;i++){
@@ -1411,6 +1766,16 @@
     drawMountains(viewH*0.80, 92, 0.06, "rgba(76,42,133,0.55)", 1.7);
     if(quality === "high") drawMountains(viewH*0.90, 70, 0.13, "rgba(52,26,84,0.62)", 4.2);
 
+    // đảo bay + đèn lồng xa (Thấp vẽ ít hơn)
+    for(i=0;i<islands.length;i++){
+      if(quality === "low" && i >= 2) break;
+      drawIsland(islands[i]);
+    }
+    for(i=0;i<lanterns.length;i++){
+      if(quality === "low" && i >= 2) break;
+      drawLantern(lanterns[i]);
+    }
+
     // 3 lớp mây nền thị sai (Thấp chỉ vẽ 2 lớp xa)
     for(i=0;i<bgClouds.length;i++){
       var c = bgClouds[i];
@@ -1448,6 +1813,9 @@
       }
       ctx.restore();
     }
+
+    drawCloudSea();
+    drawPetalsAndFireflies();
 
     // sao ăn được: quầng ấm, nhịp phồng nhẹ, xoay chậm
     for(i=0;i<stars.length;i++){
@@ -1511,6 +1879,8 @@
     }
 
     drawPlayer();
+
+    drawMistWisps();
 
     // hạt hiệu ứng: tia sao, bụi mây, vòng sáng
     for(i=0;i<particles.length;i++){

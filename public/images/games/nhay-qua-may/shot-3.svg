@@ -32,4 +32,8 @@
     <text x="64" y="82" font-size="40" font-weight="900" fill="#ffffff">Tốc độ tới trần 2,0×</text>
     <text x="64" y="120" font-size="25" fill="#fff3bf">Full màn hình · Đồ họa Cao/Thấp</text>
   </g>
+<g opacity="0.9"><path d="M120 300q60-26 120 0q-34 54-60 78q-26-24-60-78z" fill="#4c2a6b"/><ellipse cx="180" cy="298" rx="62" ry="12" fill="#6d3a78"/><rect x="166" y="252" width="28" height="44" fill="#3c2158"/><rect x="171" y="228" width="18" height="24" fill="#3c2158"/><path d="M146 252q34-18 68 0q-34 8-68 0zM156 228q24-14 48 0q-24 7-48 0z" fill="#5d2f6e"/><rect x="176" y="266" width="8" height="12" fill="#ffcd6e"/></g>
+  <g><circle cx="1020" cy="330" r="34" fill="#ffd166" opacity="0.3"/><path d="M1004 312h32l5 34q-21 10-42 0z" fill="#ffb35c"/><ellipse cx="1020" cy="330" rx="8" ry="12" fill="#fff0c8"/><circle cx="560" cy="180" r="24" fill="#ffd166" opacity="0.28"/><path d="M549 167h22l4 24q-15 7-30 0z" fill="#ffb35c"/></g>
+  <g fill="#ffc2d9" opacity="0.8"><ellipse cx="330" cy="200" rx="11" ry="6" transform="rotate(-24 330 200)"/><ellipse cx="760" cy="300" rx="10" ry="5.5" transform="rotate(16 760 300)"/><ellipse cx="480" cy="120" rx="9" ry="5" transform="rotate(-12 480 120)"/><ellipse cx="920" cy="470" rx="11" ry="6" transform="rotate(-30 920 470)"/><ellipse cx="210" cy="440" rx="9" ry="5" transform="rotate(20 210 440)"/></g>
+  <g fill="none" stroke-linecap="round" opacity="0.35"><path d="M60 560A560 560 0 0 1 620 60" stroke="#ff7878" stroke-width="10"/><path d="M84 560A536 536 0 0 1 620 84" stroke="#ffb464" stroke-width="10"/><path d="M108 560A512 512 0 0 1 620 108" stroke="#ffe68c" stroke-width="10"/></g>
 </svg>
