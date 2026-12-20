@@ -78,7 +78,7 @@ export default function HomePage() {
       </section>
 
       <Section id="noi-bat" title="Game nổi bật" description="Những món được chọn đưa lên đầu nồi.">
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-3 gap-3 sm:grid-cols-4 sm:gap-4 lg:grid-cols-6 xl:grid-cols-8">
           {featured.map((game) => (
             <GameCard key={game.slug} game={game} />
           ))}
@@ -86,7 +86,7 @@ export default function HomePage() {
       </Section>
 
       <Section id="moi-cap-nhat" title="Mới cập nhật" description="Sắp xếp theo ngày cập nhật phiên bản mới nhất.">
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-3 gap-3 sm:grid-cols-4 sm:gap-4 lg:grid-cols-6 xl:grid-cols-8">
           {recentlyUpdated.map((game) => (
             <GameCard key={game.slug} game={game} />
           ))}
@@ -98,12 +98,12 @@ export default function HomePage() {
         title="Game hot"
         description="Xếp theo lượt tải ghi nhận trong dữ liệu của web (hiện là số liệu mẫu)."
       >
-        <ol className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <ol className="grid grid-cols-3 gap-3 sm:grid-cols-4 sm:gap-4 lg:grid-cols-6 xl:grid-cols-8">
           {hot.map((game, i) => (
             <li key={game.slug} className="relative min-w-0">
               <span
                 aria-hidden="true"
-                className="absolute left-2 -top-2 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-accent2 text-sm font-black text-white"
+                className="absolute left-1 -top-2 z-10 flex h-7 w-7 items-center justify-center rounded-full bg-accent2 text-xs font-black text-white shadow"
               >
                 {i + 1}
               </span>

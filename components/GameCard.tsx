@@ -1,76 +1,65 @@
 import Image from "next/image";
 import Link from "next/link";
-import {
-  categoryName,
-  formatDate,
-  formatSize,
-  isVietnamese,
-  type Game,
-} from "@/lib/games";
+import { formatSize, isVietnamese, type Game } from "@/lib/games";
 
+/**
+ * Ô icon game kiểu màn hình chính điện thoại: icon lớn bo góc ở trên,
+ * tên game ở dưới, một dòng thông tin ngắn và nút hành động nhanh.
+ * Toàn bộ chi tiết (phiên bản, Android, ngày cập nhật…) nằm ở trang game.
+ */
 export default function GameCard({ game }: { game: Game }) {
   const badges: string[] = [];
   if (game.featured) badges.push("Nổi bật");
   if (isVietnamese(game)) badges.push("Việt hóa");
   if (game.offline) badges.push("Offline");
 
+  const isWeb = game.fileType === "Web";
+  const playUrl = game.downloadLinks[0]?.url ?? `/game/${game.slug}`;
+
   return (
-    <article className="flex h-full w-full min-w-0 flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-sm">
-      <Link href={`/game/${game.slug}`} className="relative block aspect-video bg-surface2" aria-label={`Xem chi tiết ${game.name}`}>
+    <article className="flex h-full w-full min-w-0 flex-col items-center rounded-3xl border border-line bg-surface px-2 py-3 text-center shadow-sm sm:px-3 sm:py-4">
+      <Link
+        href={`/game/${game.slug}`}
+        className="flex w-full min-w-0 flex-col items-center"
+        aria-label={`Xem chi tiết ${game.name}`}
+      >
         <Image
-          src={game.banner}
-          alt={`Ảnh bìa ${game.name}`}
-          fill
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-          className="object-cover"
+          src={game.icon}
+          alt=""
+          width={96}
+          height={96}
+          sizes="(max-width: 640px) 80px, 96px"
+          className="h-20 w-20 shrink-0 rounded-[22%] shadow-md ring-1 ring-line sm:h-24 sm:w-24"
         />
+        <h3 className="mt-2 line-clamp-2 min-h-10 w-full text-sm font-bold leading-snug [overflow-wrap:anywhere] sm:text-base">
+          {game.name}
+        </h3>
+        <p className="mt-0.5 w-full truncate text-xs text-muted">
+          {game.fileType} · {formatSize(game.fileSizeBytes)}
+        </p>
       </Link>
-      <div className="flex flex-1 flex-col gap-2 p-4">
-        <div className="flex items-start gap-3">
-          <Image src={game.icon} alt="" width={48} height={48} className="shrink-0 rounded-xl" />
-          <div className="min-w-0">
-            <h3 className="line-clamp-2 font-bold leading-snug">
-              <Link href={`/game/${game.slug}`} className="hover:underline">{game.name}</Link>
-            </h3>
-            <p className="mt-0.5 text-xs text-muted">
-              {game.categories.map(categoryName).join(" · ")}
-            </p>
-          </div>
-        </div>
 
-        {badges.length > 0 && (
-          <ul className="flex flex-wrap gap-1.5" aria-label="Nhãn game">
-            {badges.map((b) => (
-              <li key={b} className="rounded-full bg-chip px-2.5 py-1 text-xs font-semibold">{b}</li>
-            ))}
-          </ul>
-        )}
+      {badges.length > 0 && (
+        <ul className="mt-1.5 flex flex-wrap justify-center gap-1" aria-label="Nhãn game">
+          {badges.map((b) => (
+            <li
+              key={b}
+              className="rounded-full bg-chip px-1.5 py-0.5 text-[10px] font-semibold leading-tight"
+            >
+              {b}
+            </li>
+          ))}
+        </ul>
+      )}
 
-        <dl className="grid grid-cols-2 gap-x-3 gap-y-1 text-xs text-muted [&>div]:min-w-0 [&>div]:[overflow-wrap:anywhere]">
-          <div>Phiên bản <span className="font-semibold text-ink">{game.version}</span></div>
-          <div>Dung lượng <span className="font-semibold text-ink">{formatSize(game.fileSizeBytes)}</span></div>
-          {game.fileType === "Web" ? (
-            <div>Nền tảng <span className="font-semibold text-ink">Web</span></div>
-          ) : (
-            <div>Android <span className="font-semibold text-ink">{game.minAndroid}+</span></div>
-          )}
-          <div>Cập nhật <span className="font-semibold text-ink">{formatDate(game.updatedAt)}</span></div>
-        </dl>
-
-        <div className="mt-auto flex gap-2 pt-2">
-          <Link
-            href={`/game/${game.slug}`}
-            className="flex min-h-11 flex-1 items-center justify-center rounded-lg border border-line px-3 text-sm font-semibold hover:bg-surface2"
-          >
-            Xem chi tiết
-          </Link>
-          <Link
-            href={`/game/${game.slug}#tai-xuong`}
-            className="flex min-h-11 flex-1 items-center justify-center rounded-lg bg-accent px-3 text-sm font-bold text-accentink"
-          >
-            {game.fileType === "Web" ? "Chơi ngay" : `Tải ${game.fileType}`}
-          </Link>
-        </div>
+      <div className="mt-auto w-full pt-2.5">
+        <Link
+          href={isWeb ? playUrl : `/game/${game.slug}#tai-xuong`}
+          aria-label={isWeb ? `Chơi ngay ${game.name}` : `Tải ${game.fileType} ${game.name}`}
+          className="flex min-h-10 w-full items-center justify-center whitespace-nowrap rounded-full bg-accent px-2 text-sm font-bold text-accentink"
+        >
+          {isWeb ? "Chơi ngay" : `Tải ${game.fileType}`}
+        </Link>
       </div>
     </article>
   );
