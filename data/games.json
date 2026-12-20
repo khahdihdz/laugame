@@ -25,6 +25,7 @@
       "Nhà cấp 1–4 và khách sạn 3D trên ô đất, tên và giá in rõ trên mặt ô",
       "Camera toàn bàn trước khi chơi, hạ thấp sau quân và chạy theo góc nhìn thứ ba",
       "Xúc xắc 3D tung ở nơi dễ nhìn, hiện rõ tổng điểm trước khi quân đi",
+      "Màn chơi tự chuyển toàn màn hình khi bắt đầu ván, nút Toàn màn hình để bật/tắt",
       "Chơi online P2P WebRTC bằng mã phòng 5 ký tự, chat trong phòng, bot lấp ghế",
       "2–4 người chơi: đấu bot AI hoặc nhiều người chung một máy",
       "Đủ luật mua đất, tiền thuê, xây nhà, cầm cố, đấu giá, giao dịch, phá sản",
@@ -38,11 +39,11 @@
       "/images/games/co-ty-phu-3d/shot-2.svg",
       "/images/games/co-ty-phu-3d/shot-3.svg"
     ],
-    "version": "1.1.0",
+    "version": "1.2.0",
     "versionCode": null,
     "packageName": "",
     "fileType": "Web",
-    "fileSizeBytes": 1402703,
+    "fileSizeBytes": 1407253,
     "minAndroid": "",
     "architectures": [],
     "languages": [
@@ -54,8 +55,8 @@
     "rating": null,
     "downloads": 0,
     "releasedAt": "2026-12-20",
-    "updatedAt": "2026-12-20",
-    "sha256": "47b6297184b187af35ffba96bfddfb3251a7c145be22e31071766f4acd4d942d",
+    "updatedAt": "2026-12-21",
+    "sha256": "fd99d91e9889c8df7f18b66ce3cc465b0a5aad4b01e956a5199175a1743f165d",
     "sourceUrl": "https://github.com/khahdihdz/laugame",
     "downloadLinks": [
       {
@@ -65,6 +66,14 @@
       }
     ],
     "changelog": [
+      {
+        "version": "1.2.0",
+        "date": "2026-12-21",
+        "notes": [
+          "Màn chơi hiển thị toàn màn hình: bấm Bắt đầu chơi, bắt đầu ván online hoặc tải ván là game tự chuyển toàn màn hình, ẩn thanh địa chỉ trình duyệt; nút Toàn màn hình/Thoát toàn màn hình trong game và trên trang chơi để bật/tắt thủ công.",
+          "Canvas và HUD phủ kín chiều cao thật của màn hình (100dvh, chừa tai thỏ/thanh cử chỉ), xoay ngang/dọc tự cập nhật. Trình duyệt không hỗ trợ toàn màn hình (ví dụ iPhone Safari) vẫn phủ kín khung nhìn và hiện gợi ý thêm vào Màn hình chính."
+        ]
+      },
       {
         "version": "1.1.0",
         "date": "2026-12-20",

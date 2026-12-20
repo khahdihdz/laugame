@@ -190,6 +190,23 @@ body.setup-open #topbar,body.setup-open #players{display:none}
  .tradeGrid{grid-template-columns:1fr}
  #toast{top:108px}
 }
+
+/* Toàn màn hình: phủ kín viewport thật, chừa tai thỏ/thanh cử chỉ */
+html,body{height:100dvh}
+#scene{width:100vw;height:100dvh}
+#scene canvas{width:100%;height:100%}
+body:fullscreen,body:-webkit-full-screen{background:#0b2233}
+:fullscreen #scene,:-webkit-full-screen #scene{width:100%;height:100%}
+#players{top:calc(10px + env(safe-area-inset-top,0px));left:calc(10px + env(safe-area-inset-left,0px))}
+#topbar{top:calc(10px + env(safe-area-inset-top,0px));right:calc(10px + env(safe-area-inset-right,0px))}
+#cambar{top:calc(10px + env(safe-area-inset-top,0px))}
+#setupFsBtn{width:100%;min-height:44px;margin-top:7px}
+@media (max-width:700px){
+ #topbar:not(.open) button#fsBtn{display:block}
+ #players{top:calc(6px + env(safe-area-inset-top,0px));left:calc(6px + env(safe-area-inset-left,0px))}
+ #topbar{top:calc(6px + env(safe-area-inset-top,0px));right:calc(6px + env(safe-area-inset-right,0px))}
+ #cambar{top:calc(52px + env(safe-area-inset-top,0px))}
+}
 </style>
 </head>
 <body class="setup-open">
@@ -198,6 +215,7 @@ body.setup-open #topbar,body.setup-open #players{display:none}
 <div class="hud" id="players"></div>
 <div class="hud" id="topbar">
   <button id="moreBtn" title="Mở thêm nút điều khiển">☰ Thêm</button>
+  <button id="fsBtn" aria-pressed="false" title="Bật/tắt hiển thị toàn màn hình, ẩn thanh địa chỉ trình duyệt">⛶ Toàn màn hình</button>
   <button id="shadowBtn" class="on" title="Bật/tắt đổ bóng 3D">Bóng: Bật</button>
   <button id="fxBtn" class="on" title="Bật/tắt chuyển động cảnh: xe, thuyền, cờ, nước, đèn giao thông">Hiệu ứng: Bật</button>
   <button id="qualityBtn" title="Chất lượng hình ảnh: giới hạn tỉ lệ điểm ảnh để máy yếu vẫn mượt">Chất lượng: Vừa · 1,25×</button>
@@ -249,7 +267,8 @@ body.setup-open #topbar,body.setup-open #players{display:none}
   </div>
   <div id="playerRows"></div>
   <button id="startBtn" class="primary">▶ Bắt đầu chơi</button>
-  <p class="hint">Chọn “Người” để chơi hotseat nhiều người trên cùng máy, hoặc để máy làm “Bot”. Qua ô Bắt Đầu nhận lương 200. Camera mặc định chạy theo sau quân (Theo quân 3D) để đọc rõ tên ô phía trước; bấm Toàn bàn để xem tổng thể, Tự do để kéo xoay/zoom (giới hạn 6–30). Chạm vào ô đất để xem giá và tiền thuê.</p>
+  <button id="setupFsBtn" aria-pressed="false" title="Bật/tắt hiển thị toàn màn hình, ẩn thanh địa chỉ trình duyệt">⛶ Toàn màn hình</button>
+  <p class="hint">Chọn “Người” để chơi hotseat nhiều người trên cùng máy, hoặc để máy làm “Bot”. Qua ô Bắt Đầu nhận lương 200. Camera mặc định chạy theo sau quân (Theo quân 3D) để đọc rõ tên ô phía trước; bấm Toàn bàn để xem tổng thể, Tự do để kéo xoay/zoom (giới hạn 6–30). Chạm vào ô đất để xem giá và tiền thuê. Bấm Bắt đầu chơi, màn chơi tự chuyển toàn màn hình; nút Toàn màn hình để bật/tắt thủ công.</p>
   <div id="onlineSection">
     <h2>🌐 Chơi <span>online</span> với bạn bè</h2>
     <div class="onlineGrid">
@@ -4264,7 +4283,7 @@ function onlineStartGame(){
   onlineBroadcastSnapshot(true);startTurn()});
 }
 function onlineGuestInitGame(snap,yourSeat){
- ONLINE.seat=yourSeat;ONLINE.started=true;ONLINE.winnerShown=false;
+ ONLINE.seat=yourSeat;ONLINE.started=true;fsPendingAuto=true;ONLINE.winnerShown=false;
  G={players:[],props:freshProps(),current:0,phase:"roll",busy:false,doubles:0,
   lastDiceSum:7,over:false,winnerName:"",statusText:"",chanceDeck:[],chestDeck:[]};
  onlineApplySnapshotData(G,snap,ONLINE.seat);
@@ -4663,7 +4682,7 @@ function onlineBindUI(){
   if(!onlineIsHost())return;
   ONLINE.lobby.botCount=clamp(+this.value||0,0,3);onlineBroadcastLobby();
  };
- $("lobbyStartBtn").onclick=function(){audioCtx();onlineStartGame()};
+ $("lobbyStartBtn").onclick=function(){audioCtx();enterFullscreen(true);onlineStartGame()};
  $("lobbyReadyBtn").onclick=function(){
   ONLINE.ready=!ONLINE.ready;onlineSendHello();onlineRenderLobby();
  };
@@ -4688,11 +4707,43 @@ function onlineBindUI(){
  };
 }
 
+
+/* ============ TOÀN MÀN HÌNH ============ */
+var fsOptedOut=false,fsWasActive=false,fsHintShown=false,fsPendingAuto=false;
+function fsElement(){return document.fullscreenElement||document.webkitFullscreenElement||null}
+function fsStandalone(){return (window.matchMedia&&(matchMedia("(display-mode: standalone)").matches||matchMedia("(display-mode: fullscreen)").matches))||navigator.standalone===true}
+function fsSupported(){var el=document.documentElement;return !!(el.requestFullscreen||el.webkitRequestFullscreen)&&(document.fullscreenEnabled!==false)}
+function fsHint(){if(fsHintShown)return;fsHintShown=true;toast("Trình duyệt này không hỗ trợ toàn màn hình cho trang game. Game vẫn phủ kín khung nhìn; trên iPhone, hãy thêm trang vào Màn hình chính để chơi toàn màn hình.",5200)}
+function updateFsButtons(){var on=!!fsElement();["fsBtn","setupFsBtn"].forEach(function(id){var b=$(id);if(!b)return;b.textContent=on?"⛶ Thoát toàn màn hình":"⛶ Toàn màn hình";b.setAttribute("aria-pressed",on?"true":"false");b.classList.toggle("on",on)})}
+function resizeGame(){if(typeof renderer==="undefined"||!renderer||typeof camera==="undefined"||!camera)return;var w=innerWidth,h=innerHeight;if(!w||!h)return;camera.aspect=w/h;if(typeof applyFov==="function")applyFov();renderer.setSize(w,h);if(typeof cam!=="undefined"&&cam&&cam.mode==="board"&&typeof fitCamera==="function")fitCamera(false);if(document.body.classList.contains("setup-open")&&typeof setupCamera==="function")setupCamera(false)}
+function enterFullscreen(auto){
+ if(fsElement()||fsStandalone())return;
+ if(auto&&fsOptedOut)return;
+ if(!fsSupported()){fsHint();return}
+ var el=document.documentElement;
+ try{
+  var p=el.requestFullscreen?el.requestFullscreen({navigationUI:"hide"}):el.webkitRequestFullscreen();
+  if(p&&p.catch)p.catch(function(){try{var p2=el.requestFullscreen();if(p2&&p2.catch)p2.catch(fsHint)}catch(e){fsHint()}});
+ }catch(e){fsHint()}
+}
+function exitFullscreen(){fsOptedOut=true;try{var p=document.exitFullscreen?document.exitFullscreen():document.webkitExitFullscreen();if(p&&p.catch)p.catch(function(){})}catch(e){}}
+function toggleFullscreen(){if(fsElement())exitFullscreen();else{fsOptedOut=false;enterFullscreen(false)}}
+function bindFullscreen(){
+ ["fsBtn","setupFsBtn"].forEach(function(id){var b=$(id);if(b)b.onclick=toggleFullscreen});
+ function onFsChange(){var on=!!fsElement();if(!on&&fsWasActive)fsOptedOut=true;fsWasActive=on;updateFsButtons();setTimeout(resizeGame,60);setTimeout(resizeGame,320)}
+ document.addEventListener("fullscreenchange",onFsChange);
+ document.addEventListener("webkitfullscreenchange",onFsChange);
+ window.addEventListener("orientationchange",function(){setTimeout(resizeGame,80);setTimeout(resizeGame,360)});
+ if(window.visualViewport)visualViewport.addEventListener("resize",resizeGame);
+ document.addEventListener("pointerdown",function(){if(fsPendingAuto){fsPendingAuto=false;enterFullscreen(true)}},true);
+ updateFsButtons();
+}
 /* ============ GẮN SỰ KIỆN + KHỞI ĐỘNG ============ */
 function bindUI(){
+ bindFullscreen();
  if(typeof ONLINE!=="undefined")onlineBindUI();
  $("numPlayers").onchange=buildSetupRows;
- $("startBtn").onclick=function(){audioCtx();startGame()};
+ $("startBtn").onclick=function(){audioCtx();enterFullscreen(true);startGame()};
  $("mainBtn").onclick=function(){
    if(!G||G.busy)return;
    if(typeof ONLINE!=="undefined"&&ONLINE.mode==="guest"){
@@ -4754,8 +4805,8 @@ function bindUI(){
  };
  $("logBtn").onclick=function(){$("logpanel").classList.toggle("open")};
  $("saveBtn").onclick=saveGame;
- $("loadBtn").onclick=function(){$("loadFile").click()};
- $("loadFile").onchange=function(){if(this.files[0])loadGameFile(this.files[0]);this.value=""};
+ $("loadBtn").onclick=function(){enterFullscreen(true);$("loadFile").click()};
+ $("loadFile").onchange=function(){if(this.files[0]){enterFullscreen(true);loadGameFile(this.files[0])}this.value=""};
  $("rulesBtn").onclick=showRules;
  $("newBtn").onclick=function(){
    if(typeof ONLINE!=="undefined"&&ONLINE.mode&&G&&!G.over){
