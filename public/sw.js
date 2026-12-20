@@ -1,6 +1,6 @@
 /* Lẩu Game — service worker cho menu chơi trực tiếp + PWA.
    Không cache /admin, /api/ hay dữ liệu đăng nhập. */
-const VERSION = "laugame-pwa-v1";
+const VERSION = "laugame-pwa-v2";
 const STATIC_CACHE = VERSION + "-static";
 const PAGE_CACHE = VERSION + "-pages";
 const PRECACHE = [
@@ -9,11 +9,13 @@ const PRECACHE = [
   "/manifest.webmanifest",
   "/logo.png",
   "/icon.svg",
+  "/choi/co-ty-phu-3d/index.html",
   "/choi/nhay-qua-may/index.html",
   "/choi/ran-san-moi/index.html",
   "/choi/ghep-so-2048/index.html",
   "/choi/tri-nho-lat-the/index.html",
   "/choi/do-min/index.html",
+  "/images/games/co-ty-phu-3d/icon.svg",
   "/images/games/nhay-qua-may/icon.svg",
   "/images/games/ran-san-moi/icon.svg",
   "/images/games/ghep-so-2048/icon.svg",

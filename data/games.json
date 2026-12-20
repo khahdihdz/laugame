@@ -1,5 +1,83 @@
 [
   {
+    "slug": "co-ty-phu-3d",
+    "name": "Cờ Tỷ Phú 3D",
+    "developer": "khahdihdz",
+    "publisher": null,
+    "categories": [
+      "chien-thuat",
+      "mo-phong",
+      "indie",
+      "viet-hoa"
+    ],
+    "tags": [
+      "web",
+      "choi-tren-trinh-duyet",
+      "khong-can-cai-dat",
+      "co-ban",
+      "3d",
+      "nhieu-nguoi-choi"
+    ],
+    "shortDescription": "Cờ tỷ phú 3D tiếng Việt: quân cờ và nhà cửa 3D, tên in rõ trên từng ô đất, camera chạy theo sau quân — chơi ngay trên trình duyệt.",
+    "description": "Cờ Tỷ Phú 3D là game cờ bàn 40 ô địa danh Việt Nam với đồ họa 3D: 6 mẫu quân cờ (ô tô, xe máy, máy bay, chó, mũ, thuyền) nhảy từng ô theo xúc xắc, nhà cấp 1–4 và khách sạn mọc trên ô đất, tên và giá in lớn ngay trên mặt ô. Trước khi chơi camera hiện toàn bộ bàn cờ, bấm Bắt đầu máy quay hạ thấp xuống sau quân và chạy theo ở góc nhìn thứ ba; xúc xắc tung ở vùng trống phía trước quân cho dễ nhìn.\n\nChơi 2–4 người đấu bot AI hoặc nhiều người chung một máy, đủ luật mua đất, tiền thuê, xây nhà theo bộ màu, bán nhà/cầm cố, thẻ Cơ Hội/Khí Vận, nhà tù, đấu giá, giao dịch và phá sản. Khung cảnh thành phố thu nhỏ Việt Nam quanh bàn, có nút chất lượng và tắt bóng/hiệu ứng cho máy yếu, lưu ván bằng file tải về máy. Chạy thẳng trên trình duyệt điện thoại và máy tính, không cần cài đặt, không quảng cáo và không mua trong ứng dụng.",
+    "features": [
+      "Quân cờ 3D 6 mẫu: ô tô, xe máy, máy bay, chó, mũ, thuyền",
+      "Nhà cấp 1–4 và khách sạn 3D trên ô đất, tên và giá in rõ trên mặt ô",
+      "Camera toàn bàn trước khi chơi, hạ thấp sau quân và chạy theo góc nhìn thứ ba",
+      "Xúc xắc 3D tung ở nơi dễ nhìn, hiện rõ tổng điểm trước khi quân đi",
+      "2–4 người chơi: đấu bot AI hoặc nhiều người chung một máy",
+      "Đủ luật mua đất, tiền thuê, xây nhà, cầm cố, đấu giá, giao dịch, phá sản",
+      "Khung cảnh thành phố thu nhỏ, nút chất lượng Nhẹ/Vừa/Cao cho máy yếu",
+      "Lưu ván bằng file, không quảng cáo, không cần cài đặt"
+    ],
+    "icon": "/images/games/co-ty-phu-3d/icon.svg",
+    "banner": "/images/games/co-ty-phu-3d/banner.svg",
+    "screenshots": [
+      "/images/games/co-ty-phu-3d/shot-1.svg",
+      "/images/games/co-ty-phu-3d/shot-2.svg",
+      "/images/games/co-ty-phu-3d/shot-3.svg"
+    ],
+    "version": "1.0.0",
+    "versionCode": null,
+    "packageName": "",
+    "fileType": "Web",
+    "fileSizeBytes": 1332110,
+    "minAndroid": "",
+    "architectures": [],
+    "languages": [
+      "vi"
+    ],
+    "offline": true,
+    "hasAds": false,
+    "hasInAppPurchases": false,
+    "rating": null,
+    "downloads": 0,
+    "releasedAt": "2026-12-20",
+    "updatedAt": "2026-12-20",
+    "sha256": "b7f438b6edb02d88ecbdd8272d6724ef4ef3a4e630e4affe722468de24f21ca9",
+    "sourceUrl": "https://github.com/khahdihdz/laugame",
+    "downloadLinks": [
+      {
+        "label": "Chơi ngay",
+        "provider": "Lẩu Game",
+        "url": "/choi/co-ty-phu-3d/index.html"
+      }
+    ],
+    "changelog": [
+      {
+        "version": "1.0.0",
+        "date": "2026-12-20",
+        "notes": [
+          "Phát hành đầu tiên trên Lẩu Game: chơi trực tiếp trên trình duyệt, không cần cài đặt.",
+          "Bàn 40 ô địa danh Việt Nam, quân cờ và nhà cửa 3D, tên in rõ trên ô đất.",
+          "Camera toàn bàn rồi hạ thấp theo sau quân, xúc xắc tung nơi dễ nhìn, khung cảnh thành phố thu nhỏ."
+        ]
+      }
+    ],
+    "featured": true,
+    "status": "published"
+  },
+  {
     "slug": "nhay-qua-may",
     "name": "Nhảy Qua Mây",
     "developer": "khahdihdz",
