@@ -108,6 +108,45 @@ table.rent tr.hl td{background:rgba(255,176,58,.16)}
 .moneyIn input{width:110px}
 #errBox{position:fixed;z-index:60;left:10px;bottom:10px;right:10px;display:none;background:#5c1611;color:#ffe2de;border-radius:12px;padding:12px 14px;font-size:.82rem;line-height:1.5}
 #moreBtn{display:none}
+#onlineSection{margin-top:14px;border-top:1px solid rgba(255,255,255,.14);padding-top:12px}
+#onlineSection h2{margin:0 0 8px;font-size:1.08rem;font-weight:900}
+#onlineSection h2 span{color:#35c759}
+.onlineGrid{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:8px}
+.onlineGrid label{flex:1;min-width:118px;font-size:.76rem;font-weight:700;color:#b9cfdd;display:flex;flex-direction:column;gap:4px}
+.onlineGrid input,.onlineGrid select{width:100%}
+.onlineBtns{display:flex;gap:7px;flex-wrap:wrap}
+.onlineBtns button{flex:1;min-width:118px}
+.onlineLimits{font-size:.74rem;color:#ffd97a;line-height:1.45;margin:8px 0 0}
+.onlineStatus{font-size:.8rem;color:#b9f4c9;line-height:1.45;margin:8px 0 0;min-height:1em}
+.onlineStatus.err{color:#f0a49d}
+#onlineRetry{display:none;margin-top:7px}
+#onlineLobby{display:none;margin-top:12px;background:rgba(255,255,255,.05);border-radius:14px;padding:12px}
+#onlineLobby h3{margin:0 0 4px;font-size:.9rem}
+#onlineRoomCode{font-size:2rem;font-weight:900;letter-spacing:4px;color:#ffd97a;line-height:1.15}
+.lobbyPlayer{display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:.84rem;flex-wrap:wrap}
+.lobbyPlayer.empty{opacity:.55}
+.lpName{font-weight:800}
+.lpState{color:#b9cfdd;font-size:.76rem;margin-left:auto;text-align:right}
+#inviteLink{width:100%;margin:7px 0;font-size:.76rem}
+#lobbyStartBtn{width:100%;min-height:50px;margin-top:8px}
+#chatBtn{display:none}
+body.online #chatBtn{display:block}
+#chatPanel{position:fixed;z-index:27;right:10px;top:112px;width:min(300px,92vw);height:min(420px,58dvh);display:none;flex-direction:column;background:rgba(8,26,40,.95);backdrop-filter:blur(8px);border-radius:14px;box-shadow:0 14px 36px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.14);overflow:hidden}
+#chatPanel.open{display:flex}
+#chatPanel .chatHead{display:flex;align-items:center;gap:8px;padding:8px 10px;background:rgba(255,255,255,.06);font-weight:900;font-size:.86rem}
+#chatPanel .chatHead button{margin-left:auto;min-height:32px;padding:3px 10px}
+#chatMsgs{flex:1;overflow-y:auto;padding:9px 11px;font-size:.82rem;line-height:1.45}
+.chatMsg{padding:3px 0;border-bottom:1px solid rgba(255,255,255,.05);word-break:break-word}
+.chatMsg.system{color:#ffd97a;font-style:italic}
+.chatSend{display:flex;gap:6px;padding:8px}
+.chatSend input{flex:1;min-width:0}
+.connPill{right:10px;bottom:132px;display:none;background:rgba(8,26,40,.9);border-radius:999px;padding:6px 12px;font-size:.74rem;font-weight:800;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);max-width:92vw}
+.connPill.ok{color:#b9f4c9}.connPill.warn{color:#ffd97a}.connPill.err{color:#f0a49d}
+@media (max-width:700px){
+ #chatPanel{left:8px;right:8px;top:auto;bottom:calc(126px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:auto;height:min(340px,46dvh)}
+ .connPill{bottom:calc(118px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));right:8px;font-size:.68rem}
+ #onlineRoomCode{font-size:1.6rem}
+}
 body.setup-open #topbar,body.setup-open #players{display:none}
 @media (max-width:700px){
  #players{flex-direction:row;flex-wrap:nowrap;gap:4px;width:calc(100vw - 92px);max-width:none;top:6px;left:6px}
@@ -166,6 +205,7 @@ body.setup-open #topbar,body.setup-open #players{display:none}
   <button id="soundBtn" title="Hiệu ứng âm thanh, chỉ phát khi bạn bật">Âm thanh: Tắt</button>
   <button id="musicBtn" title="Nhạc nền, chỉ phát khi bạn bật">Nhạc: Tắt</button>
   <button id="logBtn" title="Nhật ký lượt chơi">Nhật ký</button>
+  <button id="chatBtn" title="Chat với người chơi trong phòng online">💬 Chat</button>
   <button id="saveBtn" title="Tải ván hiện tại thành file lưu trên máy của bạn">Lưu ván</button>
   <button id="loadBtn" title="Mở file lưu ván đã tải trước đó">Tải ván</button>
   <button id="rulesBtn">Luật chơi</button>
@@ -210,8 +250,72 @@ body.setup-open #topbar,body.setup-open #players{display:none}
   <div id="playerRows"></div>
   <button id="startBtn" class="primary">▶ Bắt đầu chơi</button>
   <p class="hint">Chọn “Người” để chơi hotseat nhiều người trên cùng máy, hoặc để máy làm “Bot”. Qua ô Bắt Đầu nhận lương 200. Camera mặc định chạy theo sau quân (Theo quân 3D) để đọc rõ tên ô phía trước; bấm Toàn bàn để xem tổng thể, Tự do để kéo xoay/zoom (giới hạn 6–30). Chạm vào ô đất để xem giá và tiền thuê.</p>
+  <div id="onlineSection">
+    <h2>🌐 Chơi <span>online</span> với bạn bè</h2>
+    <div class="onlineGrid">
+      <label>Tên của bạn
+        <input type="text" id="onlineName" maxlength="16" value="Bạn" aria-label="Tên của bạn khi chơi online">
+      </label>
+      <label>Quân cờ của bạn
+        <select id="onlineToken" aria-label="Quân cờ của bạn khi chơi online"></select>
+      </label>
+      <label>Mã phòng (khi vào phòng)
+        <input type="text" id="onlineCode" maxlength="5" placeholder="VD: AB3K9" style="text-transform:uppercase" aria-label="Mã phòng online">
+      </label>
+    </div>
+    <div class="onlineBtns">
+      <button id="createRoomBtn" class="good">Tạo phòng</button>
+      <button id="joinRoomBtn" class="primary">Vào phòng</button>
+    </div>
+    <p class="onlineLimits">Giới hạn chơi online: tối đa 4 người một phòng; chủ phòng phải ở lại suốt ván (chủ phòng thoát là ván kết thúc); mạng chặn kết nối trực tiếp (NAT/firewall) có thể không vào được — hãy thử đổi mạng. Khách mất nối sẽ được bot tạm điều khiển ghế, nối lại cùng trình duyệt sẽ được trả ghế.</p>
+    <p class="onlineStatus" id="onlineStatus" role="status"></p>
+    <button id="onlineRetry" class="small">Thử lại kết nối</button>
+    <div id="onlineLobby">
+      <h3>Phòng chờ · mã phòng</h3>
+      <div id="onlineRoomCode">—</div>
+      <input type="text" id="inviteLink" readonly aria-label="Link mời vào phòng">
+      <div class="onlineBtns">
+        <button id="copyInviteBtn" class="small">Sao chép link mời</button>
+        <button id="lobbyChatBtn" class="small">💬 Chat trong phòng</button>
+        <button id="leaveRoomBtn" class="small danger">Rời phòng</button>
+      </div>
+      <div id="lobbyPlayers" style="margin-top:8px"></div>
+      <div id="lobbyHostControls">
+        <div class="onlineGrid" style="margin-top:10px">
+          <label>Tổng số ghế (2–4)
+            <select id="lobbySeats"><option>2</option><option>3</option><option selected>4</option></select>
+          </label>
+          <label>Tiền khởi đầu
+            <select id="lobbyMoney">
+              <option value="1000">1.000 (nhanh, khó)</option>
+              <option value="1500" selected>1.500 (chuẩn)</option>
+              <option value="2000">2.000 (dễ thở)</option>
+            </select>
+          </label>
+          <label>Thêm bot lấp ghế
+            <select id="lobbyBots"><option selected>0</option><option>1</option><option>2</option><option>3</option></select>
+          </label>
+        </div>
+        <button id="lobbyStartBtn" class="primary" disabled>Bắt đầu ván online</button>
+        <p class="onlineLimits" id="lobbyStartHint"></p>
+      </div>
+      <div id="lobbyGuestControls">
+        <button id="lobbyReadyBtn" class="good" style="width:100%;margin-top:10px">Tôi đã sẵn sàng</button>
+        <p class="onlineLimits" id="lobbyGuestHint"></p>
+      </div>
+    </div>
+  </div>
 </section>
 
+<div id="chatPanel" aria-label="Chat trong phòng online">
+  <div class="chatHead">💬 Chat phòng online<button id="chatCloseBtn" class="small">Đóng</button></div>
+  <div id="chatMsgs"></div>
+  <div class="chatSend">
+    <input type="text" id="chatInput" maxlength="300" placeholder="Nhắn tin cho mọi người…" aria-label="Nội dung chat">
+    <button id="chatSendBtn" class="primary small">Gửi</button>
+  </div>
+</div>
+<button class="hud connPill" id="connPill" title="Trạng thái kết nối online. Bấm khi lỗi để thử lại."></button>
 <div id="modalWrap"><div id="modal" role="dialog" aria-modal="true"></div></div>
 <div id="errBox"></div>
 <input type="file" id="loadFile" accept="application/json,.json" style="display:none">
@@ -2226,16 +2330,18 @@ var toastTimer=null;
 function toast(msg,ms){
  var t=$("toast");t.textContent=msg;t.classList.add("show");
  clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},ms||2600);
+ if(typeof ONLINE!=="undefined")onlineBroadcastToast(msg,ms);
 }
 function log(msg){
  var box=$("log"),d=document.createElement("div");
  d.textContent=msg;box.appendChild(d);
  while(box.children.length>70)box.removeChild(box.children[0]);
  box.scrollTop=box.scrollHeight;
+ if(typeof ONLINE!=="undefined")onlineBroadcastLog(msg);
 }
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function showModal(html){$("modal").innerHTML=html;$("modalWrap").classList.add("open");return $("modal")}
-function closeModal(){$("modalWrap").classList.remove("open");$("modal").innerHTML=""}
+function closeModal(){$("modalWrap").classList.remove("open");$("modal").innerHTML="";if(typeof ONLINE!=="undefined"&&ONLINE.modalKind!=="prompt")ONLINE.modalKind=""}
 function modalOpen(){return $("modalWrap").classList.contains("open")}
 function choiceModal(html,buttons){
  return new Promise(function(resolve){
@@ -2272,21 +2378,27 @@ function updateHUD(){
    var cinfo=ct.price?(" · Giá "+fmt(ct.price)):(ct.amount?(" · Trả "+fmt(ct.amount)):"");
    if(cs&&cs.owner>=0)cinfo+=" · Chủ: "+G.players[cs.owner].name+(cs.houses===5?" · Khách sạn":cs.houses?" · "+cs.houses+" nhà":"")+(cs.mortgaged?" · Cầm cố":"");
    tl.innerHTML='<span style="color:'+PLAYER_COLORS[G.current]+'">●</span> Lượt của '+esc(cur.name)+
-     (cur.type==="bot"?" (Bot)":"")+
+     (cur.type==="bot"?" (Bot)":cur.type==="remote"?" (Online)":"")+
      '<span class="tileline">📍 '+esc(ct.name)+esc(cinfo)+"</span>"+
      (G.statusText?'<span class="sub">'+esc(G.statusText)+"</span>":"");
  }
  var mb=$("mainBtn");
  var humanTurn=cur.type==="human"&&!cur.bankrupt&&!G.over;
+ if(typeof ONLINE!=="undefined"&&ONLINE.mode==="guest")
+  humanTurn=humanTurn&&G.current===ONLINE.seat&&ONLINE.animCount===0;
  mb.disabled=!humanTurn||G.busy||modalOpen();
  if(G.over)mb.textContent="Ván đã kết thúc";
+ else if(typeof ONLINE!=="undefined"&&ONLINE.mode==="guest"&&G.current!==ONLINE.seat)
+  mb.textContent="Đang chờ lượt của "+cur.name;
  else if(G.busy)mb.textContent="⏳ Đang tung / quân đang đi…";
+ else if(cur.type==="remote")mb.textContent="Đang chờ "+cur.name+"…";
  else if(cur.type==="bot")mb.textContent="Bot đang chơi…";
  else if(G.phase==="roll")mb.textContent=G.doubles>0?"🎲 Tung tiếp (đôi!)":"🎲 Tung xúc xắc";
  else if(G.phase==="end")mb.textContent="Kết thúc lượt ➜";
  else mb.textContent="Đang xử lý…";
  $("manageBtn").disabled=!humanTurn||G.busy||modalOpen();
  $("tradeBtn").disabled=!humanTurn||G.busy||modalOpen()||G.players.filter(function(p){return!p.bankrupt}).length<2;
+ if(typeof ONLINE!=="undefined")onlineBroadcastSnapshot(false);
 }
 function setStatus(s){if(G)G.statusText=s;updateHUD()}
 function tileBandColor(t){
@@ -2430,6 +2542,7 @@ function checkWinner(){
    G.over=true;G.winnerName=alive[0].name;G.busy=false;
    log("🏆 "+alive[0].name+" là người cuối cùng còn tiền và thắng ván!");
    sfx("win");updateHUD();
+   if(typeof ONLINE!=="undefined")onlineBroadcastGameEnd(alive[0].name);
    choiceModal('<div class="band" style="background:#ffb03a"></div><h2>🏆 '+esc(alive[0].name)+" thắng!</h2>"+
      "<p>Bạn là tỷ phú cuối cùng còn đứng vững trên bàn cờ, với <b>"+fmt(alive[0].money)+"</b> tiền mặt và "+
      G.props.filter(function(s){return s.owner===G.players.indexOf(alive[0])}).length+" ô đất.</p>",
@@ -2471,6 +2584,13 @@ function pay(p,amount,creditorIdx,why){
  if(p.money>=amount)return Promise.resolve(settle());
  if(liquidValue(pIdx)<amount){
    toast(p.name+" không đủ tài sản để trả "+fmt(amount)+"!",3000);
+   if(p.type==="remote"){
+     return remoteChoice(pIdx,'<div class="band" style="background:#c22f27"></div><h2>Không đủ tiền trả!</h2>'+
+       "<p>Bạn phải trả <b>"+fmt(amount)+"</b>"+(why?" ("+esc(why)+")":"")+" nhưng tiền mặt chỉ còn <b>"+fmt(p.money)+
+       "</b> và bán/cầm cố hết tài sản cũng không đủ.</p>",
+       [{label:"Chấp nhận phá sản",value:1,cls:"danger"}],{defaultValue:1}
+     ).then(function(){bankrupt(p,creditorIdx);return false});
+   }
    if(p.type==="human"){
      return choiceModal('<div class="band" style="background:#c22f27"></div><h2>Không đủ tiền trả!</h2>'+
        "<p>Bạn phải trả <b>"+fmt(amount)+"</b>"+(why?" ("+esc(why)+")":"")+" nhưng tiền mặt chỉ còn <b>"+fmt(p.money)+
@@ -2481,6 +2601,28 @@ function pay(p,amount,creditorIdx,why){
    bankrupt(p,creditorIdx);return Promise.resolve(false);
  }
  if(p.type==="bot"){botLiquidate(p,amount);return Promise.resolve(p.money>=amount?settle():(bankrupt(p,creditorIdx),false))}
+ if(p.type==="remote"){
+   ONLINE.debtSeat=pIdx;updateHUD();
+   var askRemote=function(){
+     if(p.money>=amount){ONLINE.debtSeat=-1;return Promise.resolve(settle())}
+     return remoteChoice(pIdx,'<div class="band" style="background:#c22f27"></div><h2>Thiếu tiền!</h2>'+
+       "<p>Bạn phải trả <b>"+fmt(amount)+"</b>"+(why?" ("+esc(why)+")":"")+", tiền mặt hiện có <b>"+fmt(p.money)+
+       "</b>. Hãy bán nhà hoặc cầm cố đất để gom đủ, hoặc chấp nhận phá sản. "+
+       "Quá 120 giây không chọn, bot sẽ tự bán/cầm cố thay bạn.</p>",
+       [{label:"🏠 Bán / cầm cố tài sản",value:"manage",cls:"primary"},
+        {label:"Phá sản",value:"bust",cls:"danger"}],
+       {defaultValue:"bot",kind:"debt",amount:amount}
+     ).then(function(v){
+       if(v==="bust"){ONLINE.debtSeat=-1;bankrupt(p,creditorIdx);return false}
+       if(v==="bot"){
+         ONLINE.debtSeat=-1;botLiquidate(p,amount);
+         return p.money>=amount?settle():(bankrupt(p,creditorIdx),false);
+       }
+       return askRemote();
+     });
+   };
+   return askRemote();
+ }
  return new Promise(function(resolve){
    (function ask(){
      if(p.money>=amount){resolve(settle());return}
@@ -2564,6 +2706,7 @@ function moveSteps(p,steps){
          toast(p.name+" nhận lương "+fmt(SALARY),1800);
        }
        highlightTile(p.pos);updateHUD();
+       if(typeof ONLINE!=="undefined")onlineBroadcastHop(pIdx,from,p.pos);
        return animateHop(pIdx,from,p.pos);
      });
    })();
@@ -2580,6 +2723,7 @@ function sendToJail(p){
  sfx("jail");log("🚔 "+p.name+" vào nhà tù!");
  toast(p.name+" vào nhà tù!",2400);
  placeTokens();highlightTile(10);updateHUD();
+ if(typeof ONLINE!=="undefined")onlineBroadcastTeleport(G.players.indexOf(p),10,true);
  return sleep(reduced?150:550);
 }
 function drawCard(p,kind){
@@ -2592,6 +2736,12 @@ function drawCard(p,kind){
  var html='<div class="cardFace '+(kind==="chance"?"chance":"")+'"><div class="ct">'+
    (kind==="chance"?"❓ CƠ HỘI":"✦ KHÍ VẬN")+'</div><div class="cm">'+esc(card.text)+"</div></div>"+
    "<p style='text-align:center'>"+esc(p.name)+" thực hiện thẻ này.</p>";
+ if(typeof ONLINE!=="undefined")onlineBroadcastCard(p,kind,card);
+ if(p.type==="remote"){
+   return remoteChoice(G.players.indexOf(p),html,
+     [{label:"Thực hiện",value:1,cls:"primary"}],{defaultValue:1,kind:"card"}
+   ).then(function(){updateHUD();return card.fn(p)});
+ }
  if(p.type==="human"){
    return choiceModal(html,[{label:"Thực hiện",value:1,cls:"primary"}]).then(function(){updateHUD();return card.fn(p)});
  }
@@ -2625,6 +2775,20 @@ function offerBuy(p,i){
    return auction(i);
  }
  var afford=p.money>=t.price;
+ if(p.type==="remote"){
+   return remoteChoice(G.players.indexOf(p),propInfoHTML(i)+
+     "<p>Tiền của bạn: <b>"+fmt(p.money)+"</b>. Mua ngay giá <b>"+fmt(t.price)+"</b>, hoặc từ chối để đấu giá giữa mọi người (giá khởi điểm 10, mỗi lần tăng tối thiểu 10).</p>"+
+     (afford?"":'<p class="reason">Bạn không đủ tiền mua ngay (thiếu '+fmt(t.price-p.money)+") — chỉ có thể tham gia đấu giá.</p>"),
+     [{label:"Mua ngay · "+fmt(t.price),value:"buy",cls:"good",disabled:!afford},
+      {label:"Đấu giá",value:"auction",cls:"primary"}],
+     {defaultValue:"auction",kind:"buy"}
+   ).then(function(v){
+     updateHUD();
+     if(v==="buy"&&p.money>=t.price){buyProperty(p,i,t.price);return sleep(350)}
+     log(p.name+" từ chối mua "+t.name+", mở đấu giá.");
+     return auction(i);
+   });
+ }
  return choiceModal(propInfoHTML(i)+
    "<p>Tiền của bạn: <b>"+fmt(p.money)+"</b>. Mua ngay giá <b>"+fmt(t.price)+"</b>, hoặc từ chối để đấu giá giữa mọi người (giá khởi điểm 10, mỗi lần tăng tối thiểu 10).</p>"+
    (afford?"":'<p class="reason">Bạn không đủ tiền mua ngay (thiếu '+fmt(t.price-p.money)+") — chỉ có thể tham gia đấu giá.</p>"),
@@ -2666,6 +2830,7 @@ function auction(i){
  return new Promise(function(resolve){
    function finish(){
      closeModal();
+     if(typeof ONLINE!=="undefined")onlineBroadcastAuctionEnd();
      if(leader>=0&&bid>0)buyProperty(G.players[leader],i,bid);
      else log("Không ai mua "+t.name+" trong phiên đấu giá.");
      updateHUD();resolve();
@@ -2679,6 +2844,7 @@ function auction(i){
      if(idx===leader){turnPos++;step();return}
      if(p.type==="bot"){
        renderAuction("Tới lượt "+p.name+" ra giá…");updateHUD();
+       if(typeof ONLINE!=="undefined")onlineBroadcastAuction(i,bid,leader,active,idx,"Tới lượt "+p.name+" ra giá…");
        setTimeout(function(){
          var maxBid=valuation(idx),next=bid+10;
          if(next<=maxBid&&next<=p.money){
@@ -2691,9 +2857,37 @@ function auction(i){
          }
          step();
        },reduced?120:620);
+     }else if(p.type==="remote"){
+       renderAuction("Tới lượt "+p.name+" ra giá…");updateHUD();
+       if(typeof ONLINE!=="undefined")onlineBroadcastAuction(i,bid,leader,active,idx,"Tới lượt "+p.name+" ra giá…");
+       var guestHtml='<div class="band" style="background:'+tileBandColor(t)+'"></div><h2>🔨 Đấu giá: '+esc(t.name)+"</h2>"+
+         "<p>Giá niêm yết "+fmt(t.price)+" · Giá hiện tại: <span class='big'>"+(bid?fmt(bid):"chưa có")+"</span>"+
+         (leader>=0?" · dẫn đầu: <b style='color:"+PLAYER_COLORS[leader]+"'>"+esc(G.players[leader].name)+"</b>":"")+"</p>"+
+         "<p>Tới lượt bạn ("+esc(p.name)+"). Tiền của bạn: "+fmt(p.money)+
+         ". Quá 120 giây không chọn sẽ tính là bỏ qua.</p>"+
+         "<p style='font-size:.82rem;color:#a9c2d4'>Còn tham gia: "+active.map(function(a){return esc(G.players[a].name)+" ("+fmt(G.players[a].money)+")"}).join(" · ")+"</p>";
+       remoteChoice(idx,guestHtml,
+         [10,50,100].map(function(inc){
+           return{label:"Trả "+fmt(bid+inc),value:bid+inc,
+             cls:inc===10?"primary":"",disabled:bid+inc>p.money};
+         }).concat([{label:"Bỏ qua",value:"pass",cls:"danger"}]),
+         {defaultValue:"pass",kind:"auction"}
+       ).then(function(v){
+         var val=+v;
+         if(v!=="pass"&&val>bid&&val<=p.money){
+           bid=val;leader=idx;log(p.name+" ra giá "+fmt(bid)+" cho "+t.name+".");sfx("hop");
+           turnPos++;
+         }else{
+           log(p.name+" bỏ đấu giá "+t.name+".");
+           var at=active.indexOf(idx);if(at>=0)active.splice(at,1);
+           if(turnPos>at)turnPos--;
+         }
+         step();
+       });
      }else{
        var m=renderAuction("Tới lượt bạn ("+p.name+"). Tiền của bạn: "+fmt(p.money)+".");
        updateHUD();
+       if(typeof ONLINE!=="undefined")onlineBroadcastAuction(i,bid,leader,active,idx,"Tới lượt "+p.name+" ra giá…");
        var btns=m.querySelector("#auctionBtns");
        [10,50,100].forEach(function(inc){
          var b=document.createElement("button");
@@ -2765,7 +2959,10 @@ function rollDiceValues(){
 }
 function doRoll(){
  if(!G||G.busy||G.over)return;
+ if(typeof ONLINE!=="undefined"&&ONLINE.mode==="guest")return;
  var p=G.players[G.current];
+ if(typeof ONLINE!=="undefined"&&p.type==="remote"&&ONLINE.allowRemoteSeat!==G.current)return;
+ if(typeof ONLINE!=="undefined")ONLINE.allowRemoteSeat=-1;
  if(p.bankrupt)return;
  var tm2=tokenMeshes[G.current];if(tm2)tm2.userData.headingTarget=headingForPos(p.pos);
  G.busy=true;updateHUD();
@@ -2779,6 +2976,14 @@ function doRoll(){
        [{label:"Trả "+fmt(JAIL_FINE)+" rồi tung",value:"pay",cls:"primary",disabled:p.money<JAIL_FINE&&liquidValue(G.current)<JAIL_FINE},
         {label:"Dùng thẻ Ra Tù (có "+p.jailCards+")",value:"card",cls:"good",disabled:p.jailCards<=0},
         {label:"Tung đôi để ra (miễn phí)",value:"roll"}]
+     ).then(function(v){updateHUD();return v});
+   }else if(p.type==="remote"){
+     decide=remoteChoice(G.current,'<div class="band" style="background:#5a6b7a"></div><h2>▦ Bạn đang trong tù</h2>'+
+       "<p>Đã chờ "+p.jailTurns+"/3 lượt. Chọn cách ra tù (quá 120 giây sẽ tự tung đôi):</p>",
+       [{label:"Trả "+fmt(JAIL_FINE)+" rồi tung",value:"pay",cls:"primary",disabled:p.money<JAIL_FINE&&liquidValue(G.current)<JAIL_FINE},
+        {label:"Dùng thẻ Ra Tù (có "+p.jailCards+")",value:"card",cls:"good",disabled:p.jailCards<=0},
+        {label:"Tung đôi để ra (miễn phí)",value:"roll"}],
+       {defaultValue:"roll",kind:"jail"}
      ).then(function(v){updateHUD();return v});
    }else{
      decide=Promise.resolve(p.jailCards>0?"card":(p.money>350?"pay":"roll"));
@@ -2801,6 +3006,7 @@ function doRoll(){
    diePips($("dieA"),d[0]);diePips($("dieB"),d[1]);
    setStatus(p.name+" đang tung xúc xắc…");
    log("🎲 "+p.name+" tung "+d[0]+" + "+d[1]+" = "+(d[0]+d[1])+(d[0]===d[1]?" — đôi!":""));
+   if(typeof ONLINE!=="undefined")onlineBroadcastDice(d[0],d[1],G.current,jailRollOnly,G.doubles);
    return animateDice(d[0],d[1]).then(function(){
      var isD=d[0]===d[1];
      showDiceResult(d[0],d[1],isD,isD&&!jailRollOnly&&G.doubles+1<3);
@@ -2858,11 +3064,13 @@ function finishTurnPhase(p,extraRoll){
    return;
  }
  G.doubles=0;G.phase="end";
- setStatus(p.type==="human"?"Bạn có thể xây nhà, giao dịch, rồi kết thúc lượt.":p.name+" sắp kết thúc lượt.");
+ setStatus(p.type==="human"?"Bạn có thể xây nhà, giao dịch, rồi kết thúc lượt.":
+   p.type==="remote"?p.name+" có thể xây nhà, giao dịch, rồi kết thúc lượt.":
+   p.name+" sắp kết thúc lượt.");
  updateHUD();
  if(p.type==="bot"){
    setTimeout(function(){
-     if(G.over)return;
+     if(G.over||p.type!=="bot")return;
      botBuild(p);
      setTimeout(endTurn,reduced?200:650);
    },reduced?200:600);
@@ -2870,6 +3078,10 @@ function finishTurnPhase(p,extraRoll){
 }
 function endTurn(){
  if(!G||G.busy||G.over)return;
+ if(typeof ONLINE!=="undefined"&&ONLINE.mode==="guest")return;
+ if(typeof ONLINE!=="undefined"&&G.players[G.current].type==="remote"&&
+    ONLINE.allowRemoteSeat!==G.current)return;
+ if(typeof ONLINE!=="undefined")ONLINE.allowRemoteSeat=-1;
  closeModal();
  var n=G.players.length,next=G.current,guard=0;
  do{next=(next+1)%n;guard++}while(G.players[next].bankrupt&&guard<=n);
@@ -2880,12 +3092,15 @@ function startTurn(){
  var p=G.players[G.current];
  var tm=tokenMeshes[G.current];if(tm)tm.userData.headingTarget=headingForPos(p.pos);
  highlightTile(p.pos);
- setStatus(p.jail?p.name+" đang trong tù ("+p.jailTurns+"/3 lượt chờ).":"Tới lượt "+p.name+".");
+ setStatus(p.jail?p.name+" đang trong tù ("+p.jailTurns+"/3 lượt chờ).":
+   p.type==="remote"?"Tới lượt "+p.name+" — đang chờ "+p.name+" tung xúc xắc.":
+   "Tới lượt "+p.name+".");
  log("— Lượt của "+p.name+" (tiền "+fmt(p.money)+") —");
  updateHUD();
  if(p.type==="bot"&&!G.over)setTimeout(doRoll,reduced?300:900);
 }
 function showManage(pIdx,onClose){
+ if(typeof ONLINE!=="undefined"&&ONLINE.mode)ONLINE.modalKind="manage";
  var p=G.players[pIdx];
  var owned=TILES.map(function(t,i){return i}).filter(function(i){return G.props[i].owner===pIdx});
  var html='<div class="band" style="background:'+PLAYER_COLORS[pIdx]+'"></div><h2>🏠 Tài sản của '+esc(p.name)+"</h2>"+
@@ -2904,34 +3119,46 @@ function showManage(pIdx,onClose){
  owned.forEach(function(i){
    var t=TILES[i],s=G.props[i],wrap=m.querySelector('[data-btns="'+i+'"]'),reason=m.querySelector('[data-reason="'+i+'"]');
    var notes=[];
-   function addBtn(label,cls,chk,fn){
+   function addBtn(label,cls,chk,fn,action){
      var b=document.createElement("button");
      b.className="small "+(cls||"");b.textContent=label;
      if(chk&&!chk.ok){b.disabled=true;b.title=chk.why;if(notes.indexOf(chk.why)<0)notes.push(chk.why)}
-     b.onclick=function(){fn();showManage(pIdx,onClose)};
+     b.onclick=function(){
+       if(typeof ONLINE!=="undefined"&&ONLINE.mode==="guest"){
+         /* Khách không sửa trạng thái tại máy: gửi yêu cầu, chủ phòng kiểm tra
+            rồi phát trạng thái mới; nhận được sẽ tự vẽ lại bảng tài sản. */
+         ONLINE.pendingManageRefresh={pIdx:pIdx,onClose:onClose};
+         onlineSendIntent({kind:"manage",action:action,tile:i});
+         setTimeout(function(){
+           if(ONLINE.pendingManageRefresh&&ONLINE.modalKind==="manage"){
+             ONLINE.pendingManageRefresh=null;showManage(pIdx,onClose);
+           }
+         },900);
+       }else{fn();showManage(pIdx,onClose)}
+     };
      wrap.appendChild(b);return b;
    }
    if(t.type==="street"){
      var bc=canBuild(pIdx,i);
-     addBtn(s.houses===4?"Nâng khách sạn · "+fmt(GROUPS[t.group].house):"Xây nhà · "+fmt(GROUPS[t.group].house),"good",bc,function(){doBuild(pIdx,i)});
+     addBtn(s.houses===4?"Nâng khách sạn · "+fmt(GROUPS[t.group].house):"Xây nhà · "+fmt(GROUPS[t.group].house),"good",bc,function(){doBuild(pIdx,i)},"build");
      var sc=canSellHouse(pIdx,i);
      if(s.houses>0)addBtn("Bán nhà · +"+fmt(sc.value||Math.floor(GROUPS[t.group].house/2)),"",sc,function(){
        G.props[i].houses--;p.money+=sc.value;refreshTileBuildings(i);sfx("coin");
        log(p.name+" bán 1 nhà tại "+t.name+" (+"+fmt(sc.value)+").");updateHUD();
-     });
+     },"sell");
    }
    if(!s.mortgaged){
      var mc=canMortgage(pIdx,i);
      addBtn("Cầm cố · +"+fmt(Math.floor(t.price/2)),"",mc,function(){
        G.props[i].mortgaged=true;p.money+=mc.value;refreshTileBuildings(i);sfx("coin");
        log(p.name+" cầm cố "+t.name+" (+"+fmt(mc.value)+").");updateHUD();
-     });
+     },"mortgage");
    }else{
      var cost=unmortgageCost(i);
      addBtn("Chuộc · "+fmt(cost),"primary",p.money>=cost?{ok:true}:{ok:false,why:"Thiếu tiền chuộc (cần "+fmt(cost)+")"},function(){
        p.money-=cost;G.props[i].mortgaged=false;refreshTileBuildings(i);sfx("buy");
        log(p.name+" chuộc cầm cố "+t.name+" (-"+fmt(cost)+").");updateHUD();
-     });
+     },"unmortgage");
    }
    var info=document.createElement("button");
    info.className="small";info.textContent="Chi tiết";
@@ -2959,7 +3186,9 @@ function tradeValue(pIdx,propIdxs,money,jailCards){
  return v;
 }
 function showTrade(){
- var me=G.current,p=G.players[me];
+ if(typeof ONLINE!=="undefined"&&ONLINE.mode)ONLINE.modalKind="trade";
+ var me=(typeof ONLINE!=="undefined"&&ONLINE.mode==="guest")?ONLINE.seat:G.current;
+ var p=G.players[me];
  var partners=G.players.map(function(q,i){return i}).filter(function(i){return i!==me&&!G.players[i].bankrupt});
  if(!partners.length){toast("Không còn người chơi nào để giao dịch.");return}
  var partner=partners[0];
@@ -3005,6 +3234,14 @@ function showTrade(){
      if(!offer.giveMoney&&!offer.getMoney&&!offer.giveCards&&!offer.getCards&&!offer.giveProps.length&&!offer.getProps.length){
        err.textContent="Hãy chọn ít nhất một thứ để trao đổi.";return;
      }
+     if(typeof ONLINE!=="undefined"&&ONLINE.mode==="guest"){
+       if(onlineSendIntent({kind:"trade",to:partner,offer:{
+         offerMoney:offer.giveMoney,offerProps:offer.giveProps,offerCards:offer.giveCards,
+         askMoney:offer.getMoney,askProps:offer.getProps,askCards:offer.getCards}})){
+         closeModal();toast("Đã gửi đề xuất giao dịch cho "+q.name+", chờ trả lời…",2800);
+       }
+       updateHUD();return;
+     }
      proposeTrade(me,partner,offer);
    };
  }
@@ -3033,6 +3270,20 @@ function executeTrade(me,partner,o){
 }
 function proposeTrade(me,partner,o){
  var q=G.players[partner];
+ if(q.type==="remote"){
+   closeModal();updateHUD();
+   remoteChoice(partner,'<div class="band" style="background:#ffb03a"></div><h2>Đề xuất giao dịch cho '+esc(q.name)+"</h2>"+
+     tradeSummary(me,partner,o)+"<p>"+esc(q.name)+", bạn có chấp nhận không? "+
+     "Quá 120 giây không trả lời sẽ tính là từ chối.</p>",
+     [{label:"Chấp nhận",value:1,cls:"good"},{label:"Từ chối",value:0,cls:"danger"}],
+     {defaultValue:0,kind:"trade"}
+   ).then(function(v){
+     if(v)executeTrade(me,partner,o);
+     else{log(q.name+" từ chối giao dịch.");toast(q.name+" đã từ chối giao dịch.",2400)}
+     updateHUD();
+   });
+   return;
+ }
  if(q.type==="bot"){
    var receives=tradeValue(partner,o.giveProps,o.giveMoney,o.giveCards);
    var gives=tradeValue(partner,o.getProps,o.getMoney,o.getCards);
@@ -3090,6 +3341,10 @@ function spawnTokens(){
  placeTokens();
 }
 function startGame(){
+ if(typeof ONLINE!=="undefined"&&ONLINE.mode){
+   toast("Đang ở trong phòng online. Hãy rời phòng trước khi chơi offline trên máy này.",3200);
+   return;
+ }
  var n=+$("numPlayers").value,money=+$("startMoney").value;
  var players=[];
  for(var i=0;i<n;i++){
@@ -3114,6 +3369,7 @@ function startGame(){
  setCamMode("follow",true,function(){G.busy=false;startTurn()});
 }
 function showSetup(){
+ if(typeof ONLINE!=="undefined"&&ONLINE.mode)onlineLeave(true);
  closeModal();
  document.body.classList.add("setup-open");
  $("setup").style.display="block";
@@ -3138,6 +3394,7 @@ function demoScene(){
 
 /* ============ LƯU / TẢI VÁN (file trên máy người chơi) ============ */
 function saveGame(){
+ if(typeof ONLINE!=="undefined"&&ONLINE.mode){toast("Ván online không lưu thành file được; chủ phòng giữ trạng thái suốt ván.",3200);return}
  if(!G||G.over){toast("Chưa có ván đang chơi để lưu.");return}
  if(G.busy||modalOpen()){toast("Hãy chờ xử lý xong lượt hiện tại rồi mới lưu ván.");return}
  var data={app:"co-ty-phu-3d",version:1,savedAt:new Date().toISOString(),
@@ -3154,6 +3411,7 @@ function saveGame(){
  log("Đã lưu ván thành file trên máy.");
 }
 function loadGameFile(file){
+ if(typeof ONLINE!=="undefined"&&ONLINE.mode){toast("Đang chơi online, không tải ván lưu được. Hãy rời phòng trước.",3200);return}
  var reader=new FileReader();
  reader.onload=function(){
    try{
@@ -3196,20 +3454,1262 @@ function showRules(){
  "<p><b>Thẻ Cơ Hội / Khí Vận:</b> rút thẻ và làm theo nội dung, gồm cả thẻ Ra Tù Miễn Phí giữ lại dùng sau.</p>"+
  "<p><b>Nhà tù:</b> ra tù bằng cách tung đôi, dùng thẻ Ra Tù, hoặc trả 50. Chờ tối đa 3 lượt.</p>"+
  "<p><b>Giao dịch:</b> trong lượt của mình, trao đổi tiền, đất (không còn nhà) và thẻ Ra Tù với người chơi khác.</p>"+
+ "<p><b>Chơi online:</b> ở màn hình thiết lập, một người bấm Tạo phòng rồi gửi mã/link mời cho tối đa 3 người nữa (tổng 4 ghế, chủ phòng có thể thêm bot). Chủ phòng giữ vai trọng tài và phải ở lại suốt ván; khách mất nối sẽ được bot tạm điều khiển ghế và được trả ghế khi nối lại cùng trình duyệt. Mạng chặn kết nối trực tiếp có thể không vào được phòng.</p>"+
  "<p><b>Camera:</b> trước khi chơi camera ở góc cao thấy trọn bàn cờ; bấm Bắt đầu chơi, camera hạ thấp dần xuống phía sau quân. Trong ván mặc định <b>Theo quân 3D</b> — camera chạy theo phía sau quân đang đi để đọc rõ tên ô phía trước, tự vòng theo ở góc bàn và trượt sang quân của người tới lượt. Bấm <b>Toàn bàn</b> để xem tổng thể, <b>Tự do</b> để kéo xoay và cuộn/chụm zoom trong giới hạn 6–30 (kéo tay khi đang theo quân cũng chuyển sang Tự do), hoặc <b>Xem cạnh</b> để xoay xem từng cạnh bàn. Khoảng cách và độ cao camera hiện cạnh các nút này. Tên in trực tiếp trên mặt ô và mặt đứng của từng ô, tự xoay xuôi chiều đọc theo chế độ camera; nút <b>Tên ô</b> trong menu Thêm bật/tắt lớp chữ này.</p>",
  [{label:"Đã hiểu",value:1,cls:"primary"}]).then(function(){updateHUD()});
  updateHUD();
 }
+
+/* ============ CHƠI ONLINE P2P (WebRTC DataChannel, chủ phòng là trọng tài) ============
+   Phòng/chat/lượt đi qua DataChannel trực tiếp giữa các máy (hình sao: khách nối
+   tới chủ phòng). Máy chủ signaling chỉ tạo phòng và chuyển offer/answer/ICE.
+   TODO: SIGNALING_BASE mặc định dưới đây là địa chỉ dự kiến, CHƯA deploy thật.
+   Khi deploy xong hãy thay bằng URL Worker thật, hoặc cấu hình không cần sửa code:
+   thêm ?signaling=https://... vào link, hoặc localStorage 'cotyphu-signaling'. */
+var SIGNALING_BASE=(function(){
+ try{
+  var q=new URLSearchParams(location.search);
+  return (q.get("signaling")||localStorage.getItem("cotyphu-signaling")||
+    "https://cotyphu-signaling.workers.dev").replace(/\/+$/,"");
+ }catch(e){return "https://cotyphu-signaling.workers.dev"}
+})();
+var ONLINE={mode:null,room:"",session:"",isHost:false,hostSession:"",ws:null,wsReady:false,
+ pingTimer:null,reconnectTimer:null,reconnectDelay:1000,intentionalClose:false,
+ peers:{},peerOrder:[],seat:-1,seatBySession:{},sessionBySeat:{},lobby:null,started:false,
+ pendingChoice:null,choiceSeq:0,debtSeat:-1,animQ:Promise.resolve(),animCount:0,
+ pendingSnap:null,snapQueued:false,modalKind:"",winnerShown:false,chatUnread:0,
+ lastDice:[5,3],snapTimer:null,hostLeft:false,lastAction:null,allowRemoteSeat:-1,
+ pendingManageRefresh:null,joinTimer:null,wsResolve:null,wsReject:null,ready:false};
+function onlineActive(){return !!ONLINE.mode}
+function onlineIsHost(){return ONLINE.mode==="host"}
+function onlineIsGuest(){return ONLINE.mode==="guest"}
+
+/* --- Hàm thuần (không đụng DOM) để kiểm thử bằng Node --- */
+/*ONLINE-PURE-START*/
+function onlineSerializeState(state,dice){
+ return {players:state.players.map(function(p){return{name:p.name,type:p.type,token:p.token,
+   money:p.money,pos:p.pos,jail:!!p.jail,jailTurns:p.jailTurns||0,jailCards:p.jailCards||0,
+   bankrupt:!!p.bankrupt}}),
+  props:state.props.map(function(s){return{owner:s.owner,houses:s.houses,mortgaged:!!s.mortgaged}}),
+  current:state.current,phase:state.phase,doubles:state.doubles||0,
+  lastDiceSum:state.lastDiceSum||7,over:!!state.over,winnerName:state.winnerName||"",
+  statusText:state.statusText||"",busy:!!state.busy,dice:dice||[5,3]};
+}
+function onlineGuestType(type,seat,ownSeat){
+ if(seat===ownSeat)return "human"; /* ghế của chính khách: mở nút bấm như người tại máy */
+ if(type==="bot")return "bot";
+ return "remote"; /* chủ phòng và khách khác */
+}
+function onlineApplySnapshotData(target,snap,ownSeat){
+ var changed=[];
+ if(!target.players||target.players.length!==snap.players.length){
+  target.players=snap.players.map(function(p,i){
+   return{name:p.name,type:onlineGuestType(p.type,i,ownSeat),token:p.token,money:p.money,
+    pos:p.pos,jail:p.jail,jailTurns:p.jailTurns,jailCards:p.jailCards,bankrupt:p.bankrupt};
+  });
+ }else{
+  snap.players.forEach(function(p,i){
+   var q=target.players[i];
+   q.name=p.name;q.type=onlineGuestType(p.type,i,ownSeat);q.token=p.token;q.money=p.money;
+   q.pos=p.pos;q.jail=p.jail;q.jailTurns=p.jailTurns;q.jailCards=p.jailCards;q.bankrupt=p.bankrupt;
+  });
+ }
+ if(!target.props||target.props.length!==snap.props.length){
+  target.props=snap.props.map(function(s){return{owner:s.owner,houses:s.houses,mortgaged:s.mortgaged}});
+  changed=snap.props.map(function(_,i){return i});
+ }else{
+  snap.props.forEach(function(s,i){
+   var q=target.props[i];
+   if(q.owner!==s.owner||q.houses!==s.houses||q.mortgaged!==s.mortgaged){
+    q.owner=s.owner;q.houses=s.houses;q.mortgaged=s.mortgaged;changed.push(i);
+   }
+  });
+ }
+ target.current=snap.current;target.phase=snap.phase;target.doubles=snap.doubles;
+ target.lastDiceSum=snap.lastDiceSum;target.over=snap.over;target.winnerName=snap.winnerName;
+ target.statusText=snap.statusText;target.busy=snap.busy;
+ return changed;
+}
+function onlineValidateIntent(state,seat,intent,ctx){
+ ctx=ctx||{};
+ if(!intent||typeof intent.kind!=="string")return{ok:false,why:"Thiếu loại yêu cầu"};
+ if(intent.kind==="chat"){
+  return (typeof intent.text==="string"&&intent.text.trim().length>0&&intent.text.length<=300)?
+   {ok:true}:{ok:false,why:"Tin nhắn trống hoặc quá dài"};
+ }
+ if(!state)return{ok:false,why:"Ván chưa bắt đầu"};
+ if(seat<0||seat>=state.players.length)return{ok:false,why:"Ghế không hợp lệ"};
+ if(state.players[seat].bankrupt)return{ok:false,why:"Người chơi đã phá sản"};
+ if(intent.kind==="choice"){
+  return ctx.pendingSeat===seat?{ok:true}:{ok:false,why:"Không có câu hỏi đang chờ ghế này"};
+ }
+ if(intent.kind==="manage"){
+  if(ctx.debtSeat===seat)return{ok:true};
+  if(state.over)return{ok:false,why:"Ván đã kết thúc"};
+  return (seat===state.current&&!state.busy)?{ok:true}:{ok:false,why:"Chưa tới lượt hoặc đang xử lý lượt"};
+ }
+ if(intent.kind==="roll"){
+  return (seat===state.current&&state.phase==="roll"&&!state.busy&&!state.over)?
+   {ok:true}:{ok:false,why:"Chưa tới lượt tung"};
+ }
+ if(intent.kind==="endTurn"){
+  return (seat===state.current&&state.phase==="end"&&!state.busy&&!state.over)?
+   {ok:true}:{ok:false,why:"Chưa thể kết thúc lượt"};
+ }
+ if(intent.kind==="trade"){
+  return (seat===state.current&&!state.busy&&!state.over&&
+    Number.isInteger(intent.to)&&intent.to>=0&&intent.to<state.players.length&&intent.to!==seat&&
+    !state.players[intent.to].bankrupt)?{ok:true}:{ok:false,why:"Chưa tới lượt hoặc đối tác không hợp lệ"};
+ }
+ return{ok:false,why:"Yêu cầu không được hỗ trợ"};
+}
+/*ONLINE-PURE-END*/
+
+function onlineSession(){
+ if(ONLINE.session)return ONLINE.session;
+ var s="";
+ try{s=localStorage.getItem("cotyphu-session")||""}catch(e){}
+ if(!s){
+  s=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():
+    "s"+Date.now().toString(36)+Math.random().toString(36).slice(2,12);
+  try{localStorage.setItem("cotyphu-session",s)}catch(e){}
+ }
+ ONLINE.session=s;return s;
+}
+function onlineMyName(){
+ var v=($("onlineName")?$("onlineName").value:"").trim();
+ return (v||"Người chơi").slice(0,16);
+}
+function onlineMyToken(){return $("onlineToken")?$("onlineToken").value:"car"}
+function onlineSetStatus(msg,isErr){
+ var el=$("onlineStatus");if(!el)return;
+ el.textContent=msg||"";el.className="onlineStatus"+(isErr?" err":"");
+ var r=$("onlineRetry");if(r)r.style.display=(isErr&&ONLINE.lastAction)?"inline-block":"none";
+}
+function onlineSetConn(text,state){
+ var pill=$("connPill");if(!pill)return;
+ if(!ONLINE.mode){pill.style.display="none";return}
+ pill.style.display="block";pill.textContent=text;
+ pill.className="hud connPill "+(state||"");
+}
+function onlineInviteLink(){
+ var base=location.origin+location.pathname+"?room="+encodeURIComponent(ONLINE.room);
+ try{
+  var q=new URLSearchParams(location.search);
+  if(q.get("signaling"))base+="&signaling="+encodeURIComponent(q.get("signaling"));
+ }catch(e){}
+ return base;
+}
+function onlineFetchTimeout(url,opts,ms){
+ if(!window.AbortController)return fetch(url,opts);
+ var c=new AbortController();opts=opts||{};opts.signal=c.signal;
+ var t=setTimeout(function(){c.abort()},ms||8000);
+ return fetch(url,opts).then(function(r){clearTimeout(t);return r},
+  function(e){clearTimeout(t);throw e});
+}
+function onlineSignalingError(){
+ return "Không kết nối được máy chủ phòng (signaling) tại "+SIGNALING_BASE+
+  ". Kiểm tra mạng, hoặc địa chỉ signaling chưa đúng/chưa deploy, rồi bấm Thử lại.";
+}
+
+/* ---------- Phòng chờ (lobby) ---------- */
+function onlinePeer(session){
+ if(!ONLINE.peers[session]){
+  ONLINE.peers[session]={session:session,name:"Người chơi",token:"car",ready:false,
+   host:false,connected:false,pc:null,dc:null,iceQueue:[],state:"chưa nối"};
+  if(ONLINE.peerOrder.indexOf(session)<0)ONLINE.peerOrder.push(session);
+ }
+ return ONLINE.peers[session];
+}
+function onlineSyncLobby(){
+ if(!onlineIsHost())return;
+ var players=[{session:onlineSession(),name:onlineMyName(),token:onlineMyToken(),
+   host:true,ready:true,connected:true}];
+ ONLINE.peerOrder.forEach(function(session){
+  var p=ONLINE.peers[session];if(!p||p.host)return;
+  players.push({session:session,name:p.name,token:p.token,host:false,
+   ready:!!p.ready,connected:!!p.connected});
+ });
+ if(!ONLINE.lobby)ONLINE.lobby={totalSeats:4,money:1500,botCount:0,players:players,started:false};
+ ONLINE.lobby.players=players;
+ /* Khách vào thêm thì tự nới số ghế (tối đa 4) và bớt bot cho vừa */
+ if(players.length>ONLINE.lobby.totalSeats)
+  ONLINE.lobby.totalSeats=Math.min(4,players.length);
+ while(players.length+ONLINE.lobby.botCount>ONLINE.lobby.totalSeats&&ONLINE.lobby.botCount>0)
+  ONLINE.lobby.botCount--;
+ ONLINE.lobby.started=ONLINE.started;
+}
+function onlineBroadcastLobby(){
+ if(!onlineIsHost())return;
+ onlineSyncLobby();
+ onlineBroadcast({t:"lobby",room:ONLINE.room,lobby:ONLINE.lobby});
+ onlineRenderLobby();
+}
+function onlineRenderLobby(){
+ var box=$("onlineLobby");if(!box)return;
+ if(!ONLINE.mode){box.style.display="none";return}
+ box.style.display="block";
+ $("onlineRoomCode").textContent=ONLINE.room||"—";
+ var link=$("inviteLink");if(link)link.value=ONLINE.room?onlineInviteLink():"";
+ var lobby=ONLINE.lobby||{totalSeats:4,money:1500,botCount:0,players:[]};
+ var filled=lobby.players.length+lobby.botCount;
+ var html=lobby.players.map(function(p,i){
+  var tokenName=(TOKEN_TYPES.filter(function(t){return t.id===p.token})[0]||{}).name||p.token;
+  return '<div class="lobbyPlayer"><span class="pdot" style="background:'+PLAYER_COLORS[i%4]+'">'+
+   (i+1)+'</span><span class="lpName">'+esc(p.name)+(p.host?" (chủ phòng)":"")+
+   (p.session===onlineSession()?" (bạn)":"")+'</span><span class="lpState">'+esc(tokenName)+" · "+
+   (p.connected?(p.ready?"đã sẵn sàng":"đã nối, chưa sẵn sàng"):"đang nối…")+"</span></div>";
+ }).join("");
+ for(var b=0;b<lobby.botCount;b++){
+  var bi=lobby.players.length+b;
+  html+='<div class="lobbyPlayer"><span class="pdot" style="background:'+PLAYER_COLORS[bi%4]+'">'+
+   (bi+1)+'</span><span class="lpName">'+esc(DEFAULT_NAMES[bi]||("Bot "+(bi+1)))+
+   '</span><span class="lpState">Bot do chủ phòng thêm</span></div>';
+ }
+ for(var e=filled;e<lobby.totalSeats;e++)
+  html+='<div class="lobbyPlayer empty"><span class="lpName">Ghế trống</span>'+
+   '<span class="lpState">chờ người vào</span></div>';
+ $("lobbyPlayers").innerHTML=html;
+ $("lobbyHostControls").style.display=onlineIsHost()?"block":"none";
+ $("lobbyGuestControls").style.display=onlineIsGuest()?"block":"none";
+ if(onlineIsHost()){
+  $("lobbySeats").value=String(lobby.totalSeats);
+  $("lobbyMoney").value=String(lobby.money);
+  $("lobbyBots").value=String(lobby.botCount);
+  var allConnected=lobby.players.every(function(p){return p.connected});
+  var canStart=filled>=2&&filled<=lobby.totalSeats&&allConnected&&!ONLINE.started;
+  $("lobbyStartBtn").disabled=!canStart;
+  $("lobbyStartHint").textContent=ONLINE.started?"Ván đã bắt đầu.":
+   (!allConnected?"Đang chờ mọi người nối xong mới bắt đầu được.":
+   filled<2?"Cần ít nhất 2 ghế (người + bot) mới bắt đầu được.":
+   "Đủ "+filled+" ghế, bấm Bắt đầu ván online.");
+ }else{
+  var me=lobby.players.filter(function(p){return p.session===onlineSession()})[0];
+  $("lobbyReadyBtn").textContent=(me&&me.ready)?"✓ Đã sẵn sàng (bấm để hủy)":"Tôi đã sẵn sàng";
+  $("lobbyGuestHint").textContent="Phòng "+lobby.totalSeats+" ghế · tiền khởi đầu "+
+   fmt(lobby.money)+" · chờ chủ phòng bắt đầu.";
+ }
+}
+
+/* ---------- Signaling (WebSocket) ---------- */
+function onlineWsUrl(create){
+ var base=SIGNALING_BASE.replace(/^http/,"ws");
+ return base+"/ws?room="+encodeURIComponent(ONLINE.room)+
+  "&session="+encodeURIComponent(onlineSession())+
+  "&name="+encodeURIComponent(onlineMyName())+(create?"&create=1":"");
+}
+function onlineConnectSignaling(create){
+ return new Promise(function(resolve,reject){
+  ONLINE.wsResolve=resolve;ONLINE.wsReject=reject;
+  var ws;
+  try{ws=new WebSocket(onlineWsUrl(create))}catch(e){reject(e);return}
+  ONLINE.ws=ws;
+  var settled=false;
+  var timer=setTimeout(function(){
+   if(!settled){settled=true;try{ws.close()}catch(e){}reject(new Error("timeout"))}
+  },9000);
+  ws.onopen=function(){};
+  ws.onmessage=function(ev){
+   var msg;try{msg=JSON.parse(ev.data)}catch(e){return}
+   if(msg.t==="welcome"){
+    clearTimeout(timer);ONLINE.wsReady=true;ONLINE.reconnectDelay=1000;
+    onlineOnWelcome(msg);
+    if(!settled){settled=true;resolve(msg)}
+    else onlineSetConn("● Đã nối lại máy chủ phòng","ok");
+    return;
+   }
+   onlineOnSignaling(msg);
+  };
+  ws.onerror=function(){
+   if(!settled){settled=true;clearTimeout(timer);reject(new Error("ws-error"))}
+  };
+  ws.onclose=function(){
+   ONLINE.wsReady=false;clearInterval(ONLINE.pingTimer);
+   if(!settled){settled=true;clearTimeout(timer);reject(new Error("ws-closed"));return}
+   if(ONLINE.mode&&!ONLINE.intentionalClose){
+    onlineSetConn("◐ Mất nối máy chủ phòng, đang nối lại… (bấm để thử ngay)","warn");
+    onlineSetStatus("Mất kết nối máy chủ phòng, đang tự nối lại…",true);
+    clearTimeout(ONLINE.reconnectTimer);
+    ONLINE.reconnectTimer=setTimeout(function(){
+     if(ONLINE.mode&&!ONLINE.intentionalClose)
+      onlineConnectSignaling(onlineIsHost()).catch(function(){});
+    },ONLINE.reconnectDelay);
+    ONLINE.reconnectDelay=Math.min(8000,ONLINE.reconnectDelay*2);
+   }
+  };
+  clearInterval(ONLINE.pingTimer);
+  ONLINE.pingTimer=setInterval(function(){
+   if(ONLINE.ws&&ONLINE.ws.readyState===1)
+    ONLINE.ws.send(JSON.stringify({t:"ping"}));
+  },25000);
+ });
+}
+function onlineOnWelcome(msg){
+ ONLINE.isHost=!!msg.host;
+ (msg.peers||[]).forEach(function(p){
+  if(p.session===onlineSession())return;
+  var peer=onlinePeer(p.session);peer.name=p.name||peer.name;peer.host=!!p.host;
+  if(p.host)ONLINE.hostSession=p.session;
+ });
+ if(onlineIsHost()){
+  onlineSyncLobby();onlineRenderLobby();
+  ONLINE.peerOrder.slice().forEach(function(session){
+   var peer=ONLINE.peers[session];
+   if(peer&&!peer.host&&!(peer.dc&&peer.dc.readyState==="open"))
+    onlineHostOffer(session,true);
+  });
+ }else{
+  onlineRenderLobby();
+  var hp=ONLINE.peers[ONLINE.hostSession];
+  if(!hp||!hp.dc||hp.dc.readyState!=="open")onlineRequestOffer();
+ }
+}
+function onlineOnSignaling(msg){
+ if(msg.t==="pong")return;
+ if(msg.t==="peer-joined"&&msg.peer){
+  if(msg.peer.session===onlineSession())return;
+  var peer=onlinePeer(msg.peer.session);
+  peer.name=msg.peer.name||peer.name;peer.host=!!msg.peer.host;
+  if(msg.peer.host)ONLINE.hostSession=msg.peer.session;
+  if(onlineIsHost()){
+   onlineBroadcastLobby();
+   onlineHostOffer(msg.peer.session,true); /* nối mới hoặc nối lại đều tạo offer mới */
+  }else if(msg.peer.host){
+   onlineSetStatus("Chủ phòng đã vào, đang nối trực tiếp…");
+   onlineRequestOffer();
+  }
+  onlineRenderLobby();return;
+ }
+ if(msg.t==="peer-renamed"){
+  var rp=ONLINE.peers[msg.session];if(rp)rp.name=msg.name;
+  if(onlineIsHost())onlineBroadcastLobby();else onlineRenderLobby();
+  return;
+ }
+ if(msg.t==="peer-left"){
+  if(onlineIsGuest()&&msg.host){onlineHostLeft();return}
+  if(onlineIsHost()){
+   var peer2=ONLINE.peers[msg.session];
+   if(peer2){peer2.connected=false;peer2.state="đã thoát"}
+   onlineGuestDisconnected(msg.session);
+   if(!ONLINE.started){
+    ONLINE.peerOrder=ONLINE.peerOrder.filter(function(s){return s!==msg.session});
+    delete ONLINE.peers[msg.session];
+   }
+   onlineBroadcastLobby();
+  }
+  return;
+ }
+ if(msg.t==="signal"&&msg.data)onlineOnSignal(msg.from,msg.data);
+}
+function onlineSendSignal(to,data){
+ if(ONLINE.ws&&ONLINE.ws.readyState===1)
+  ONLINE.ws.send(JSON.stringify({t:"signal",to:to,data:data}));
+}
+function onlineRequestOffer(){
+ if(ONLINE.hostSession)
+  onlineSendSignal(ONLINE.hostSession,{kind:"need-offer"});
+}
+
+/* ---------- WebRTC (hình sao: chủ phòng tạo DataChannel cho từng khách) ---------- */
+function onlineNewPC(peer){
+ if(peer.pc){try{peer.pc.close()}catch(e){}}
+ peer.iceQueue=[];
+ var pc=new RTCPeerConnection({iceServers:[{urls:"stun:stun.l.google.com:19302"}]});
+ peer.pc=pc;
+ pc.onicecandidate=function(ev){
+  if(ev.candidate)onlineSendSignal(peer.session,{kind:"ice",candidate:ev.candidate});
+ };
+ pc.onconnectionstatechange=function(){
+  if(peer.pc!==pc)return; /* kết nối cũ đã bị thay, bỏ qua */
+  peer.state=pc.connectionState;
+  if(pc.connectionState==="connected"){
+   onlineSetConn("● Đã nối trực tiếp P2P","ok");
+  }else if(pc.connectionState==="failed"||pc.connectionState==="closed"){
+   peer.connected=false;
+   onlineSetConn("✕ Kết nối trực tiếp thất bại — bấm để thử lại","err");
+   onlineSetStatus("Không nối trực tiếp được với "+peer.name+
+    ". Mạng có thể chặn kết nối trực tiếp (NAT/firewall). Bấm Thử lại hoặc đổi mạng.",true);
+   ONLINE.lastAction=onlineIsHost()?function(){onlineHostOffer(peer.session,true)}:
+    function(){onlineRequestOffer()};
+   if(onlineIsHost())onlineBroadcastLobby();else onlineRenderLobby();
+  }else if(pc.connectionState==="disconnected"){
+   onlineSetConn("◐ Kết nối trực tiếp đang chập chờn…","warn");
+  }
+ };
+ return pc;
+}
+function onlineSetupDC(peer,dc){
+ peer.dc=dc;
+ dc.onopen=function(){
+  if(peer.dc!==dc)return;
+  peer.connected=true;peer.state="đã nối";
+  onlineSetConn("● Đã nối trực tiếp P2P","ok");
+  clearTimeout(ONLINE.joinTimer);
+  if(onlineIsHost()){
+   onlineBroadcastLobby();
+   onlineMaybeRestoreSeat(peer.session);
+  }else{
+   onlineSendHello();
+   onlineSetStatus("Đã nối với chủ phòng. Chờ chủ phòng bắt đầu ván.");
+  }
+  onlineRenderLobby();
+ };
+ dc.onclose=function(){
+  if(peer.dc!==dc)return; /* kênh cũ bị thay bằng kênh mới, không tính là mất nối */
+  peer.connected=false;peer.state="đã ngắt";
+  if(onlineIsHost()){
+   onlineGuestDisconnected(peer.session);
+   onlineBroadcastLobby();
+  }else if(ONLINE.mode&&!ONLINE.hostLeft&&!ONLINE.intentionalClose){
+   onlineSetConn("◐ Mất nối với chủ phòng, đang xin nối lại… (bấm để thử ngay)","warn");
+   onlineSetStatus("Mất kết nối trực tiếp với chủ phòng, đang thử nối lại…",true);
+   ONLINE.lastAction=function(){onlineRequestOffer()};
+   setTimeout(function(){if(ONLINE.mode)onlineRequestOffer()},800);
+  }
+  onlineRenderLobby();
+ };
+ dc.onmessage=function(ev){
+  if(peer.dc!==dc)return;
+  var msg;try{msg=JSON.parse(ev.data)}catch(e){return}
+  if(onlineIsHost())onlineHostOnMessage(peer.session,msg);
+  else onlineGuestOnMessage(msg);
+ };
+}
+function onlineHostOffer(session,force){
+ var peer=onlinePeer(session);
+ if(peer.dc&&peer.dc.readyState==="open")return;
+ if(!force&&peer.dc&&peer.dc.readyState==="connecting")return;
+ /* Tránh tạo offer chồng nhau khi khách vừa vào lại vừa xin offer:
+    offer mới đóng kênh cũ, kênh cũ đóng lại kích hoạt xin offer tiếp. */
+ var now=Date.now();
+ if(peer.lastOfferAt&&now-peer.lastOfferAt<2500&&peer.pc&&
+    (peer.pc.connectionState==="new"||peer.pc.connectionState==="connecting")){
+  clearTimeout(peer.offerRetryTimer);
+  peer.offerRetryTimer=setTimeout(function(){
+   if(ONLINE.mode==="host"&&(!peer.dc||peer.dc.readyState!=="open"))
+    onlineHostOffer(session,true);
+  },2600);
+  return;
+ }
+ peer.lastOfferAt=now;
+ var pc=onlineNewPC(peer);
+ var dc=pc.createDataChannel("game");
+ onlineSetupDC(peer,dc);
+ pc.createOffer().then(function(offer){
+  return pc.setLocalDescription(offer);
+ }).then(function(){
+  onlineSendSignal(session,{kind:"offer",sdp:pc.localDescription});
+ }).catch(function(){
+  onlineSetStatus("Không tạo được kết nối trực tiếp tới "+peer.name+". Bấm Thử lại.",true);
+  ONLINE.lastAction=function(){onlineHostOffer(session,true)};
+ });
+}
+function onlineOnSignal(from,data){
+ var peer=onlinePeer(from);
+ if(data.kind==="need-offer"){
+  if(onlineIsHost())onlineHostOffer(from,true);
+  return;
+ }
+ if(data.kind==="offer"&&onlineIsGuest()){
+  ONLINE.hostSession=from;peer.host=true;
+  if(peer.pc&&peer.dc&&(peer.dc.readyState==="open"||peer.dc.readyState==="connecting")&&
+     (peer.pc.connectionState==="connected"||peer.pc.connectionState==="connecting"))
+   return; /* offer trùng trong lúc kênh hiện tại vẫn tốt */
+  var pc=onlineNewPC(peer);
+  pc.ondatachannel=function(ev){onlineSetupDC(peer,ev.channel)};
+  pc.setRemoteDescription(new RTCSessionDescription(data.sdp)).then(function(){
+   return pc.createAnswer();
+  }).then(function(answer){
+   return pc.setLocalDescription(answer);
+  }).then(function(){
+   onlineSendSignal(from,{kind:"answer",sdp:pc.localDescription});
+   onlineFlushIce(peer);
+  }).catch(function(){
+   onlineSetStatus("Không trả lời được kết nối của chủ phòng. Bấm Thử lại.",true);
+   ONLINE.lastAction=function(){onlineRequestOffer()};
+  });
+  return;
+ }
+ if(data.kind==="answer"&&peer.pc){
+  peer.pc.setRemoteDescription(new RTCSessionDescription(data.sdp))
+   .then(function(){onlineFlushIce(peer)}).catch(function(){});
+  return;
+ }
+ if(data.kind==="ice"&&data.candidate){
+  if(peer.pc&&peer.pc.remoteDescription)
+   peer.pc.addIceCandidate(new RTCIceCandidate(data.candidate)).catch(function(){});
+  else peer.iceQueue.push(data.candidate);
+ }
+}
+function onlineFlushIce(peer){
+ if(!peer.pc)return;
+ peer.iceQueue.forEach(function(c){
+  peer.pc.addIceCandidate(new RTCIceCandidate(c)).catch(function(){});
+ });
+ peer.iceQueue=[];
+}
+function onlineSendHello(){
+ var peer=ONLINE.peers[ONLINE.hostSession];
+ if(peer&&peer.dc&&peer.dc.readyState==="open")
+  peer.dc.send(JSON.stringify({t:"hello",name:onlineMyName(),token:onlineMyToken(),
+   ready:ONLINE.ready}));
+}
+function onlineSendToSession(session,obj){
+ var peer=ONLINE.peers[session];
+ if(peer&&peer.dc&&peer.dc.readyState==="open"){
+  try{peer.dc.send(JSON.stringify(obj));return true}catch(e){}
+ }
+ return false;
+}
+function onlineSendToSeat(seat,obj){
+ var session=ONLINE.sessionBySeat[seat];
+ return session?onlineSendToSession(session,obj):false;
+}
+function onlineBroadcast(obj,exceptSession){
+ if(!onlineIsHost())return;
+ ONLINE.peerOrder.forEach(function(session){
+  if(session!==exceptSession)onlineSendToSession(session,obj);
+ });
+}
+function onlineSendIntent(intent){
+ var peer=ONLINE.peers[ONLINE.hostSession];
+ if(!peer||!peer.dc||peer.dc.readyState!=="open"){
+  toast("Chưa nối được với chủ phòng, chưa gửi được yêu cầu. Hãy chờ nối lại.",3000);
+  onlineSetConn("✕ Chưa nối với chủ phòng — bấm để thử lại","err");
+  ONLINE.lastAction=function(){onlineRequestOffer()};
+  return false;
+ }
+ peer.dc.send(JSON.stringify({t:"intent",intent:intent}));
+ return true;
+}
+
+/* ---------- Tạo / vào / rời phòng ---------- */
+function onlinePrepare(mode){
+ if(ONLINE.mode)onlineLeave(false);
+ ONLINE.mode=mode;ONLINE.intentionalClose=false;ONLINE.hostLeft=false;
+ ONLINE.started=false;ONLINE.seat=-1;ONLINE.winnerShown=false;ONLINE.ready=false;
+ ONLINE.peers={};ONLINE.peerOrder=[];ONLINE.seatBySession={};ONLINE.sessionBySeat={};
+ ONLINE.hostSession="";ONLINE.debtSeat=-1;ONLINE.pendingChoice=null;
+ document.body.classList.add("online");
+ try{
+  localStorage.setItem("cotyphu-name",onlineMyName());
+  localStorage.setItem("cotyphu-token",onlineMyToken());
+ }catch(e){}
+ onlineSetConn("◐ Đang nối máy chủ phòng…","warn");
+}
+function onlineCreateRoom(){
+ ONLINE.lastAction=onlineCreateRoom;
+ onlineSetStatus("Đang tạo phòng…");
+ onlineFetchTimeout(SIGNALING_BASE+"/rooms",{method:"POST"},8000)
+  .then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json()})
+  .then(function(data){
+   if(!data.code)throw new Error("no-code");
+   onlinePrepare("host");ONLINE.room=String(data.code).toUpperCase();ONLINE.seat=0;
+   ONLINE.lobby={totalSeats:4,money:1500,botCount:0,players:[],started:false};
+   try{localStorage.setItem("cotyphu-online-room",ONLINE.room)}catch(e){}
+   onlineSyncLobby();onlineRenderLobby();
+   return onlineConnectSignaling(true);
+  }).then(function(){
+   onlineSetStatus("Đã tạo phòng "+ONLINE.room+". Gửi mã hoặc link mời cho bạn bè (tối đa 4 người).");
+   onlineSetConn("● Đang chờ người vào phòng "+ONLINE.room,"ok");
+   onlineBroadcastLobby();
+  }).catch(function(){
+   onlineSetStatus(onlineSignalingError(),true);
+   onlineSetConn("✕ Không nối được máy chủ phòng","err");
+   if(ONLINE.mode&&!ONLINE.wsReady){/* giữ lobby để bấm Thử lại */}
+  });
+}
+function onlineJoinRoom(){
+ ONLINE.lastAction=onlineJoinRoom;
+ var code=($("onlineCode").value||"").trim().toUpperCase();
+ if(!/^[A-Z0-9]{5}$/.test(code)){
+  onlineSetStatus("Mã phòng gồm 5 ký tự chữ/số. Hãy kiểm tra lại mã chủ phòng gửi.",true);
+  return;
+ }
+ onlineSetStatus("Đang vào phòng "+code+"…");
+ onlinePrepare("guest");ONLINE.room=code;ONLINE.ready=false;
+ ONLINE.lobby={totalSeats:4,money:1500,botCount:0,players:[],started:false};
+ try{localStorage.setItem("cotyphu-online-room",code)}catch(e){}
+ onlineRenderLobby();
+ onlineConnectSignaling(false).then(function(){
+  onlineSetStatus("Đã vào phòng "+code+", đang nối trực tiếp với chủ phòng…");
+  clearTimeout(ONLINE.joinTimer);
+  ONLINE.joinTimer=setTimeout(function(){
+   var peer=ONLINE.peers[ONLINE.hostSession];
+   if(ONLINE.mode==="guest"&&(!peer||!peer.dc||peer.dc.readyState!=="open")){
+    onlineSetStatus("Chưa nối trực tiếp được với chủ phòng sau 15 giây. "+
+     "Mạng có thể chặn kết nối trực tiếp (NAT/firewall); bấm Thử lại hoặc đổi mạng.",true);
+    onlineSetConn("✕ Chưa nối trực tiếp được — bấm để thử lại","err");
+    ONLINE.lastAction=function(){onlineRequestOffer()};
+   }
+  },15000);
+ }).catch(function(){
+  onlineSetStatus(onlineSignalingError()+" Nếu mã phòng sai hoặc chủ phòng đã thoát, phòng cũng không vào được.",true);
+  onlineSetConn("✕ Không vào được phòng","err");
+ });
+}
+function onlineLeave(notify){
+ if(!ONLINE.mode)return;
+ if(notify&&onlineIsHost())onlineBroadcast({t:"host-left"});
+ ONLINE.intentionalClose=true;
+ clearInterval(ONLINE.pingTimer);clearTimeout(ONLINE.reconnectTimer);
+ clearTimeout(ONLINE.joinTimer);clearTimeout(ONLINE.snapTimer);
+ if(ONLINE.pendingChoice){clearTimeout(ONLINE.pendingChoice.timer);ONLINE.pendingChoice=null}
+ ONLINE.peerOrder.forEach(function(session){
+  var p=ONLINE.peers[session];
+  if(p){if(p.dc)try{p.dc.close()}catch(e){} if(p.pc)try{p.pc.close()}catch(e){}}
+ });
+ if(ONLINE.ws)try{ONLINE.ws.close()}catch(e){}
+ ONLINE.mode=null;ONLINE.room="";ONLINE.ws=null;ONLINE.wsReady=false;
+ ONLINE.peers={};ONLINE.peerOrder=[];ONLINE.seat=-1;ONLINE.seatBySession={};
+ ONLINE.sessionBySeat={};ONLINE.lobby=null;ONLINE.started=false;ONLINE.debtSeat=-1;
+ ONLINE.pendingSnap=null;ONLINE.modalKind="";ONLINE.hostSession="";
+ document.body.classList.remove("online");
+ var chat=$("chatPanel");if(chat)chat.classList.remove("open");
+ onlineSetConn("");onlineRenderLobby();onlineSetStatus("");
+}
+function onlineHostLeft(){
+ if(ONLINE.hostLeft)return;
+ ONLINE.hostLeft=true;
+ var wasStarted=ONLINE.started;
+ onlineSetConn("✕ Chủ phòng đã thoát","err");
+ if(wasStarted){
+  ONLINE.modalKind="host-left";
+  choiceModal('<div class="band" style="background:#c22f27"></div><h2>Chủ phòng đã thoát</h2>'+
+   "<p>Chủ phòng đã thoát nên ván kết thúc (chủ phòng phải ở lại suốt ván). "+
+   "Bạn có thể quay về màn hình thiết lập để tạo hoặc vào phòng khác.</p>",
+   [{label:"Về màn hình thiết lập",value:1,cls:"primary"}]
+  ).then(function(){showSetup()});
+  updateHUD();
+ }else{
+  onlineSetStatus("Chủ phòng đã thoát, phòng đã đóng. Hãy tạo phòng mới hoặc vào phòng khác.",true);
+  toast("Chủ phòng đã thoát, phòng đã đóng.",3200);
+  onlineLeave(false);
+ }
+}
+
+/* ---------- Chat ---------- */
+function onlineChatRender(name,text,system){
+ var box=$("chatMsgs");if(!box)return;
+ var d=document.createElement("div");
+ d.className="chatMsg"+(system?" system":"");
+ d.innerHTML=system?esc(text):"<b>"+esc(name)+":</b> "+esc(text);
+ box.appendChild(d);
+ while(box.children.length>80)box.removeChild(box.children[0]);
+ box.scrollTop=box.scrollHeight;
+ var panel=$("chatPanel");
+ if(panel&&!panel.classList.contains("open")&&!system){
+  ONLINE.chatUnread++;
+  var b=$("chatBtn");if(b)b.textContent="💬 Chat ("+ONLINE.chatUnread+")";
+ }
+}
+function onlineSendChat(){
+ var input=$("chatInput"),text=(input.value||"").trim().slice(0,300);
+ if(!text)return;
+ if(!ONLINE.mode){toast("Hãy tạo hoặc vào phòng online trước khi chat.",2600);return}
+ input.value="";
+ if(onlineIsHost()){
+  onlineChatRender(onlineMyName(),text);
+  onlineBroadcast({t:"chat",name:onlineMyName(),text:text});
+ }else{
+  onlineSendIntent({kind:"chat",text:text});
+ }
+}
+function onlineToggleChat(force){
+ var panel=$("chatPanel");if(!panel)return;
+ var open=typeof force==="boolean"?force:!panel.classList.contains("open");
+ panel.classList.toggle("open",open);
+ if(open){
+  ONLINE.chatUnread=0;var b=$("chatBtn");if(b)b.textContent="💬 Chat";
+  var box=$("chatMsgs");if(box)box.scrollTop=box.scrollHeight;
+ }
+}
+
+/* ---------- Đồng bộ trạng thái (chủ phòng -> khách) ---------- */
+function onlineBroadcastSnapshot(immediate){
+ if(!onlineIsHost()||!G)return;
+ function send(){
+  ONLINE.snapTimer=null;
+  onlineBroadcast({t:"snapshot",snap:onlineSerializeState(G,ONLINE.lastDice)});
+ }
+ if(immediate){clearTimeout(ONLINE.snapTimer);send();return}
+ if(!ONLINE.snapTimer)ONLINE.snapTimer=setTimeout(send,120);
+}
+function onlineBroadcastLog(msg){
+ if(onlineIsHost()){onlineBroadcast({t:"log",msg:msg});onlineBroadcastSnapshot(false)}
+}
+function onlineBroadcastToast(msg,ms){
+ if(onlineIsHost())onlineBroadcast({t:"toast",msg:msg,ms:ms||2600});
+}
+function onlineBroadcastDice(a,b,player,jailRollOnly,doubles){
+ ONLINE.lastDice=[a,b];
+ if(onlineIsHost())onlineBroadcast({t:"dice",a:a,b:b,player:player,
+  jailRollOnly:!!jailRollOnly,doubles:doubles||0});
+}
+function onlineBroadcastHop(player,from,to){
+ if(onlineIsHost())onlineBroadcast({t:"hop",player:player,from:from,to:to});
+}
+function onlineBroadcastTeleport(player,to,jail){
+ if(onlineIsHost())onlineBroadcast({t:"teleport",player:player,to:to,jail:!!jail});
+}
+function onlineBroadcastCard(p,kind,card){
+ if(onlineIsHost())onlineBroadcast({t:"card",player:G.players.indexOf(p),kind:kind,
+  text:card.text,name:p.name});
+}
+function onlineBroadcastAuction(tile,bid,leader,active,turnSeat,note){
+ if(onlineIsHost())onlineBroadcast({t:"auction",tile:tile,bid:bid,leader:leader,
+  active:active.slice(),turnSeat:turnSeat,note:note||""});
+}
+function onlineBroadcastAuctionEnd(){
+ if(onlineIsHost())onlineBroadcast({t:"auction-end"});
+}
+function onlineBroadcastGameEnd(winnerName){
+ if(onlineIsHost()){
+  onlineBroadcast({t:"game-end",winnerName:winnerName});
+  onlineBroadcastSnapshot(true);
+ }
+}
+
+/* Câu hỏi cho người chơi ở máy khác; quá 120 giây hoặc mất nối thì chọn mặc định
+   an toàn (bot tiếp quản phần còn lại) để ván không treo lặng. */
+function remoteChoice(seat,html,buttons,opts){
+ opts=opts||{};
+ return new Promise(function(resolve){
+  var p=G.players[seat];
+  if(!p||p.type!=="remote"){resolve(opts.defaultValue);return}
+  if(ONLINE.pendingChoice){
+   var old=ONLINE.pendingChoice;ONLINE.pendingChoice=null;
+   clearTimeout(old.timer);old.resolve(old.defaultValue);
+  }
+  var id=++ONLINE.choiceSeq;
+  var pending={id:id,seat:seat,resolve:resolve,defaultValue:opts.defaultValue,timer:null};
+  pending.timer=setTimeout(function(){
+   if(ONLINE.pendingChoice!==pending)return;
+   ONLINE.pendingChoice=null;
+   log(p.name+" quá lâu không chọn (120 giây), hệ thống chọn mặc định để ván tiếp tục.");
+   onlineSendToSeat(seat,{t:"prompt-cancel",id:id});
+   resolve(opts.defaultValue);
+  },opts.timeoutMs||120000);
+  ONLINE.pendingChoice=pending;
+  setStatus("Đang chờ "+p.name+" chọn…");
+  var sent=onlineSendToSeat(seat,{t:"prompt",id:id,html:html,kind:opts.kind||"choice",
+   amount:opts.amount||0,
+   buttons:buttons.map(function(b){return{label:b.label,value:b.value,
+     cls:b.cls||"",disabled:!!b.disabled}})});
+  onlineBroadcast({t:"prompt-wait",seat:seat,name:p.name},
+   ONLINE.sessionBySeat[seat]);
+  if(!sent){
+   /* Mất nối ngay lúc hỏi: chuyển ghế cho bot và dùng lựa chọn mặc định */
+   clearTimeout(pending.timer);ONLINE.pendingChoice=null;
+   onlineGuestDisconnected(ONLINE.sessionBySeat[seat]);
+   resolve(opts.defaultValue);
+  }
+ });
+}
+function onlineResolveChoice(seat,id,value){
+ var pending=ONLINE.pendingChoice;
+ if(!pending||pending.seat!==seat||pending.id!==id)return false;
+ ONLINE.pendingChoice=null;clearTimeout(pending.timer);
+ pending.resolve(value);return true;
+}
+
+/* ---------- Bắt đầu ván online ---------- */
+function onlineStartGame(){
+ if(!onlineIsHost()||ONLINE.started)return;
+ onlineSyncLobby();
+ var lobby=ONLINE.lobby;
+ var players=[{name:onlineMyName(),type:"human",token:onlineMyToken(),
+   money:lobby.money,pos:0,jail:false,jailTurns:0,jailCards:0,bankrupt:false}];
+ ONLINE.seatBySession={};ONLINE.sessionBySeat={};ONLINE.seat=0;
+ lobby.players.slice(1).forEach(function(lp){
+  var seat=players.length;
+  ONLINE.seatBySession[lp.session]=seat;ONLINE.sessionBySeat[seat]=lp.session;
+  players.push({name:lp.name,type:"remote",token:lp.token,money:lobby.money,pos:0,
+   jail:false,jailTurns:0,jailCards:0,bankrupt:false});
+ });
+ var usedTokens=players.map(function(p){return p.token});
+ for(var b=0;b<lobby.botCount;b++){
+  var seat2=players.length;
+  var token=(TOKEN_TYPES.filter(function(t){return usedTokens.indexOf(t.id)<0})[0]||
+   TOKEN_TYPES[seat2%TOKEN_TYPES.length]).id;
+  usedTokens.push(token);
+  players.push({name:DEFAULT_NAMES[seat2]||("Bot "+(seat2+1)),type:"bot",token:token,
+   money:lobby.money,pos:0,jail:false,jailTurns:0,jailCards:0,bankrupt:false});
+ }
+ if(players.length<2){toast("Cần ít nhất 2 ghế mới bắt đầu được.",2800);return}
+ ONLINE.started=true;
+ G={players:players,props:freshProps(),current:0,phase:"roll",busy:true,doubles:0,
+  lastDiceSum:7,over:false,winnerName:"",statusText:"",
+  chanceDeck:shuffle(CHANCE_CARDS.map(function(_,i){return i})),
+  chestDeck:shuffle(CHEST_CARDS.map(function(_,i){return i}))};
+ ONLINE.lastDice=[5,3];ONLINE.winnerShown=false;
+ TILES.forEach(function(_,i){refreshTileBuildings(i)});
+ spawnTokens();
+ document.body.classList.remove("setup-open");
+ $("setup").style.display="none";$("bottombar").style.display="flex";
+ $("log").innerHTML="";$("chatMsgs").innerHTML="";
+ diePips($("dieA"),5);diePips($("dieB"),3);
+ log("Ván online bắt đầu: "+players.length+" ghế, mỗi người "+fmt(lobby.money)+
+  " tiền khởi đầu. Chủ phòng giữ vai trọng tài suốt ván.");
+ toast("Ván online bắt đầu! "+players[0].name+" đi trước.",2600);
+ onlineChatRender("","Ván online bắt đầu. Chúc mọi người chơi vui!",true);
+ onlineBroadcast({t:"chat",name:"",text:"Ván online bắt đầu. Chúc mọi người chơi vui!",system:true});
+ var snap=onlineSerializeState(G,ONLINE.lastDice);
+ Object.keys(ONLINE.seatBySession).forEach(function(session){
+  onlineSendToSession(session,{t:"game-start",yourSeat:ONLINE.seatBySession[session],
+   room:ONLINE.room,snap:snap});
+ });
+ onlineBroadcastLobby();updateHUD();onlineBroadcastSnapshot(true);
+ setCamMode("follow",true,function(){G.busy=false;updateHUD();
+  onlineBroadcastSnapshot(true);startTurn()});
+}
+function onlineGuestInitGame(snap,yourSeat){
+ ONLINE.seat=yourSeat;ONLINE.started=true;ONLINE.winnerShown=false;
+ G={players:[],props:freshProps(),current:0,phase:"roll",busy:false,doubles:0,
+  lastDiceSum:7,over:false,winnerName:"",statusText:"",chanceDeck:[],chestDeck:[]};
+ onlineApplySnapshotData(G,snap,ONLINE.seat);
+ TILES.forEach(function(_,i){refreshTileBuildings(i)});
+ spawnTokens();
+ document.body.classList.remove("setup-open");
+ $("setup").style.display="none";$("bottombar").style.display="flex";
+ if(snap.dice){diePips($("dieA"),snap.dice[0]);diePips($("dieB"),snap.dice[1])}
+ highlightTile(G.players[G.current].pos);placeTokens();updateHUD();
+ setCamMode("follow",true,function(){updateHUD()});
+}
+function onlineApplySnapshot(snap){
+ if(!snap||!snap.players)return;
+ if(!G||!G.players.length||G.players.length!==snap.players.length){
+  onlineGuestInitGame(snap,ONLINE.seat>=0?ONLINE.seat:0);
+  return;
+ }
+ var tokenChanged=snap.players.some(function(p,i){return G.players[i].token!==p.token});
+ var changed=onlineApplySnapshotData(G,snap,ONLINE.seat);
+ changed.forEach(function(i){refreshTileBuildings(i)});
+ if(tokenChanged)spawnTokens();
+ if(snap.dice){ONLINE.lastDice=snap.dice;diePips($("dieA"),snap.dice[0]);
+  diePips($("dieB"),snap.dice[1])}
+ highlightTile(G.players[G.current]?G.players[G.current].pos:-1);
+ placeTokens();updateHUD();
+ if(ONLINE.pendingManageRefresh&&ONLINE.modalKind==="manage"){
+  var r=ONLINE.pendingManageRefresh;ONLINE.pendingManageRefresh=null;
+  showManage(r.pIdx,r.onClose);
+ }
+ if(G.over&&!ONLINE.winnerShown){
+  ONLINE.winnerShown=true;ONLINE.modalKind="winner";
+  var winner=G.players.filter(function(p){return p.name===G.winnerName})[0];
+  choiceModal('<div class="band" style="background:#ffb03a"></div><h2>🏆 '+
+   esc(G.winnerName)+" thắng!</h2><p>Ván online đã kết thúc"+
+   (winner?", người thắng còn <b>"+fmt(winner.money)+"</b> tiền mặt":"")+".</p>",
+   [{label:"Về màn hình thiết lập",value:1,cls:"primary"},
+    {label:"Ngắm lại bàn cờ",value:0}]
+  ).then(function(v){ONLINE.modalKind="";if(v)showSetup();else updateHUD()});
+  updateHUD();
+ }
+}
+function onlineEnqueue(fn){
+ ONLINE.animCount++;updateHUD();
+ ONLINE.animQ=ONLINE.animQ.then(function(){return fn()})
+  .catch(function(){})
+  .then(function(){ONLINE.animCount=Math.max(0,ONLINE.animCount-1);updateHUD()});
+ return ONLINE.animQ;
+}
+function onlineQueueSnapshot(snap){
+ ONLINE.pendingSnap=snap;
+ if(ONLINE.animCount===0){ONLINE.pendingSnap=null;onlineApplySnapshot(snap);return}
+ if(!ONLINE.snapQueued){
+  ONLINE.snapQueued=true;
+  onlineEnqueue(function(){
+   ONLINE.snapQueued=false;
+   var s=ONLINE.pendingSnap;ONLINE.pendingSnap=null;
+   if(s)onlineApplySnapshot(s);
+  });
+ }
+}
+function onlineShowPrompt(msg){
+ onlineEnqueue(function(){
+  ONLINE.modalKind="prompt";
+  function ask(){
+   if(msg.kind==="debt"&&G&&G.players[ONLINE.seat]&&
+      G.players[ONLINE.seat].money>=msg.amount){
+    ONLINE.modalKind="";closeModal();
+    onlineSendIntent({kind:"choice",id:msg.id,value:"settle"});
+    return;
+   }
+   choiceModal(msg.html,msg.buttons).then(function(v){
+    if(msg.kind==="debt"&&v==="manage"){
+     showManage(ONLINE.seat,function(){ask()});
+     return;
+    }
+    ONLINE.modalKind="";
+    onlineSendIntent({kind:"choice",id:msg.id,value:v});
+    updateHUD();
+   });
+   updateHUD();
+  }
+  ask();
+ });
+}
+function onlineGuestOnMessage(msg){
+ if(msg.t==="lobby"){
+  ONLINE.lobby=msg.lobby;ONLINE.room=msg.room||ONLINE.room;
+  onlineRenderLobby();return;
+ }
+ if(msg.t==="game-start"){
+  $("log").innerHTML="";$("chatMsgs").innerHTML="";
+  onlineGuestInitGame(msg.snap,msg.yourSeat);
+  log("Ván online bắt đầu. Bạn là ghế "+(msg.yourSeat+1)+".");
+  toast("Ván online bắt đầu!",2400);
+  onlineSetStatus("Ván đã bắt đầu.");
+  return;
+ }
+ if(msg.t==="snapshot"){onlineQueueSnapshot(msg.snap);return}
+ if(msg.t==="log"){log(msg.msg);return}
+ if(msg.t==="toast"){toast(msg.msg,msg.ms);return}
+ if(msg.t==="chat"){onlineChatRender(msg.name,msg.text,msg.system);return}
+ if(msg.t==="dice"){
+  onlineEnqueue(function(){
+   ONLINE.lastDice=[msg.a,msg.b];
+   diePips($("dieA"),msg.a);diePips($("dieB"),msg.b);
+   if(G&&G.players[msg.player])highlightTile(G.players[msg.player].pos);
+   return animateDice(msg.a,msg.b).then(function(){
+    var isD=msg.a===msg.b;
+    showDiceResult(msg.a,msg.b,isD,isD&&!msg.jailRollOnly&&msg.doubles+1<3);
+    return sleep(reduced?200:800);
+   }).then(function(){shrinkDice();setTimeout(hideDiceResult,500)});
+  });
+  return;
+ }
+ if(msg.t==="hop"){
+  onlineEnqueue(function(){
+   if(!G||!G.players[msg.player])return;
+   G.players[msg.player].pos=msg.to;
+   highlightTile(msg.to);updateHUD();
+   return animateHop(msg.player,msg.from,msg.to);
+  });
+  return;
+ }
+ if(msg.t==="teleport"){
+  onlineEnqueue(function(){
+   if(!G||!G.players[msg.player])return;
+   G.players[msg.player].pos=msg.to;
+   if(msg.jail)G.players[msg.player].jail=true;
+   placeTokens();highlightTile(msg.to);updateHUD();
+   return sleep(reduced?120:400);
+  });
+  return;
+ }
+ if(msg.t==="card"){
+  onlineEnqueue(function(){
+   ONLINE.modalKind="card";
+   showModal('<div class="cardFace '+(msg.kind==="chance"?"chance":"")+
+    '"><div class="ct">'+(msg.kind==="chance"?"❓ CƠ HỘI":"✦ KHÍ VẬN")+
+    '</div><div class="cm">'+esc(msg.text)+"</div></div>"+
+    "<p style='text-align:center'>"+esc(msg.name)+" thực hiện thẻ này.</p>");
+   updateHUD();
+   setTimeout(function(){
+    if(ONLINE.modalKind==="card"){ONLINE.modalKind="";closeModal();updateHUD()}
+   },2800);
+  });
+  return;
+ }
+ if(msg.t==="prompt"){onlineShowPrompt(msg);return}
+ if(msg.t==="prompt-cancel"){
+  if(ONLINE.modalKind==="prompt"){ONLINE.modalKind="";closeModal();updateHUD()}
+  toast("Hết thời gian chọn, hệ thống đã chọn mặc định.",2800);
+  return;
+ }
+ if(msg.t==="prompt-wait"){
+  toast("Đang chờ "+msg.name+" chọn…",2200);return;
+ }
+ if(msg.t==="auction"){
+  onlineEnqueue(function(){
+   if(ONLINE.modalKind==="prompt")return;
+   ONLINE.modalKind="auction";
+   var t=TILES[msg.tile];
+   showModal('<div class="band" style="background:'+tileBandColor(t)+
+    '"></div><h2>🔨 Đấu giá: '+esc(t.name)+"</h2>"+
+    "<p>Giá niêm yết "+fmt(t.price)+" · Giá hiện tại: <span class='big'>"+
+    (msg.bid?fmt(msg.bid):"chưa có")+"</span>"+
+    (msg.leader>=0&&G?" · dẫn đầu: <b>"+esc(G.players[msg.leader].name)+"</b>":"")+"</p>"+
+    "<p>"+esc(msg.note||"")+"</p>"+
+    (G?"<p style='font-size:.82rem;color:#a9c2d4'>Còn tham gia: "+
+     msg.active.map(function(idx){return esc(G.players[idx].name)+
+      " ("+fmt(G.players[idx].money)+")"}).join(" · ")+"</p>":""));
+   updateHUD();
+  });
+  return;
+ }
+ if(msg.t==="auction-end"){
+  onlineEnqueue(function(){
+   if(ONLINE.modalKind==="auction"){ONLINE.modalKind="";closeModal();updateHUD()}
+  });
+  return;
+ }
+ if(msg.t==="game-end"){toast("🏆 "+msg.winnerName+" thắng ván này!",3600);return}
+ if(msg.t==="host-left"){onlineHostLeft();return}
+}
+
+/* ---------- Chủ phòng xử lý yêu cầu của khách ---------- */
+function onlineMaybeRestoreSeat(session){
+ if(!ONLINE.started||!G)return;
+ var seat=ONLINE.seatBySession[session];
+ if(seat==null)return;
+ var p=G.players[seat];
+ if(p&&p.type==="bot"){
+  p.type="remote";
+  log(p.name+" đã nối lại, ghế được trả lại cho người chơi (bot ngừng điều khiển).");
+  onlineChatRender("",p.name+" đã nối lại ván.",true);
+  onlineBroadcast({t:"chat",name:"",text:p.name+" đã nối lại ván.",system:true});
+ }
+ onlineSendToSession(session,{t:"game-start",yourSeat:seat,room:ONLINE.room,
+  snap:onlineSerializeState(G,ONLINE.lastDice)});
+ updateHUD();onlineBroadcastSnapshot(true);
+}
+function onlineGuestDisconnected(session){
+ if(!onlineIsHost()||!session)return;
+ var seat=ONLINE.seatBySession[session];
+ if(!ONLINE.started||!G||seat==null)return;
+ var p=G.players[seat];
+ if(!p||p.type!=="remote")return;
+ p.type="bot";
+ log("⚠️ "+p.name+" mất kết nối, bot tạm điều khiển ghế này. Nối lại cùng máy/trình duyệt sẽ được trả ghế.");
+ onlineChatRender("",p.name+" mất kết nối, bot tạm điều khiển ghế.",true);
+ onlineBroadcast({t:"chat",name:"",text:p.name+" mất kết nối, bot tạm điều khiển ghế.",system:true});
+ toast(p.name+" mất kết nối — bot tạm điều khiển ghế.",3200);
+ if(ONLINE.pendingChoice&&ONLINE.pendingChoice.seat===seat){
+  var pending=ONLINE.pendingChoice;ONLINE.pendingChoice=null;
+  clearTimeout(pending.timer);pending.resolve(pending.defaultValue);
+ }
+ updateHUD();onlineBroadcastSnapshot(true);
+ if(G.current===seat&&!G.busy&&!G.over&&!p.bankrupt){
+  if(G.phase==="roll")setTimeout(function(){if(p.type==="bot")doRoll()},700);
+  else if(G.phase==="end")setTimeout(function(){
+   if(p.type!=="bot"||G.over)return;botBuild(p);
+   setTimeout(function(){if(p.type==="bot")endTurn()},500);
+  },700);
+ }
+}
+function onlineApplyManage(seat,action,tile){
+ var p=G.players[seat],t=TILES[tile];
+ if(!p||!t||!t.price)return false;
+ if(action==="build")return doBuild(seat,tile);
+ if(action==="sell"){
+  var sc=canSellHouse(seat,tile);if(!sc.ok)return false;
+  G.props[tile].houses--;p.money+=sc.value;refreshTileBuildings(tile);sfx("coin");
+  log(p.name+" bán 1 nhà tại "+t.name+" (+"+fmt(sc.value)+").");
+ }else if(action==="mortgage"){
+  var mc=canMortgage(seat,tile);if(!mc.ok)return false;
+  G.props[tile].mortgaged=true;p.money+=mc.value;refreshTileBuildings(tile);sfx("coin");
+  log(p.name+" cầm cố "+t.name+" (+"+fmt(mc.value)+").");
+ }else if(action==="unmortgage"){
+  var cost=unmortgageCost(tile);
+  if(!G.props[tile].mortgaged||G.props[tile].owner!==seat||p.money<cost)return false;
+  p.money-=cost;G.props[tile].mortgaged=false;refreshTileBuildings(tile);sfx("buy");
+  log(p.name+" chuộc cầm cố "+t.name+" (-"+fmt(cost)+").");
+ }else return false;
+ updateHUD();return true;
+}
+function onlineSanitizeTrade(me,partner,o){
+ if(!o)return null;
+ function num(v){v=Math.floor(+v||0);return v>=0&&v<=100000?v:null}
+ function props(list,owner){
+  if(!Array.isArray(list)||list.length>28)return null;
+  var seen={},out=[];
+  for(var k=0;k<list.length;k++){
+   var i=Math.floor(+list[k]);
+   if(i<0||i>39||seen[i]||G.props[i].owner!==owner||G.props[i].houses>0)return null;
+   seen[i]=1;out.push(i);
+  }
+  return out;
+ }
+ var offer={giveMoney:num(o.offerMoney),getMoney:num(o.askMoney),
+  giveCards:num(o.offerCards),getCards:num(o.askCards),
+  giveProps:props(o.offerProps,me),getProps:props(o.askProps,partner)};
+ if(offer.giveMoney==null||offer.getMoney==null||offer.giveCards==null||
+    offer.getCards==null||!offer.giveProps||!offer.getProps)return null;
+ var p=G.players[me],q=G.players[partner];
+ if(offer.giveMoney>p.money||offer.getMoney>q.money||
+    offer.giveCards>p.jailCards||offer.getCards>q.jailCards)return null;
+ if(!offer.giveMoney&&!offer.getMoney&&!offer.giveCards&&!offer.getCards&&
+    !offer.giveProps.length&&!offer.getProps.length)return null;
+ return offer;
+}
+function onlineHostOnMessage(session,msg){
+ var peer=onlinePeer(session);
+ if(msg.t==="hello"){
+  peer.name=String(msg.name||"Người chơi").slice(0,16);
+  if(TOKEN_TYPES.some(function(t){return t.id===msg.token}))peer.token=msg.token;
+  peer.ready=!!msg.ready;
+  if(ONLINE.started&&G){
+   var seat0=ONLINE.seatBySession[session];
+   if(seat0!=null&&G.players[seat0]&&G.players[seat0].type==="remote")
+    G.players[seat0].name=peer.name;
+  }
+  onlineBroadcastLobby();
+  if(ONLINE.started)onlineMaybeRestoreSeat(session);
+  return;
+ }
+ if(msg.t!=="intent"||!msg.intent)return;
+ var intent=msg.intent;
+ var seat=ONLINE.seatBySession[session];
+ if(intent.kind==="chat"){
+  var chkChat=onlineValidateIntent(G,seat==null?0:seat,intent,{});
+  if(!chkChat.ok)return;
+  var text=intent.text.trim().slice(0,300);
+  onlineChatRender(peer.name,text);
+  onlineBroadcast({t:"chat",name:peer.name,text:text});
+  return;
+ }
+ if(seat==null)return;
+ var chk=onlineValidateIntent(G,seat,intent,{
+  debtSeat:ONLINE.debtSeat,
+  pendingSeat:ONLINE.pendingChoice?ONLINE.pendingChoice.seat:-1});
+ if(!chk.ok){
+  onlineSendToSession(session,{t:"toast",
+   msg:"Yêu cầu không hợp lệ: "+chk.why,ms:2800});
+  return;
+ }
+ if(intent.kind==="choice"){
+  onlineResolveChoice(seat,intent.id,intent.value);return;
+ }
+ if(intent.kind==="roll"){
+  ONLINE.allowRemoteSeat=seat;doRoll();return;
+ }
+ if(intent.kind==="endTurn"){
+  ONLINE.allowRemoteSeat=seat;endTurn();return;
+ }
+ if(intent.kind==="manage"){
+  if(onlineApplyManage(seat,intent.action,Math.floor(+intent.tile)))
+   onlineBroadcastSnapshot(true);
+  else onlineSendToSession(session,{t:"toast",
+   msg:"Không thực hiện được thao tác tài sản này (điều kiện đã thay đổi).",ms:2800});
+  return;
+ }
+ if(intent.kind==="trade"){
+  var offer=onlineSanitizeTrade(seat,intent.to,intent.offer);
+  if(!offer){
+   onlineSendToSession(session,{t:"toast",
+    msg:"Đề xuất giao dịch không hợp lệ hoặc tài sản đã thay đổi.",ms:3000});
+   return;
+  }
+  proposeTrade(seat,intent.to,offer);return;
+ }
+}
+
+/* ---------- Gắn giao diện online ---------- */
+function onlineBindUI(){
+ var tokenSel=$("onlineToken");
+ if(tokenSel&&!tokenSel.options.length){
+  tokenSel.innerHTML=TOKEN_TYPES.map(function(t){
+   return '<option value="'+t.id+'">'+t.name+"</option>"}).join("");
+ }
+ try{
+  var savedName=localStorage.getItem("cotyphu-name");
+  var savedToken=localStorage.getItem("cotyphu-token");
+  var savedRoom=localStorage.getItem("cotyphu-online-room");
+  if(savedName)$("onlineName").value=savedName;
+  if(savedToken)tokenSel.value=savedToken;
+  var q=new URLSearchParams(location.search);
+  var roomParam=(q.get("room")||"").toUpperCase();
+  if(roomParam)$("onlineCode").value=roomParam;
+  else if(savedRoom)$("onlineCode").value=savedRoom;
+  if(roomParam){
+   onlineSetStatus("Bạn được mời vào phòng "+roomParam+
+    ". Nhập tên, chọn quân rồi bấm Vào phòng.");
+   setTimeout(function(){
+    var sec=$("onlineSection");
+    if(sec)sec.scrollIntoView({behavior:"smooth",block:"start"});
+   },350);
+  }
+ }catch(e){}
+ $("createRoomBtn").onclick=function(){audioCtx();onlineCreateRoom()};
+ $("joinRoomBtn").onclick=function(){audioCtx();onlineJoinRoom()};
+ $("onlineRetry").onclick=function(){
+  if(ONLINE.lastAction)ONLINE.lastAction();
+ };
+ $("onlineCode").addEventListener("keydown",function(e){
+  if(e.key==="Enter")onlineJoinRoom();
+ });
+ function profileChanged(){
+  try{
+   localStorage.setItem("cotyphu-name",onlineMyName());
+   localStorage.setItem("cotyphu-token",onlineMyToken());
+  }catch(e){}
+  if(ONLINE.ws&&ONLINE.ws.readyState===1)
+   ONLINE.ws.send(JSON.stringify({t:"rename",name:onlineMyName()}));
+  if(onlineIsHost())onlineBroadcastLobby();
+  else if(onlineIsGuest())onlineSendHello();
+ }
+ $("onlineName").addEventListener("change",profileChanged);
+ $("onlineToken").addEventListener("change",profileChanged);
+ $("copyInviteBtn").onclick=function(){
+  var link=onlineInviteLink(),input=$("inviteLink");
+  function done(){toast("Đã sao chép link mời vào phòng "+ONLINE.room+".",2600)}
+  if(navigator.clipboard&&navigator.clipboard.writeText)
+   navigator.clipboard.writeText(link).then(done,function(){
+    input.select();document.execCommand("copy");done();
+   });
+  else{input.select();document.execCommand("copy");done()}
+ };
+ $("lobbySeats").onchange=function(){
+  if(!onlineIsHost())return;
+  ONLINE.lobby.totalSeats=clamp(+this.value||4,2,4);onlineBroadcastLobby();
+ };
+ $("lobbyMoney").onchange=function(){
+  if(!onlineIsHost())return;
+  ONLINE.lobby.money=+$("lobbyMoney").value||1500;onlineBroadcastLobby();
+ };
+ $("lobbyBots").onchange=function(){
+  if(!onlineIsHost())return;
+  ONLINE.lobby.botCount=clamp(+this.value||0,0,3);onlineBroadcastLobby();
+ };
+ $("lobbyStartBtn").onclick=function(){audioCtx();onlineStartGame()};
+ $("lobbyReadyBtn").onclick=function(){
+  ONLINE.ready=!ONLINE.ready;onlineSendHello();onlineRenderLobby();
+ };
+ $("leaveRoomBtn").onclick=function(){showSetup()};
+ $("lobbyChatBtn").onclick=function(){onlineToggleChat(true)};
+ $("chatBtn").onclick=function(){onlineToggleChat()};
+ $("chatCloseBtn").onclick=function(){onlineToggleChat(false)};
+ $("chatSendBtn").onclick=onlineSendChat;
+ $("chatInput").addEventListener("keydown",function(e){
+  if(e.key==="Enter")onlineSendChat();
+  e.stopPropagation();
+ });
+ $("connPill").onclick=function(){
+  if(ONLINE.lastAction&&$("connPill").className.indexOf("err")>=0)ONLINE.lastAction();
+  else if(onlineIsGuest())onlineRequestOffer();
+  else if(onlineIsHost()){
+   ONLINE.peerOrder.forEach(function(session){
+    var p=ONLINE.peers[session];
+    if(p&&!p.connected)onlineHostOffer(session,true);
+   });
+  }
+ };
+}
+
 /* ============ GẮN SỰ KIỆN + KHỞI ĐỘNG ============ */
 function bindUI(){
+ if(typeof ONLINE!=="undefined")onlineBindUI();
  $("numPlayers").onchange=buildSetupRows;
  $("startBtn").onclick=function(){audioCtx();startGame()};
  $("mainBtn").onclick=function(){
    if(!G||G.busy)return;
+   if(typeof ONLINE!=="undefined"&&ONLINE.mode==="guest"){
+     if(G.current!==ONLINE.seat||ONLINE.animCount>0)return;
+     if(G.phase==="roll")onlineSendIntent({kind:"roll"});
+     else if(G.phase==="end")onlineSendIntent({kind:"endTurn"});
+     return;
+   }
    if(G.phase==="roll")doRoll();
    else if(G.phase==="end")endTurn();
  };
- $("manageBtn").onclick=function(){if(G&&!G.busy)showManage(G.current,null)};
+ $("manageBtn").onclick=function(){
+   if(!G||G.busy)return;
+   if(typeof ONLINE!=="undefined"&&ONLINE.mode==="guest"){
+     if(G.current===ONLINE.seat)showManage(ONLINE.seat,null);
+   }else showManage(G.current,null);
+ };
  $("tradeBtn").onclick=function(){if(G&&!G.busy)showTrade()};
  $("moreBtn").onclick=function(){$("topbar").classList.toggle("open")};
  $("camBtn").onclick=function(){setCamMode("board")};
@@ -3258,6 +4758,13 @@ function bindUI(){
  $("loadFile").onchange=function(){if(this.files[0])loadGameFile(this.files[0]);this.value=""};
  $("rulesBtn").onclick=showRules;
  $("newBtn").onclick=function(){
+   if(typeof ONLINE!=="undefined"&&ONLINE.mode&&G&&!G.over){
+     choiceModal('<div class="band" style="background:#c22f27"></div><h2>Rời ván online?</h2>'+
+       "<p>Bạn sẽ rời phòng online."+(ONLINE.mode==="host"?" Bạn là chủ phòng: rời đi sẽ kết thúc ván của mọi người.":" Ghế của bạn sẽ do bot điều khiển.")+"</p>",
+       [{label:"Rời phòng",value:1,cls:"danger"},{label:"Chơi tiếp ván này",value:0,cls:"primary"}]
+     ).then(function(v){if(v)showSetup();else updateHUD()});
+     updateHUD();return;
+   }
    if(!G||G.over){showSetup();return}
    choiceModal('<div class="band" style="background:#c22f27"></div><h2>Bắt đầu ván mới?</h2>'+
      "<p>Ván hiện tại sẽ kết thúc. Nếu muốn giữ lại, hãy bấm Lưu ván trước.</p>",
@@ -3266,6 +4773,8 @@ function bindUI(){
    updateHUD();
  };
  document.addEventListener("keydown",function(e){
+   var tag=e.target&&e.target.tagName;
+   if(tag==="INPUT"||tag==="TEXTAREA"||tag==="SELECT")return;
    if(e.code==="Space"&&G&&!modalOpen()&&$("setup").style.display==="none"){
      e.preventDefault();$("mainBtn").click();
    }
