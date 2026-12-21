@@ -1,6 +1,6 @@
 /* Lẩu Game — service worker cho menu chơi trực tiếp + PWA.
    Không cache /admin, /api/ hay dữ liệu đăng nhập. */
-const VERSION = "laugame-pwa-v11";
+const VERSION = "laugame-pwa-v12";
 const STATIC_CACHE = VERSION + "-static";
 const PAGE_CACHE = VERSION + "-pages";
 const PRECACHE = [
@@ -13,8 +13,8 @@ const PRECACHE = [
   "/choi/nhay-qua-may/index.html",
   "/images/games/co-ty-phu-3d/icon.svg",
   "/images/games/nhay-qua-may/icon.svg",
-  "/images/games/co-ty-phu-3d/thumbnail.svg",
-  "/images/games/nhay-qua-may/thumbnail.svg",
+  "/images/games/co-ty-phu-3d/thumbnail.svg?v=2",
+  "/images/games/nhay-qua-may/thumbnail.svg?v=2",
 ];
 
 self.addEventListener("install", (event) => {

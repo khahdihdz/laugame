@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { loadModelImage, ModelGirl } from "@/lib/share-model";
 
 /**
  * Ảnh thumbnail chia sẻ PNG 1200×630 cho từng game, sinh động tại
@@ -87,7 +88,7 @@ function House({ x, y, scale, roof }: { x: number; y: number; scale: number; roo
   );
 }
 
-function CoTyPhu() {
+function CoTyPhu({ model }: { model: string | null }) {
   return (
     <div
       style={{
@@ -95,8 +96,8 @@ function CoTyPhu() {
         height: "100%",
         display: "flex",
         flexDirection: "column",
-        alignItems: "center",
-        backgroundImage: "linear-gradient(180deg, #172554 0%, #0369a1 52%, #f97316 86%, #fde68a 100%)",
+        alignItems: "flex-start",
+        backgroundImage: "linear-gradient(180deg, #1a0505 0%, #450a0a 45%, #7f1d1d 78%, #b45309 100%)",
         fontFamily: "Be Vietnam Pro, sans-serif",
         color: "#ffffff",
         position: "relative",
@@ -108,7 +109,7 @@ function CoTyPhu() {
         ))}
       </div>
 
-      <div style={{ marginTop: 34, fontSize: 88, fontWeight: 900, lineHeight: 1.1, textShadow: "0 5px 0 #7c2d12" }}>
+      <div style={{ marginTop: 36, marginLeft: 52, fontSize: 80, fontWeight: 900, lineHeight: 1.1, textShadow: "0 5px 0 #7c2d12" }}>
         Cờ Tỷ Phú 3D
       </div>
 
@@ -116,10 +117,10 @@ function CoTyPhu() {
       <div
         style={{
           position: "absolute",
-          left: 320,
-          top: 168,
-          width: 560,
-          height: 330,
+          left: 52,
+          top: 176,
+          width: 640,
+          height: 322,
           backgroundColor: "#fef3c7",
           borderRadius: 28,
           border: "10px solid #92400e",
@@ -188,22 +189,21 @@ function CoTyPhu() {
         </div>
       </div>
 
-      <div style={{ position: "absolute", left: 96, top: 226, display: "flex" }}>
-        <Dice size={140} rotate={-12} dots={[[0.28, 0.28], [0.72, 0.72]]} />
+      <div style={{ position: "absolute", left: 612, top: 128, display: "flex" }}>
+        <Dice size={104} rotate={12} dots={[[0.28, 0.28], [0.72, 0.28], [0.5, 0.5], [0.28, 0.72], [0.72, 0.72]]} />
       </div>
-      <div style={{ position: "absolute", right: 96, top: 226, display: "flex" }}>
-        <Dice size={140} rotate={12} dots={[[0.28, 0.28], [0.72, 0.28], [0.5, 0.5], [0.28, 0.72], [0.72, 0.72]]} />
-      </div>
+      <ModelGirl src={model} right={34} top={92} width={396} height={396} accent="#f59e0b" />
 
       <div
         style={{
           position: "absolute",
-          bottom: 30,
-          fontSize: 34,
+          left: 52,
+          bottom: 28,
+          fontSize: 30,
           fontWeight: 700,
           backgroundColor: "rgba(124,45,18,0.94)",
           borderRadius: 999,
-          padding: "14px 44px",
+          padding: "13px 34px",
         }}
       >
         Chơi online bằng mã phòng · Miễn phí trên trình duyệt
@@ -253,7 +253,7 @@ function Pagoda() {
     { roof: 244, body: 164 },
   ];
   return (
-    <div style={{ position: "absolute", left: 66, top: 238, display: "flex", flexDirection: "column", alignItems: "center" }}>
+    <div style={{ position: "absolute", left: 22, top: 266, display: "flex", flexDirection: "column", alignItems: "center" }}>
       <div style={{ width: 10, height: 40, backgroundColor: "#fbbf24", borderRadius: 5 }} />
       {tiers.map((t, i) => (
         <div key={i} style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
@@ -278,7 +278,7 @@ function Pagoda() {
 
 function Cat() {
   return (
-    <div style={{ position: "absolute", left: 452, top: 268, width: 300, height: 260, display: "flex" }}>
+    <div style={{ position: "absolute", left: 292, top: 282, width: 300, height: 260, display: "flex" }}>
       {/* Đuôi */}
       <div
         style={{
@@ -327,7 +327,7 @@ function Cat() {
   );
 }
 
-function NhayQuaMay() {
+function NhayQuaMay({ model }: { model: string | null }) {
   return (
     <div
       style={{
@@ -335,7 +335,7 @@ function NhayQuaMay() {
         height: "100%",
         display: "flex",
         flexDirection: "column",
-        alignItems: "center",
+        alignItems: "flex-start",
         backgroundImage: "linear-gradient(180deg, #24104d 0%, #5f7fce 42%, #ff8f6b 74%, #ffd194 100%)",
         fontFamily: "Be Vietnam Pro, sans-serif",
         color: "#ffffff",
@@ -346,29 +346,29 @@ function NhayQuaMay() {
       <div
         style={{
           position: "absolute",
-          right: 120,
-          top: 196,
+          left: 430,
+          top: 210,
           width: 190,
           height: 190,
           borderRadius: "50%",
           backgroundImage: "radial-gradient(circle, #fff7cc 0%, #ffd166 55%, #ff9a7a 100%)",
         }}
       />
-      <Lantern x={120} y={0} color="#f97316" />
-      <Lantern x={1010} y={0} color="#ec4899" />
+      <Lantern x={692} y={0} color="#f97316" />
+      
       <Pagoda />
 
-      <div style={{ marginTop: 36, fontSize: 92, fontWeight: 900, lineHeight: 1.1, textShadow: "0 5px 0 #581c87" }}>
+      <div style={{ marginTop: 38, marginLeft: 52, fontSize: 84, fontWeight: 900, lineHeight: 1.1, textShadow: "0 5px 0 #581c87" }}>
         Nhảy Qua Mây
       </div>
-      <div style={{ marginTop: 10, fontSize: 34, fontWeight: 700, textShadow: "0 2px 8px rgba(36,16,77,0.8)" }}>
+      <div style={{ marginTop: 10, marginLeft: 56, fontSize: 32, fontWeight: 700, textShadow: "0 2px 8px rgba(36,16,77,0.8)" }}>
         Chạm · Giữ · Nhảy qua mây hoàng hôn
       </div>
 
       <Cat />
 
       {/* Sao +25 */}
-      <div style={{ position: "absolute", left: 752, top: 246, display: "flex", alignItems: "center" }}>
+      <div style={{ position: "absolute", left: 548, top: 252, display: "flex", alignItems: "center" }}>
         {/* Sao vàng vẽ bằng hai hình vuông xoay chồng nhau (font thiếu ký tự ★) */}
         <div style={{ position: "relative", width: 96, height: 96, display: "flex" }}>
           <div style={{ position: "absolute", left: 14, top: 14, width: 68, height: 68, backgroundColor: "#facc15", border: "5px solid #a16207", borderRadius: 12 }} />
@@ -378,6 +378,7 @@ function NhayQuaMay() {
         <div style={{ fontSize: 46, fontWeight: 900, color: "#ffffff", textShadow: "0 3px 0 #92400e", marginLeft: 10 }}>+25</div>
       </div>
 
+      <ModelGirl src={model} right={34} top={92} width={396} height={396} accent="#fda4af" />
       <Cloud x={-40} y={492} w={420} opacity={0.95} />
       <Cloud x={330} y={522} w={520} opacity={1} />
       <Cloud x={820} y={492} w={440} opacity={0.95} />
@@ -388,7 +389,7 @@ function NhayQuaMay() {
 }
 
 export async function GET(
-  _request: Request,
+  request: Request,
   { params }: { params: Promise<{ slug: string }> },
 ) {
   const { slug: rawSlug } = await params;
@@ -397,7 +398,11 @@ export async function GET(
     return new Response("Không tìm thấy game", { status: 404 });
   }
 
-  const [bold, black] = await Promise.all([loadFont(700), loadFont(900)]);
+  const [bold, black, model] = await Promise.all([
+    loadFont(700),
+    loadFont(900),
+    loadModelImage(new URL(request.url).origin),
+  ]);
   const fonts = [
     ...(bold
       ? [{ name: "Be Vietnam Pro", data: bold, weight: 700 as const, style: "normal" as const }]
@@ -407,12 +412,12 @@ export async function GET(
       : []),
   ];
 
-  return new ImageResponse(slug === "co-ty-phu-3d" ? <CoTyPhu /> : <NhayQuaMay />, {
+  return new ImageResponse(slug === "co-ty-phu-3d" ? <CoTyPhu model={model} /> : <NhayQuaMay model={model} />, {
     width: 1200,
     height: 630,
     fonts: fonts.length > 0 ? fonts : undefined,
     headers: {
-      "Cache-Control": "public, max-age=86400, s-maxage=604800, immutable",
+      "Cache-Control": "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800",
     },
   });
 }

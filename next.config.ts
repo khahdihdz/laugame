@@ -29,6 +29,8 @@ const nextConfig: NextConfig = {
   images: {
     // Ảnh game là SVG trong public/; cho phép next/image phục vụ SVG an toàn.
     dangerouslyAllowSVG: true,
+    // Banner thumbnail mang ?v= để bỏ cache ảnh cũ khi đổi thiết kế.
+    localPatterns: [{ pathname: "/images/games/**", search: "?v=2" }],
     contentDispositionType: "attachment",
     contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
   },

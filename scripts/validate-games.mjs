@@ -30,13 +30,14 @@ function checkLocalImage(slug, field, path) {
   }
   // shareImage có thể là PNG sinh động qua route /thumbnail/<slug>.png
   // (app/thumbnail/[slug]/route.tsx) thay vì file tĩnh trong public/.
-  if (field === "shareImage" && path === `/thumbnail/${slug}.png`) {
+  const cleanPath = path.split("?")[0];
+  if (field === "shareImage" && cleanPath === `/thumbnail/${slug}.png`) {
     if (!existsSync(join(root, "app", "thumbnail", "[slug]", "route.tsx"))) {
       fail(slug, `${field} trỏ route thumbnail động nhưng thiếu app/thumbnail/[slug]/route.tsx`);
     }
     return;
   }
-  if (!existsSync(join(root, "public", path))) {
+  if (!existsSync(join(root, "public", cleanPath))) {
     fail(slug, `${field} không tồn tại trong public/: ${path}`);
   }
 }

@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
 import { normalizeRoomCode } from "@/lib/room-code";
+import { loadModelImage, ModelGirl } from "@/lib/share-model";
 
 /**
  * Ảnh thumbnail phòng chờ Cờ Tỷ Phú 3D (1200×630 PNG) sinh theo mã phòng
@@ -58,14 +59,18 @@ function Dice({ size, dots, rotate }: { size: number; dots: [number, number][]; 
 }
 
 export async function GET(
-  _request: Request,
+  request: Request,
   { params }: { params: Promise<{ code: string }> },
 ) {
   const { code: rawCode } = await params;
   const code = normalizeRoomCode(rawCode.replace(/\.png$/i, ""));
   if (!code) return new Response("Mã phòng không hợp lệ", { status: 404 });
 
-  const [bold, black] = await Promise.all([loadFont(700), loadFont(900)]);
+  const [bold, black, model] = await Promise.all([
+    loadFont(700),
+    loadFont(900),
+    loadModelImage(new URL(request.url).origin),
+  ]);
   const fonts = [
     ...(bold
       ? [{ name: "Be Vietnam Pro", data: bold, weight: 700 as const, style: "normal" as const }]
@@ -85,9 +90,10 @@ export async function GET(
           height: "100%",
           display: "flex",
           flexDirection: "column",
-          alignItems: "center",
+          alignItems: "flex-start",
           justifyContent: "center",
-          backgroundImage: "linear-gradient(180deg, #172554 0%, #0369a1 52%, #f97316 86%, #fde68a 100%)",
+          paddingLeft: 44,
+          backgroundImage: "linear-gradient(180deg, #1a0505 0%, #450a0a 48%, #7f1d1d 80%, #b45309 100%)",
           fontFamily: "Be Vietnam Pro, sans-serif",
           color: "#ffffff",
           position: "relative",
@@ -105,18 +111,13 @@ export async function GET(
           ))}
         </div>
 
-        <div style={{ position: "absolute", left: 64, top: 150, display: "flex" }}>
-          <Dice size={128} rotate={-12} dots={[[0.28, 0.28], [0.72, 0.72]]} />
+        <div style={{ position: "absolute", left: 620, top: 96, display: "flex" }}>
+          <Dice size={96} rotate={12} dots={[[0.28, 0.28], [0.72, 0.28], [0.5, 0.5], [0.28, 0.72], [0.72, 0.72]]} />
         </div>
-        <div style={{ position: "absolute", right: 64, top: 150, display: "flex" }}>
-          <Dice
-            size={128}
-            rotate={12}
-            dots={[[0.28, 0.28], [0.72, 0.28], [0.5, 0.5], [0.28, 0.72], [0.72, 0.72]]}
-          />
-        </div>
+        <ModelGirl src={model} right={34} top={104} width={384} height={384} accent="#f59e0b" />
 
-        <div style={{ fontSize: 76, fontWeight: 900, lineHeight: 1.1, textShadow: "0 4px 0 #7c2d12" }}>
+        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", width: 700 }}>
+        <div style={{ fontSize: 70, fontWeight: 900, lineHeight: 1.1, textShadow: "0 4px 0 #7c2d12" }}>
           Cờ Tỷ Phú 3D
         </div>
         <div
@@ -137,28 +138,29 @@ export async function GET(
             alignItems: "center",
             backgroundColor: "#ffffff",
             borderRadius: 28,
-            padding: "18px 54px",
+            padding: "16px 44px",
             boxShadow: "0 20px 44px rgba(15,23,42,0.5)",
           }}
         >
           <div style={{ fontSize: 34, fontWeight: 700, color: "#92400e", marginRight: 26 }}>
             Mã phòng
           </div>
-          <div style={{ fontSize: 96, fontWeight: 900, letterSpacing: 16, color: "#7c2d12", lineHeight: 1 }}>
+          <div style={{ fontSize: 88, fontWeight: 900, letterSpacing: 14, color: "#7c2d12", lineHeight: 1 }}>
             {code}
           </div>
         </div>
         <div
           style={{
-            marginTop: 34,
-            fontSize: 34,
+            marginTop: 32,
+            fontSize: 24,
             fontWeight: 700,
             backgroundColor: "rgba(124,45,18,0.92)",
             borderRadius: 999,
-            padding: "14px 42px",
+            padding: "13px 30px",
           }}
         >
           Bấm link để vào phòng · Chơi ngay trên trình duyệt
+        </div>
         </div>
       </div>
     ),
@@ -167,7 +169,7 @@ export async function GET(
       height: 630,
       fonts: fonts.length > 0 ? fonts : undefined,
       headers: {
-        "Cache-Control": "public, max-age=86400, s-maxage=604800, immutable",
+        "Cache-Control": "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800",
       },
     },
   );
