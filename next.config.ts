@@ -7,6 +7,14 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return {
       beforeFiles: [
+        // Trang chơi phải thắng file tĩnh public/choi/<slug>/index.html trên
+        // Vercel, nếu không /choi/co-ty-phu-3d trả thẳng file game và mất
+        // thẻ chia sẻ phòng chờ (?room=XXXXX). File game vẫn mở ở
+        // /choi/<slug>/index.html cho iframe.
+        {
+          source: "/choi/:slug(co-ty-phu-3d|nhay-qua-may)",
+          destination: "/choi-game/:slug",
+        },
         // Game demo/mini và trang quản trị bài viết đã bị loại bỏ:
         // chặn cả URL trực tiếp tới file tĩnh cũ còn sót trong repo.
         { source: `/choi/:slug(${REMOVED_GAME_SLUGS})`, destination: "/removed" },
