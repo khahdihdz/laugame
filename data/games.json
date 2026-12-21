@@ -196,5 +196,80 @@
     ],
     "featured": true,
     "status": "published"
+  },
+  {
+    "slug": "jackal-2d",
+    "name": "Jackal 2D",
+    "developer": "khahdihdz",
+    "publisher": null,
+    "categories": [
+      "hanh-dong",
+      "indie",
+      "viet-hoa"
+    ],
+    "tags": [
+      "web",
+      "choi-tren-trinh-duyet",
+      "khong-can-cai-dat",
+      "cam-ung"
+    ],
+    "shortDescription": "Lái xe jeep xuyên rừng rậm, phá nhà giam cứu tù binh và đánh sập pháo đài địch — chơi ngay trên trình duyệt, hỗ trợ cảm ứng, miễn phí, không cần cài đặt.",
+    "description": "Jackal 2D tái hiện game lái xe jeep cuộn dọc kinh điển ngay trên trình duyệt: bạn lái xe qua đường đất, sông cầu, trại giam và bãi đáp H, bắn hạ lính, xe tăng, lô cốt, súng cối, thuyền, trực thăng và xe tải địch trên đường tiến về pháo đài cuối bản đồ.\n\nPhá nhà giam để cứu tù binh, chở tối đa 8 người về bãi đáp; cứu đủ 5 người bạn được thêm một xe dự bị. Tù binh ★ và thùng ★ nâng cấp lựu đạn thành tên lửa mạnh hơn. Khung cảnh đổi theo từng vùng chiến trường — rừng rậm, ruộng ngập nước, cao nguyên khô, tiền tuyến cháy xém và pháo đài có đèn pha quét — cùng nhân vật chi tiết, lính địch, tù binh vẫy tay xin cứu và tổ lái trên từng xe. Game hỗ trợ cảm ứng đầy đủ với cần lái ảo và nút BẮN/LỰU ĐẠN đa chạm, hoặc bàn phím WASD/J/K trên máy tính; có 3 độ khó, âm thanh bật/tắt, tạm dừng, toàn màn hình và màn hình thắng/thua kèm thống kê. Miễn phí, không quảng cáo, không mua trong ứng dụng và không cần cài đặt.",
+    "features": [
+      "Lái jeep cuộn dọc qua đường đất, sông cầu, nhà giam, bãi đáp H tới pháo đài cuối",
+      "Phá nhà giam cứu tù binh: chở tối đa 8, cứu đủ 5 được thêm xe dự bị",
+      "Tù binh ★ và thùng ★ nâng cấp lựu đạn thành tên lửa",
+      "Địch đa dạng: lính, xe tăng, lô cốt, súng cối, thuyền, trực thăng, xe tải và trùm pháo đài",
+      "Cảm ứng đa chạm: cần lái ảo bên trái, nút BẮN/LỰU ĐẠN bên phải; bàn phím WASD/J/K",
+      "3 độ khó, âm thanh bật/tắt, tạm dừng, toàn màn hình; miễn phí, không cần cài đặt"
+    ],
+    "icon": "/images/games/jackal-2d/icon.svg",
+    "banner": "/images/games/jackal-2d/thumbnail.svg?v=2",
+    "shareImage": "/thumbnail/jackal-2d.png?v=2",
+    "shareDescription": "Chơi Jackal 2D trên trình duyệt: lái jeep phá nhà giam cứu tù binh, nâng cấp tên lửa ★, đánh pháo đài địch. Cảm ứng đa chạm hoặc WASD/J/K, miễn phí, không cần cài đặt trên Lẩu Game.",
+    "screenshots": [
+      "/images/games/jackal-2d/shot-1.svg",
+      "/images/games/jackal-2d/shot-2.svg",
+      "/images/games/jackal-2d/shot-3.svg"
+    ],
+    "version": "1.0.0",
+    "versionCode": null,
+    "packageName": "",
+    "fileType": "Web",
+    "fileSizeBytes": 129392,
+    "minAndroid": "",
+    "architectures": [],
+    "languages": [
+      "vi"
+    ],
+    "offline": true,
+    "hasAds": false,
+    "hasInAppPurchases": false,
+    "rating": null,
+    "downloads": 0,
+    "releasedAt": "2026-12-22",
+    "updatedAt": "2026-12-22",
+    "sha256": "13df13596f5df8b4a29da4e993477523b5d56fe92f495351a9a3e321ba3e8b60",
+    "sourceUrl": "https://github.com/khahdihdz/laugame",
+    "downloadLinks": [
+      {
+        "label": "Chơi ngay",
+        "provider": "Lẩu Game",
+        "url": "/play/jackal-2d/index.html"
+      }
+    ],
+    "changelog": [
+      {
+        "version": "1.0.0",
+        "date": "2026-12-22",
+        "notes": [
+          "Phát hành đầu tiên trên Lẩu Game: chơi trực tiếp trên trình duyệt, không cần cài đặt.",
+          "Lái jeep cứu tù binh qua các vùng chiến trường tới pháo đài cuối; nâng cấp tên lửa bằng tù binh ★ và thùng ★.",
+          "Hỗ trợ cảm ứng đa chạm và bàn phím WASD/J/K, 3 độ khó, âm thanh, tạm dừng và toàn màn hình."
+        ]
+      }
+    ],
+    "featured": true,
+    "status": "published"
   }
 ]

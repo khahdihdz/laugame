@@ -78,6 +78,14 @@ function howToPlay(game: Game): string[] {
       "Bạn có thể bật Toàn màn hình, tạm dừng, tắt âm thanh hoặc chọn Đồ họa Thấp nếu máy yếu; kỷ lục được lưu trên máy của bạn.",
     ];
   }
+  if (game.slug === "jackal-2d") {
+    return [
+      "Bấm “Chơi ngay”, chọn độ khó rồi bấm Xuất phát để lái xe jeep tiến về phía pháo đài địch.",
+      "Trên điện thoại, kéo cần lái ảo bên trái để lái, giữ nút BẮN và chạm LỰU ĐẠN bên phải; trên máy tính dùng WASD để lái, J bắn và K ném lựu đạn.",
+      "Phá nhà giam để cứu tù binh, chở tối đa 8 người về bãi đáp H; cứu đủ 5 người bạn được thêm một xe dự bị.",
+      "Nhặt tù binh ★ và thùng ★ để nâng cấp lựu đạn thành tên lửa, rồi đánh sập lõi pháo đài ở cuối bản đồ để thắng trận.",
+    ];
+  }
   return [
     "Bấm “Chơi ngay” để mở game ngay trên trình duyệt, không cần tải hay cài đặt gì thêm.",
     "Điều khiển bằng chạm màn hình, chuột hoặc bàn phím theo hướng dẫn hiện trong game.",

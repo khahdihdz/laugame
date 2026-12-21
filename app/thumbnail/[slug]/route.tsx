@@ -388,13 +388,164 @@ function NhayQuaMay({ model }: { model: string | null }) {
   );
 }
 
+function Palm({ x, y, s }: { x: number; y: number; s: number }) {
+  const fronds: [number, number][] = [[-64, -26], [-38, -58], [2, -68], [42, -54], [66, -22], [-70, 8], [72, 10]];
+  return (
+    <div style={{ position: "absolute", left: x, top: y, width: 10, height: 10, display: "flex" }}>
+      {fronds.map(([dx, dy], i) => (
+        <div
+          key={i}
+          style={{
+            position: "absolute",
+            left: dx * s,
+            top: dy * s,
+            width: 74 * s,
+            height: 17 * s,
+            borderRadius: 999,
+            backgroundColor: "#15803d",
+            transform: `rotate(${Math.atan2(dy, dx) * (180 / Math.PI)}deg)`,
+          }}
+        />
+      ))}
+      <div style={{ position: "absolute", left: -15 * s, top: -15 * s, width: 30 * s, height: 30 * s, borderRadius: "50%", backgroundColor: "#854d0e" }} />
+    </div>
+  );
+}
+
+function Jeep() {
+  return (
+    <div style={{ position: "absolute", left: 352, top: 292, width: 190, height: 300, display: "flex" }}>
+      {[[0, 26], [158, 26], [0, 226], [158, 226]].map(([x, y], i) => (
+        <div key={i} style={{ position: "absolute", left: x, top: y, width: 32, height: 62, borderRadius: 13, backgroundColor: "#1f2937" }} />
+      ))}
+      <div
+        style={{
+          position: "absolute",
+          left: 24,
+          top: 0,
+          width: 142,
+          height: 300,
+          borderRadius: 28,
+          backgroundColor: "#4d7c0f",
+          border: "7px solid #365314",
+          display: "flex",
+          boxShadow: "0 24px 44px rgba(0,0,0,0.45)",
+        }}
+      >
+        <div style={{ position: "absolute", left: 0, top: 0, width: 128, height: 66, borderRadius: "21px 21px 0 0", backgroundColor: "#65a30d", display: "flex" }}>
+          <div style={{ position: "absolute", left: 14, top: 16, width: 28, height: 19, borderRadius: 6, backgroundColor: "#fef9c3" }} />
+          <div style={{ position: "absolute", right: 14, top: 16, width: 28, height: 19, borderRadius: 6, backgroundColor: "#fef9c3" }} />
+        </div>
+        <div style={{ position: "absolute", left: 13, top: 80, width: 102, height: 44, borderRadius: 10, backgroundColor: "#164e63", border: "5px solid #0e7490", display: "flex" }} />
+        {/* Tài xế + xạ thủ */}
+        <div style={{ position: "absolute", left: 18, top: 142, width: 44, height: 44, borderRadius: "50%", backgroundColor: "#f2c49b", display: "flex" }}>
+          <div style={{ position: "absolute", left: 0, top: -4, width: 44, height: 22, borderRadius: "22px 22px 0 0", backgroundColor: "#365314" }} />
+          <div style={{ position: "absolute", left: 3, top: 17, width: 38, height: 10, borderRadius: 5, backgroundColor: "#111827" }} />
+        </div>
+        <div style={{ position: "absolute", right: 16, top: 146, width: 42, height: 42, borderRadius: "50%", backgroundColor: "#e8b088", display: "flex" }}>
+          <div style={{ position: "absolute", left: 0, top: -4, width: 42, height: 21, borderRadius: "21px 21px 0 0", backgroundColor: "#365314" }} />
+        </div>
+        <div style={{ position: "absolute", right: 30, top: 52, width: 15, height: 96, borderRadius: 7, backgroundColor: "#111827" }} />
+        {/* Ngôi sao vàng sau xe */}
+        <div style={{ position: "absolute", left: 44, bottom: 22, width: 40, height: 40, display: "flex" }}>
+          <div style={{ position: "absolute", left: 4, top: 4, width: 32, height: 32, backgroundColor: "#facc15", border: "4px solid #a16207", borderRadius: 7 }} />
+          <div style={{ position: "absolute", left: 4, top: 4, width: 32, height: 32, backgroundColor: "#facc15", border: "4px solid #a16207", borderRadius: 7, transform: "rotate(45deg)" }} />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Jackal({ model }: { model: string | null }) {
+  return (
+    <div
+      style={{
+        width: "100%",
+        height: "100%",
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "flex-start",
+        backgroundImage: "linear-gradient(180deg, #14532d 0%, #166534 55%, #3f6212 100%)",
+        fontFamily: "Be Vietnam Pro, sans-serif",
+        color: "#ffffff",
+        position: "relative",
+      }}
+    >
+      {/* Đường đất dọc */}
+      <div style={{ position: "absolute", left: 322, top: 0, width: 252, height: 630, backgroundColor: "#b45309", display: "flex" }}>
+        <div style={{ position: "absolute", left: 58, top: 0, width: 17, height: 630, backgroundColor: "rgba(146,64,14,0.65)" }} />
+        <div style={{ position: "absolute", right: 58, top: 0, width: 17, height: 630, backgroundColor: "rgba(146,64,14,0.65)" }} />
+      </div>
+      <Palm x={104} y={196} s={1} />
+      <Palm x={686} y={168} s={0.85} />
+      <Palm x={96} y={520} s={0.9} />
+      {/* Nhà giam */}
+      <div
+        style={{
+          position: "absolute",
+          left: 56,
+          top: 356,
+          width: 216,
+          height: 168,
+          borderRadius: 12,
+          backgroundColor: "#a8a29e",
+          border: "7px solid #57534e",
+          display: "flex",
+          boxShadow: "0 22px 40px rgba(0,0,0,0.4)",
+        }}
+      >
+        <div style={{ position: "absolute", left: -8, top: -34, width: 218, height: 36, borderRadius: 10, backgroundColor: "#7f1d1d" }} />
+        <div style={{ position: "absolute", left: 26, top: 16, width: 150, height: 30, borderRadius: 7, backgroundColor: "#fef3c7", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 21, fontWeight: 900, color: "#7f1d1d" }}>
+          NHÀ GIAM
+        </div>
+        <div style={{ position: "absolute", left: 24, top: 58, width: 154, height: 92, backgroundColor: "#292524", display: "flex" }}>
+          {[0, 1, 2, 3, 4, 5, 6].map((i) => (
+            <div key={i} style={{ position: "absolute", left: 10 + i * 21, top: 0, width: 9, height: 92, backgroundColor: "#4b5563" }} />
+          ))}
+          <div style={{ position: "absolute", left: 58, top: 30, width: 38, height: 38, borderRadius: "50%", backgroundColor: "#f2c49b" }} />
+        </div>
+      </div>
+      {/* Bao cát + vụ nổ */}
+      <div style={{ position: "absolute", left: 614, top: 392, display: "flex" }}>
+        {[0, 1, 2].map((i) => (
+          <div key={i} style={{ width: 62, height: 34, borderRadius: "50%", backgroundColor: "#b45309", border: "4px solid #92400e", marginLeft: i === 0 ? 0 : -14 }} />
+        ))}
+      </div>
+      <div style={{ position: "absolute", left: 618, top: 226, width: 110, height: 110, display: "flex" }}>
+        <div style={{ position: "absolute", left: 14, top: 14, width: 82, height: 82, backgroundColor: "#f97316", border: "5px solid #c2410c", borderRadius: 14 }} />
+        <div style={{ position: "absolute", left: 14, top: 14, width: 82, height: 82, backgroundColor: "#f97316", border: "5px solid #c2410c", borderRadius: 14, transform: "rotate(45deg)" }} />
+        <div style={{ position: "absolute", left: 33, top: 33, width: 44, height: 44, borderRadius: "50%", backgroundColor: "#facc15" }} />
+      </div>
+      <Jeep />
+      <ModelGirl src={model} right={34} top={92} width={396} height={396} accent="#f59e0b" />
+      <div style={{ marginTop: 30, marginLeft: 52, fontSize: 92, fontWeight: 900, lineHeight: 1.1, textShadow: "0 5px 0 #14532d" }}>
+        Jackal 2D
+      </div>
+      <div
+        style={{
+          position: "absolute",
+          left: 52,
+          top: 140,
+          fontSize: 30,
+          fontWeight: 700,
+          backgroundColor: "rgba(127,29,29,0.94)",
+          borderRadius: 999,
+          padding: "13px 34px",
+        }}
+      >
+        Lái jeep · Giải cứu tù binh
+      </div>
+    </div>
+  );
+}
+
 export async function GET(
   request: Request,
   { params }: { params: Promise<{ slug: string }> },
 ) {
   const { slug: rawSlug } = await params;
   const slug = rawSlug.replace(/\.png$/i, "");
-  if (slug !== "co-ty-phu-3d" && slug !== "nhay-qua-may") {
+  if (slug !== "co-ty-phu-3d" && slug !== "nhay-qua-may" && slug !== "jackal-2d") {
     return new Response("Không tìm thấy game", { status: 404 });
   }
 
@@ -412,7 +563,9 @@ export async function GET(
       : []),
   ];
 
-  return new ImageResponse(slug === "co-ty-phu-3d" ? <CoTyPhu model={model} /> : <NhayQuaMay model={model} />, {
+  return new ImageResponse(
+    slug === "co-ty-phu-3d" ? <CoTyPhu model={model} /> : slug === "jackal-2d" ? <Jackal model={model} /> : <NhayQuaMay model={model} />,
+    {
     width: 1200,
     height: 630,
     fonts: fonts.length > 0 ? fonts : undefined,

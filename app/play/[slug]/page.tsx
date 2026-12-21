@@ -8,6 +8,7 @@ import { normalizeRoomCode } from "@/lib/room-code";
 const CONTROLS: Record<string, string> = {
   "co-ty-phu-3d": "Chọn 2–4 người chơi (đấu bot, chung máy hoặc online bằng mã phòng), chọn quân cờ 3D rồi bấm Bắt đầu. Tới lượt bấm Tung xúc xắc, mua đất, xây nhà theo bộ màu và dùng nút Toàn bàn / Theo quân 3D để đổi góc camera.",
   "nhay-qua-may": "Chạm màn hình, bấm chuột, Space hoặc phím ↑ để nhảy; giữ lâu nhảy cao hơn. Ăn sao +25 điểm, tốc độ tăng dần tới trần 2,0×.",
+  "jackal-2d": "Cảm ứng: kéo cần lái ảo bên trái để lái xe, giữ nút BẮN và chạm LỰU ĐẠN bên phải (đa chạm). Máy tính: WASD lái xe, J bắn, K ném lựu đạn. Phá nhà giam cứu tù binh, chở về bãi đáp H; tù binh ★ và thùng ★ nâng cấp tên lửa.",
 };
 
 export function generateStaticParams() {
