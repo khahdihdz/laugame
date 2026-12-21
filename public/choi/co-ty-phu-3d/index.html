@@ -286,7 +286,7 @@ body:fullscreen,body:-webkit-full-screen{background:#0b2233}
       <button id="createRoomBtn" class="good">Tạo phòng</button>
       <button id="joinRoomBtn" class="primary">Vào phòng</button>
     </div>
-    <p class="onlineLimits">Giới hạn chơi online: tối đa 4 người một phòng; chủ phòng phải ở lại suốt ván (chủ phòng thoát là ván kết thúc); mạng chặn kết nối trực tiếp (NAT/firewall) có thể không vào được — hãy thử đổi mạng. Khách mất nối sẽ được bot tạm điều khiển ghế, nối lại cùng trình duyệt sẽ được trả ghế.</p>
+    <p class="onlineLimits">Giới hạn chơi online: tối đa 4 người một phòng; chủ phòng rời đi thì quyền chủ tự chuyển cho người còn lại vào sớm nhất, ván tiếp tục; game ưu tiên nối trực tiếp P2P; mạng chặn kết nối trực tiếp sẽ tự chuyển qua đường dự phòng của máy chủ phòng (chậm hơn một chút). Khách mất nối sẽ được bot tạm điều khiển ghế, nối lại cùng trình duyệt sẽ được trả ghế.</p>
     <p class="onlineStatus" id="onlineStatus" role="status"></p>
     <button id="onlineRetry" class="small">Thử lại kết nối</button>
     <div id="onlineLobby">
@@ -3473,18 +3473,18 @@ function showRules(){
  "<p><b>Thẻ Cơ Hội / Khí Vận:</b> rút thẻ và làm theo nội dung, gồm cả thẻ Ra Tù Miễn Phí giữ lại dùng sau.</p>"+
  "<p><b>Nhà tù:</b> ra tù bằng cách tung đôi, dùng thẻ Ra Tù, hoặc trả 50. Chờ tối đa 3 lượt.</p>"+
  "<p><b>Giao dịch:</b> trong lượt của mình, trao đổi tiền, đất (không còn nhà) và thẻ Ra Tù với người chơi khác.</p>"+
- "<p><b>Chơi online:</b> ở màn hình thiết lập, một người bấm Tạo phòng rồi gửi mã/link mời cho tối đa 3 người nữa (tổng 4 ghế, chủ phòng có thể thêm bot). Chủ phòng giữ vai trọng tài và phải ở lại suốt ván; khách mất nối sẽ được bot tạm điều khiển ghế và được trả ghế khi nối lại cùng trình duyệt. Mạng chặn kết nối trực tiếp có thể không vào được phòng.</p>"+
+ "<p><b>Chơi online:</b> ở màn hình thiết lập, một người bấm Tạo phòng rồi gửi mã/link mời cho tối đa 3 người nữa (tổng 4 ghế, chủ phòng có thể thêm bot). Chủ phòng giữ vai trọng tài; chủ phòng rời đi thì quyền chủ tự chuyển cho người còn lại vào sớm nhất và ván tiếp tục; khách mất nối sẽ được bot tạm điều khiển ghế và được trả ghế khi nối lại cùng trình duyệt. Mạng chặn kết nối trực tiếp sẽ tự chuyển qua đường dự phòng của máy chủ phòng.</p>"+
  "<p><b>Camera:</b> trước khi chơi camera ở góc cao thấy trọn bàn cờ; bấm Bắt đầu chơi, camera hạ thấp dần xuống phía sau quân. Trong ván mặc định <b>Theo quân 3D</b> — camera chạy theo phía sau quân đang đi để đọc rõ tên ô phía trước, tự vòng theo ở góc bàn và trượt sang quân của người tới lượt. Bấm <b>Toàn bàn</b> để xem tổng thể, <b>Tự do</b> để kéo xoay và cuộn/chụm zoom trong giới hạn 6–30 (kéo tay khi đang theo quân cũng chuyển sang Tự do), hoặc <b>Xem cạnh</b> để xoay xem từng cạnh bàn. Khoảng cách và độ cao camera hiện cạnh các nút này. Tên in trực tiếp trên mặt ô và mặt đứng của từng ô, tự xoay xuôi chiều đọc theo chế độ camera; nút <b>Tên ô</b> trong menu Thêm bật/tắt lớp chữ này.</p>",
  [{label:"Đã hiểu",value:1,cls:"primary"}]).then(function(){updateHUD()});
  updateHUD();
 }
 
-/* ============ CHƠI ONLINE P2P (WebRTC DataChannel, chủ phòng là trọng tài) ============
-   Phòng/chat/lượt đi qua DataChannel trực tiếp giữa các máy (hình sao: khách nối
-   tới chủ phòng). Máy chủ signaling chỉ tạo phòng và chuyển offer/answer/ICE.
-   TODO: SIGNALING_BASE mặc định dưới đây là địa chỉ dự kiến, CHƯA deploy thật.
-   Khi deploy xong hãy thay bằng URL Worker thật, hoặc cấu hình không cần sửa code:
-   thêm ?signaling=https://... vào link, hoặc localStorage 'cotyphu-signaling'. */
+/* ============ CHƠI ONLINE (WebRTC P2P + đường dự phòng, chủ phòng là trọng tài) ============
+   Ưu tiên DataChannel trực tiếp giữa các máy (hình sao: khách nối tới chủ phòng).
+   Nếu ICE/DataChannel thất bại hoặc quá 7 giây chưa mở, cặp máy đó tự chuyển dữ
+   liệu ván qua WebSocket của máy chủ signaling (đường dự phòng, không cần TURN).
+   Máy chủ chỉ chuyển tiếp, không lưu dữ liệu ván. Đổi địa chỉ signaling không cần
+   sửa code: thêm ?signaling=https://... vào link, hoặc localStorage 'cotyphu-signaling'. */
 var SIGNALING_BASE=(function(){
  try{
   var q=new URLSearchParams(location.search);
@@ -3498,7 +3498,7 @@ var ONLINE={mode:null,room:"",session:"",isHost:false,hostSession:"",ws:null,wsR
  pendingChoice:null,choiceSeq:0,debtSeat:-1,animQ:Promise.resolve(),animCount:0,
  pendingSnap:null,snapQueued:false,modalKind:"",winnerShown:false,chatUnread:0,
  lastDice:[5,3],snapTimer:null,hostLeft:false,lastAction:null,allowRemoteSeat:-1,
- pendingManageRefresh:null,joinTimer:null,wsResolve:null,wsReject:null,ready:false};
+ pendingManageRefresh:null,joinTimer:null,wsResolve:null,wsReject:null,ready:false,backup:null};
 function onlineActive(){return !!ONLINE.mode}
 function onlineIsHost(){return ONLINE.mode==="host"}
 function onlineIsGuest(){return ONLINE.mode==="guest"}
@@ -3635,7 +3635,8 @@ function onlineSignalingError(){
 function onlinePeer(session){
  if(!ONLINE.peers[session]){
   ONLINE.peers[session]={session:session,name:"Người chơi",token:"car",ready:false,
-   host:false,connected:false,pc:null,dc:null,iceQueue:[],state:"chưa nối"};
+   host:false,connected:false,pc:null,dc:null,iceQueue:[],state:"chưa nối",
+   transport:null,relaySticky:false,fallbackTimer:null,outSeq:0,inSeq:0,queue:[]};
   if(ONLINE.peerOrder.indexOf(session)<0)ONLINE.peerOrder.push(session);
  }
  return ONLINE.peers[session];
@@ -3643,11 +3644,11 @@ function onlinePeer(session){
 function onlineSyncLobby(){
  if(!onlineIsHost())return;
  var players=[{session:onlineSession(),name:onlineMyName(),token:onlineMyToken(),
-   host:true,ready:true,connected:true}];
+   host:true,ready:true,connected:true,transport:"host"}];
  ONLINE.peerOrder.forEach(function(session){
   var p=ONLINE.peers[session];if(!p||p.host)return;
   players.push({session:session,name:p.name,token:p.token,host:false,
-   ready:!!p.ready,connected:!!p.connected});
+   ready:!!p.ready,connected:!!p.connected,transport:p.transport||null});
  });
  if(!ONLINE.lobby)ONLINE.lobby={totalSeats:4,money:1500,botCount:0,players:players,started:false};
  ONLINE.lobby.players=players;
@@ -3661,8 +3662,39 @@ function onlineSyncLobby(){
 function onlineBroadcastLobby(){
  if(!onlineIsHost())return;
  onlineSyncLobby();
- onlineBroadcast({t:"lobby",room:ONLINE.room,lobby:ONLINE.lobby});
+ ONLINE.peerOrder.forEach(function(session){
+  var peer=ONLINE.peers[session];if(!peer)return;
+  var lobby=JSON.parse(JSON.stringify(ONLINE.lobby));
+  if(lobby.players[0])lobby.players[0].transport=peer.transport||null;
+  onlineSendToSession(session,{t:"lobby",room:ONLINE.room,lobby:lobby});
+ });
  onlineRenderLobby();
+}
+function onlineTransportLabel(tr){
+ return tr==="relay"?"Dự phòng":tr==="direct"?"Trực tiếp":"đang nối…";
+}
+function onlineConnSummary(){
+ if(!ONLINE.mode)return;
+ if(onlineIsGuest()){
+  var hp=ONLINE.peers[ONLINE.hostSession];
+  if(hp&&hp.connected)
+   onlineSetConn("● Đã nối với chủ phòng · "+onlineTransportLabel(hp.transport),"ok");
+  else if(hp&&hp.transport==="relay")
+   onlineSetConn("◐ Đang chuyển qua đường dự phòng…","warn");
+  else onlineSetConn("◐ Đang thử kết nối trực tiếp…","warn");
+  return;
+ }
+ var list=ONLINE.peerOrder.map(function(x){return ONLINE.peers[x]}).filter(Boolean);
+ var conn=list.filter(function(x){return x.connected});
+ if(!list.length){onlineSetConn("● Đang chờ người vào phòng "+ONLINE.room,"ok");return}
+ var relay=conn.filter(function(x){return x.transport==="relay"}).length;
+ var direct=conn.length-relay;
+ var parts=[];
+ if(direct)parts.push(direct+" Trực tiếp");
+ if(relay)parts.push(relay+" Dự phòng");
+ onlineSetConn((conn.length===list.length?"● ":"◐ ")+"Phòng "+ONLINE.room+" · "+
+  conn.length+"/"+list.length+" đã nối"+(parts.length?" · "+parts.join(" · "):""),
+  conn.length===list.length?"ok":"warn");
 }
 function onlineRenderLobby(){
  var box=$("onlineLobby");if(!box)return;
@@ -3677,7 +3709,9 @@ function onlineRenderLobby(){
   return '<div class="lobbyPlayer"><span class="pdot" style="background:'+PLAYER_COLORS[i%4]+'">'+
    (i+1)+'</span><span class="lpName">'+esc(p.name)+(p.host?" (chủ phòng)":"")+
    (p.session===onlineSession()?" (bạn)":"")+'</span><span class="lpState">'+esc(tokenName)+" · "+
-   (p.connected?(p.ready?"đã sẵn sàng":"đã nối, chưa sẵn sàng"):"đang nối…")+"</span></div>";
+   (p.connected?((p.host&&p.session===onlineSession())?"chủ phòng":
+     onlineTransportLabel(p.transport))+" · "+(p.ready?"đã sẵn sàng":"chưa sẵn sàng"):
+     "đang nối…")+"</span></div>";
  }).join("");
  for(var b=0;b<lobby.botCount;b++){
   var bi=lobby.players.length+b;
@@ -3733,8 +3767,9 @@ function onlineConnectSignaling(create){
    if(msg.t==="welcome"){
     clearTimeout(timer);ONLINE.wsReady=true;ONLINE.reconnectDelay=1000;
     onlineOnWelcome(msg);
+    onlineFlushQueues();
     if(!settled){settled=true;resolve(msg)}
-    else onlineSetConn("● Đã nối lại máy chủ phòng","ok");
+    else onlineConnSummary();
     return;
    }
    onlineOnSignaling(msg);
@@ -3764,7 +3799,13 @@ function onlineConnectSignaling(create){
  });
 }
 function onlineOnWelcome(msg){
+ var wasHost=onlineIsHost();
  ONLINE.isHost=!!msg.host;
+ if(msg.host)ONLINE.mode="host";
+ else if(ONLINE.mode==="host")ONLINE.mode="guest"; /* đã chuyển host khi mất nối */
+ if(wasHost&&!msg.host)
+  onlineSetStatus("Quyền chủ phòng đã chuyển cho người khác trong lúc mất kết nối. "+
+   "Bạn vào lại như người chơi, ghế được trả lại.");
  (msg.peers||[]).forEach(function(p){
   if(p.session===onlineSession())return;
   var peer=onlinePeer(p.session);peer.name=p.name||peer.name;peer.host=!!p.host;
@@ -3774,13 +3815,13 @@ function onlineOnWelcome(msg){
   onlineSyncLobby();onlineRenderLobby();
   ONLINE.peerOrder.slice().forEach(function(session){
    var peer=ONLINE.peers[session];
-   if(peer&&!peer.host&&!(peer.dc&&peer.dc.readyState==="open"))
+   if(peer&&!peer.host&&!peer.connected)
     onlineHostOffer(session,true);
   });
  }else{
   onlineRenderLobby();
   var hp=ONLINE.peers[ONLINE.hostSession];
-  if(!hp||!hp.dc||hp.dc.readyState!=="open")onlineRequestOffer();
+  if(!hp||!hp.connected)onlineRequestOffer();
  }
 }
 function onlineOnSignaling(msg){
@@ -3794,7 +3835,7 @@ function onlineOnSignaling(msg){
    onlineBroadcastLobby();
    onlineHostOffer(msg.peer.session,true); /* nối mới hoặc nối lại đều tạo offer mới */
   }else if(msg.peer.host){
-   onlineSetStatus("Chủ phòng đã vào, đang nối trực tiếp…");
+   onlineSetStatus("Chủ phòng đã vào, đang thử kết nối trực tiếp…");
    onlineRequestOffer();
   }
   onlineRenderLobby();return;
@@ -3805,10 +3846,17 @@ function onlineOnSignaling(msg){
   return;
  }
  if(msg.t==="peer-left"){
-  if(onlineIsGuest()&&msg.host){onlineHostLeft();return}
+  if(onlineIsGuest()&&msg.host){
+   onlineSetConn("◐ Chủ phòng đã rời đi, đang chuyển quyền chủ phòng…","warn");
+   onlineSetStatus("Chủ phòng đã rời đi, đang chuyển quyền chủ phòng cho người còn lại…");
+   var ohp=ONLINE.peers[msg.session];
+   if(ohp){ohp.connected=false;ohp.transport=null;ohp.host=false}
+   return;
+  }
   if(onlineIsHost()){
    var peer2=ONLINE.peers[msg.session];
-   if(peer2){peer2.connected=false;peer2.state="đã thoát"}
+   if(peer2){peer2.connected=false;peer2.transport=null;peer2.relaySticky=false;
+    clearTimeout(peer2.fallbackTimer);peer2.state="đã thoát"}
    onlineGuestDisconnected(msg.session);
    if(!ONLINE.started){
     ONLINE.peerOrder=ONLINE.peerOrder.filter(function(s){return s!==msg.session});
@@ -3818,7 +3866,100 @@ function onlineOnSignaling(msg){
   }
   return;
  }
+ if(msg.t==="host-changed"){onlineOnHostChanged(msg);return}
  if(msg.t==="signal"&&msg.data)onlineOnSignal(msg.from,msg.data);
+ if(msg.t==="relay"&&msg.data)onlineOnRelay(msg.from,msg.data);
+}
+/* ---------- Chuyển host tự động ---------- */
+function onlineResetPeerChannel(peer){
+ clearTimeout(peer.fallbackTimer);
+ peer.connected=false;peer.transport=null;peer.relaySticky=false;
+ peer.inSeq=0;peer.inEpoch=null;peer.queue=[];
+ if(peer.dc)try{peer.dc.close()}catch(e){}
+ if(peer.pc)try{peer.pc.close()}catch(e){}
+ peer.dc=null;peer.pc=null;peer.lastOfferAt=0;
+}
+function onlineOnHostChanged(msg){
+ var newHostSession=msg.host;
+ (msg.peers||[]).forEach(function(pp){
+  if(pp.session===onlineSession())return;
+  var peer=onlinePeer(pp.session);peer.name=pp.name||peer.name;
+  peer.host=pp.session===newHostSession;
+ });
+ var prevPeer=ONLINE.peers[msg.previousHost];
+ if(prevPeer){prevPeer.host=false;prevPeer.connected=false;prevPeer.transport=null}
+ if(newHostSession===onlineSession()){
+  onlineBecomeHost(msg.previousHost);
+  return;
+ }
+ ONLINE.mode="guest";ONLINE.isHost=false;ONLINE.hostSession=newHostSession;
+ var hp=onlinePeer(newHostSession);hp.host=true;
+ onlineResetPeerChannel(hp);
+ var newName=hp.name||"Người chơi";
+ onlineSetStatus("Chủ phòng đã rời đi. "+newName+" là chủ phòng mới, ván tiếp tục.");
+ toast("👑 "+newName+" là chủ phòng mới, ván tiếp tục.",3600);
+ onlineChatRender("","Chủ phòng đã rời đi. "+newName+" là chủ phòng mới, ván tiếp tục.",true);
+ if(ONLINE.modalKind==="prompt"){ONLINE.modalKind="";closeModal()}
+ onlineConnSummary();onlineRenderLobby();
+ onlineRequestOffer();
+ onlineArmFallback(hp);
+}
+function onlineBecomeHost(previousHostSession){
+ ONLINE.mode="host";ONLINE.isHost=true;ONLINE.hostSession=onlineSession();
+ ONLINE.ready=true;
+ var backup=ONLINE.backup||{};
+ if(backup.lobby&&!ONLINE.lobby)ONLINE.lobby=backup.lobby;
+ if(backup.seatBySession){
+  ONLINE.seatBySession=Object.assign({},backup.seatBySession);
+  ONLINE.sessionBySeat={};
+  Object.keys(ONLINE.seatBySession).forEach(function(sess){
+   ONLINE.sessionBySeat[ONLINE.seatBySession[sess]]=sess;
+  });
+ }
+ if(ONLINE.started&&G&&G.players.length){
+  if(backup.chanceDeck&&backup.chanceDeck.length)G.chanceDeck=backup.chanceDeck.slice();
+  if(backup.chestDeck&&backup.chestDeck.length)G.chestDeck=backup.chestDeck.slice();
+  if(!G.chanceDeck||!G.chanceDeck.length)
+   G.chanceDeck=shuffle(CHANCE_CARDS.map(function(_,i){return i}));
+  if(!G.chestDeck||!G.chestDeck.length)
+   G.chestDeck=shuffle(CHEST_CARDS.map(function(_,i){return i}));
+  G.players.forEach(function(pl,seat){
+   if(seat===ONLINE.seat){pl.type="human";return}
+   var sess=ONLINE.sessionBySeat[seat];
+   var peer=sess?ONLINE.peers[sess]:null;
+   pl.type=(sess&&sess!==previousHostSession&&peer)?"remote":"bot";
+  });
+  /* Đấu giá/giao dịch/câu hỏi đang dở với chủ cũ bị hủy an toàn:
+     tiền/đất đã đồng bộ giữ nguyên, ván tiếp tục từ lượt hiện tại. */
+  G.busy=false;ONLINE.pendingChoice=null;ONLINE.debtSeat=-1;
+  if(ONLINE.modalKind){ONLINE.modalKind="";closeModal()}
+ }
+ onlineSetStatus("Chủ phòng đã rời đi. Bạn là chủ phòng mới, ván tiếp tục.");
+ toast("👑 Bạn là chủ phòng mới, ván tiếp tục.",3600);
+ onlineChatRender("","Chủ phòng đã rời đi. "+onlineMyName()+" là chủ phòng mới, ván tiếp tục.",true);
+ log("👑 Quyền chủ phòng đã chuyển cho "+onlineMyName()+", ván tiếp tục. "+
+  "Ghế của chủ cũ do bot tạm điều khiển.");
+ /* Nối lại tới mọi khách còn lại: thử trực tiếp, thất bại tự dự phòng */
+ ONLINE.peerOrder.slice().forEach(function(session){
+  if(session===previousHostSession)return;
+  var peer=ONLINE.peers[session];if(!peer)return;
+  onlineResetPeerChannel(peer);
+  onlineHostOffer(session,true);
+ });
+ onlineBroadcastLobby();
+ if(ONLINE.started&&G){
+  onlineBroadcastSnapshot(true);
+  updateHUD();
+  var cur=G.players[G.current];
+  if(cur&&cur.type==="bot"&&!G.over&&!cur.bankrupt){
+   if(G.phase==="roll")setTimeout(function(){if(onlineIsHost()&&cur.type==="bot")doRoll()},900);
+   else if(G.phase==="end")setTimeout(function(){
+    if(!onlineIsHost()||cur.type!=="bot"||G.over)return;botBuild(cur);
+    setTimeout(function(){if(onlineIsHost()&&cur.type==="bot")endTurn()},500);
+   },900);
+  }
+ }
+ onlineConnSummary();onlineRenderLobby();
 }
 function onlineSendSignal(to,data){
  if(ONLINE.ws&&ONLINE.ws.readyState===1)
@@ -3842,17 +3983,13 @@ function onlineNewPC(peer){
   if(peer.pc!==pc)return; /* kết nối cũ đã bị thay, bỏ qua */
   peer.state=pc.connectionState;
   if(pc.connectionState==="connected"){
-   onlineSetConn("● Đã nối trực tiếp P2P","ok");
+   if(!peer.relaySticky)onlineConnSummary();
   }else if(pc.connectionState==="failed"||pc.connectionState==="closed"){
-   peer.connected=false;
-   onlineSetConn("✕ Kết nối trực tiếp thất bại — bấm để thử lại","err");
-   onlineSetStatus("Không nối trực tiếp được với "+peer.name+
-    ". Mạng có thể chặn kết nối trực tiếp (NAT/firewall). Bấm Thử lại hoặc đổi mạng.",true);
-   ONLINE.lastAction=onlineIsHost()?function(){onlineHostOffer(peer.session,true)}:
-    function(){onlineRequestOffer()};
-   if(onlineIsHost())onlineBroadcastLobby();else onlineRenderLobby();
+   if(peer.relaySticky){onlineConnSummary();return}
+   onlineActivateRelay(peer,"Kết nối trực tiếp không được, đang chuyển qua đường dự phòng…");
   }else if(pc.connectionState==="disconnected"){
-   onlineSetConn("◐ Kết nối trực tiếp đang chập chờn…","warn");
+   if(!peer.relaySticky)
+    onlineSetConn("◐ Kết nối trực tiếp đang chập chờn…","warn");
   }
  };
  return pc;
@@ -3861,21 +3998,30 @@ function onlineSetupDC(peer,dc){
  peer.dc=dc;
  dc.onopen=function(){
   if(peer.dc!==dc)return;
-  peer.connected=true;peer.state="đã nối";
-  onlineSetConn("● Đã nối trực tiếp P2P","ok");
+  if(peer.relaySticky){try{dc.close()}catch(e){}return}
+  clearTimeout(peer.fallbackTimer);
+  peer.connected=true;peer.transport="direct";peer.state="đã nối trực tiếp";
+  onlineConnSummary();
   clearTimeout(ONLINE.joinTimer);
   if(onlineIsHost()){
    onlineBroadcastLobby();
    onlineMaybeRestoreSeat(peer.session);
   }else{
    onlineSendHello();
-   onlineSetStatus("Đã nối với chủ phòng. Chờ chủ phòng bắt đầu ván.");
+   onlineSetStatus("Đã nối trực tiếp với chủ phòng. Chờ chủ phòng bắt đầu ván.");
   }
   onlineRenderLobby();
  };
  dc.onclose=function(){
   if(peer.dc!==dc)return; /* kênh cũ bị thay bằng kênh mới, không tính là mất nối */
-  peer.connected=false;peer.state="đã ngắt";
+  if(peer.relaySticky)return; /* đang đi đường dự phòng, kênh trực tiếp đóng không sao */
+  if(peer.connected&&peer.transport==="direct"){
+   /* Đang chơi mà kênh trực tiếp đứt: chuyển dự phòng thay vì mất ghế */
+   peer.connected=false;
+   onlineActivateRelay(peer,"Kết nối trực tiếp bị đứt, đang chuyển qua đường dự phòng…");
+   return;
+  }
+  peer.connected=false;peer.transport=null;peer.state="đã ngắt";
   if(onlineIsHost()){
    onlineGuestDisconnected(peer.session);
    onlineBroadcastLobby();
@@ -3888,15 +4034,14 @@ function onlineSetupDC(peer,dc){
   onlineRenderLobby();
  };
  dc.onmessage=function(ev){
-  if(peer.dc!==dc)return;
+  if(peer.dc!==dc||peer.relaySticky)return;
   var msg;try{msg=JSON.parse(ev.data)}catch(e){return}
-  if(onlineIsHost())onlineHostOnMessage(peer.session,msg);
-  else onlineGuestOnMessage(msg);
+  onlineDeliver(peer,msg);
  };
 }
 function onlineHostOffer(session,force){
  var peer=onlinePeer(session);
- if(peer.dc&&peer.dc.readyState==="open")return;
+ if(peer.connected)return;
  if(!force&&peer.dc&&peer.dc.readyState==="connecting")return;
  /* Tránh tạo offer chồng nhau khi khách vừa vào lại vừa xin offer:
     offer mới đóng kênh cũ, kênh cũ đóng lại kích hoạt xin offer tiếp. */
@@ -3911,6 +4056,9 @@ function onlineHostOffer(session,force){
   return;
  }
  peer.lastOfferAt=now;
+ onlineSetStatus("Đang thử kết nối trực tiếp với "+peer.name+"…");
+ onlineConnSummary();
+ onlineArmFallback(peer);
  var pc=onlineNewPC(peer);
  var dc=pc.createDataChannel("game");
  onlineSetupDC(peer,dc);
@@ -3919,8 +4067,7 @@ function onlineHostOffer(session,force){
  }).then(function(){
   onlineSendSignal(session,{kind:"offer",sdp:pc.localDescription});
  }).catch(function(){
-  onlineSetStatus("Không tạo được kết nối trực tiếp tới "+peer.name+". Bấm Thử lại.",true);
-  ONLINE.lastAction=function(){onlineHostOffer(session,true)};
+  onlineActivateRelay(peer,"Không tạo được kết nối trực tiếp, đang chuyển qua đường dự phòng…");
  });
 }
 function onlineOnSignal(from,data){
@@ -3931,9 +4078,10 @@ function onlineOnSignal(from,data){
  }
  if(data.kind==="offer"&&onlineIsGuest()){
   ONLINE.hostSession=from;peer.host=true;
-  if(peer.pc&&peer.dc&&(peer.dc.readyState==="open"||peer.dc.readyState==="connecting")&&
-     (peer.pc.connectionState==="connected"||peer.pc.connectionState==="connecting"))
-   return; /* offer trùng trong lúc kênh hiện tại vẫn tốt */
+  if(peer.connected)return; /* đã nối (trực tiếp hoặc dự phòng), bỏ offer trùng */
+  onlineSetStatus("Đang thử kết nối trực tiếp với chủ phòng…");
+  onlineConnSummary();
+  onlineArmFallback(peer);
   var pc=onlineNewPC(peer);
   pc.ondatachannel=function(ev){onlineSetupDC(peer,ev.channel)};
   pc.setRemoteDescription(new RTCSessionDescription(data.sdp)).then(function(){
@@ -3944,8 +4092,7 @@ function onlineOnSignal(from,data){
    onlineSendSignal(from,{kind:"answer",sdp:pc.localDescription});
    onlineFlushIce(peer);
   }).catch(function(){
-   onlineSetStatus("Không trả lời được kết nối của chủ phòng. Bấm Thử lại.",true);
-   ONLINE.lastAction=function(){onlineRequestOffer()};
+   onlineActivateRelay(peer,"Không trả lời được kết nối trực tiếp, đang chuyển qua đường dự phòng…");
   });
   return;
  }
@@ -3967,16 +4114,107 @@ function onlineFlushIce(peer){
  });
  peer.iceQueue=[];
 }
+/* ---------- Đường dự phòng qua WebSocket của máy chủ signaling ---------- */
+function onlineArmFallback(peer){
+ clearTimeout(peer.fallbackTimer);
+ peer.fallbackTimer=setTimeout(function(){
+  if(ONLINE.mode&&!peer.connected)
+   onlineActivateRelay(peer,"Kết nối trực tiếp không được, đang chuyển qua đường dự phòng…");
+ },7000);
+}
+function onlineActivateRelay(peer,why){
+ if(!ONLINE.mode||peer.connected&&peer.transport==="relay")return;
+ clearTimeout(peer.fallbackTimer);
+ if(!ONLINE.ws||ONLINE.ws.readyState!==1){
+  peer.connected=false;peer.transport=null;
+  onlineSetConn("✕ Chưa nối được — bấm để thử lại","err");
+  onlineSetStatus((why||"Không nối trực tiếp được.")+
+   " Máy chủ phòng cũng chưa nối được, hãy kiểm tra mạng rồi bấm Thử lại.",true);
+  ONLINE.lastAction=onlineIsHost()?function(){onlineHostOffer(peer.session,true)}:
+   function(){onlineRequestOffer()};
+  if(onlineIsHost())onlineBroadcastLobby();else onlineRenderLobby();
+  return;
+ }
+ peer.relaySticky=true;peer.transport="relay";peer.connected=true;
+ peer.state="đã nối dự phòng";
+ onlineSetStatus(why||"Đang chuyển qua đường dự phòng…");
+ onlineConnSummary();
+ clearTimeout(ONLINE.joinTimer);
+ if(onlineIsHost()){
+  onlineBroadcastLobby();
+  onlineMaybeRestoreSeat(peer.session);
+  onlineSetStatus("Đã nối với "+peer.name+" qua đường dự phòng. "+
+   "Mạng của một trong hai máy chặn kết nối trực tiếp, ván vẫn chơi bình thường.");
+ }else{
+  onlineSendHello();
+  onlineSetStatus("Đã nối với chủ phòng qua đường dự phòng. Chờ chủ phòng bắt đầu ván.");
+ }
+ onlineRenderLobby();
+}
+function onlineOnRelay(from,data){
+ var peer=onlinePeer(from);
+ if(onlineIsGuest()&&from!==ONLINE.hostSession){
+  ONLINE.hostSession=from;peer.host=true;
+ }
+ if(!peer.connected||peer.transport!=="relay"){
+  /* Đầu bên kia đã chuyển dự phòng trước: nhận kênh này luôn */
+  clearTimeout(peer.fallbackTimer);
+  peer.relaySticky=true;peer.transport="relay";peer.connected=true;
+  peer.state="đã nối dự phòng";
+  clearTimeout(ONLINE.joinTimer);
+  onlineConnSummary();
+  if(onlineIsHost()){
+   onlineBroadcastLobby();
+   onlineMaybeRestoreSeat(peer.session);
+  }else{
+   onlineSendHello();
+   onlineSetStatus("Đã nối với chủ phòng qua đường dự phòng. Chờ chủ phòng bắt đầu ván.");
+  }
+  onlineRenderLobby();
+ }
+ onlineDeliver(peer,data);
+}
+function onlineDeliver(peer,msg){
+ if(!msg||typeof msg!=="object")return;
+ if(typeof msg._seq==="number"){
+  if(msg._epoch&&peer.inEpoch!==msg._epoch){peer.inEpoch=msg._epoch;peer.inSeq=0}
+  if(msg._seq<=peer.inSeq)return; /* chống trùng khi chuyển kênh/chuyển host */
+  peer.inSeq=msg._seq;
+ }
+ if(onlineIsHost())onlineHostOnMessage(peer.session,msg);
+ else onlineGuestOnMessage(msg);
+}
+function onlineFlushQueues(){
+ ONLINE.peerOrder.forEach(function(session){
+  var peer=ONLINE.peers[session];
+  if(!peer||!peer.queue.length)return;
+  if(peer.transport==="relay"&&ONLINE.ws&&ONLINE.ws.readyState===1){
+   var q=peer.queue;peer.queue=[];
+   q.forEach(function(obj){
+    ONLINE.ws.send(JSON.stringify({t:"relay",to:session,data:obj}));
+   });
+  }
+ });
+}
 function onlineSendHello(){
- var peer=ONLINE.peers[ONLINE.hostSession];
- if(peer&&peer.dc&&peer.dc.readyState==="open")
-  peer.dc.send(JSON.stringify({t:"hello",name:onlineMyName(),token:onlineMyToken(),
-   ready:ONLINE.ready}));
+ if(ONLINE.hostSession)
+  onlineSendToSession(ONLINE.hostSession,{t:"hello",name:onlineMyName(),
+   token:onlineMyToken(),ready:ONLINE.ready});
 }
 function onlineSendToSession(session,obj){
  var peer=ONLINE.peers[session];
- if(peer&&peer.dc&&peer.dc.readyState==="open"){
-  try{peer.dc.send(JSON.stringify(obj));return true}catch(e){}
+ if(!peer||!peer.connected)return false;
+ var out=Object.assign({},obj,{_seq:++peer.outSeq,_epoch:onlineSession()});
+ if(peer.transport==="relay"){
+  if(ONLINE.ws&&ONLINE.ws.readyState===1){
+   try{ONLINE.ws.send(JSON.stringify({t:"relay",to:session,data:out}));return true}
+   catch(e){}
+  }
+  if(peer.queue.length<100)peer.queue.push(out);
+  return true; /* xếp hàng chờ máy chủ phòng nối lại */
+ }
+ if(peer.dc&&peer.dc.readyState==="open"){
+  try{peer.dc.send(JSON.stringify(out));return true}catch(e){}
  }
  return false;
 }
@@ -3991,14 +4229,13 @@ function onlineBroadcast(obj,exceptSession){
  });
 }
 function onlineSendIntent(intent){
- var peer=ONLINE.peers[ONLINE.hostSession];
- if(!peer||!peer.dc||peer.dc.readyState!=="open"){
+ if(!ONLINE.hostSession||!onlineSendToSession(ONLINE.hostSession,
+    {t:"intent",intent:intent})){
   toast("Chưa nối được với chủ phòng, chưa gửi được yêu cầu. Hãy chờ nối lại.",3000);
   onlineSetConn("✕ Chưa nối với chủ phòng — bấm để thử lại","err");
   ONLINE.lastAction=function(){onlineRequestOffer()};
   return false;
  }
- peer.dc.send(JSON.stringify({t:"intent",intent:intent}));
  return true;
 }
 
@@ -4051,14 +4288,14 @@ function onlineJoinRoom(){
  try{localStorage.setItem("cotyphu-online-room",code)}catch(e){}
  onlineRenderLobby();
  onlineConnectSignaling(false).then(function(){
-  onlineSetStatus("Đã vào phòng "+code+", đang nối trực tiếp với chủ phòng…");
+  onlineSetStatus("Đã vào phòng "+code+", đang thử kết nối trực tiếp với chủ phòng…");
   clearTimeout(ONLINE.joinTimer);
   ONLINE.joinTimer=setTimeout(function(){
    var peer=ONLINE.peers[ONLINE.hostSession];
-   if(ONLINE.mode==="guest"&&(!peer||!peer.dc||peer.dc.readyState!=="open")){
-    onlineSetStatus("Chưa nối trực tiếp được với chủ phòng sau 15 giây. "+
-     "Mạng có thể chặn kết nối trực tiếp (NAT/firewall); bấm Thử lại hoặc đổi mạng.",true);
-    onlineSetConn("✕ Chưa nối trực tiếp được — bấm để thử lại","err");
+   if(ONLINE.mode==="guest"&&(!peer||!peer.connected)){
+    onlineSetStatus("Chưa nối được với chủ phòng sau 15 giây, kể cả đường dự phòng. "+
+     "Hãy kiểm tra mạng rồi bấm Thử lại.",true);
+    onlineSetConn("✕ Chưa nối được — bấm để thử lại","err");
     ONLINE.lastAction=function(){onlineRequestOffer()};
    }
   },15000);
@@ -4076,7 +4313,8 @@ function onlineLeave(notify){
  if(ONLINE.pendingChoice){clearTimeout(ONLINE.pendingChoice.timer);ONLINE.pendingChoice=null}
  ONLINE.peerOrder.forEach(function(session){
   var p=ONLINE.peers[session];
-  if(p){if(p.dc)try{p.dc.close()}catch(e){} if(p.pc)try{p.pc.close()}catch(e){}}
+  if(p){clearTimeout(p.fallbackTimer);
+   if(p.dc)try{p.dc.close()}catch(e){} if(p.pc)try{p.pc.close()}catch(e){}}
  });
  if(ONLINE.ws)try{ONLINE.ws.close()}catch(e){}
  ONLINE.mode=null;ONLINE.room="";ONLINE.ws=null;ONLINE.wsReady=false;
@@ -4145,11 +4383,18 @@ function onlineToggleChat(force){
 }
 
 /* ---------- Đồng bộ trạng thái (chủ phòng -> khách) ---------- */
+function onlineHostBackup(){
+ return {chanceDeck:(G.chanceDeck||[]).slice(),chestDeck:(G.chestDeck||[]).slice(),
+  seatBySession:Object.assign({},ONLINE.seatBySession),
+  lobby:ONLINE.lobby?JSON.parse(JSON.stringify(ONLINE.lobby)):null,
+  started:ONLINE.started};
+}
 function onlineBroadcastSnapshot(immediate){
  if(!onlineIsHost()||!G)return;
  function send(){
   ONLINE.snapTimer=null;
-  onlineBroadcast({t:"snapshot",snap:onlineSerializeState(G,ONLINE.lastDice)});
+  onlineBroadcast({t:"snapshot",snap:onlineSerializeState(G,ONLINE.lastDice),
+   backup:onlineHostBackup()});
  }
  if(immediate){clearTimeout(ONLINE.snapTimer);send();return}
  if(!ONLINE.snapTimer)ONLINE.snapTimer=setTimeout(send,120);
@@ -4276,7 +4521,7 @@ function onlineStartGame(){
  var snap=onlineSerializeState(G,ONLINE.lastDice);
  Object.keys(ONLINE.seatBySession).forEach(function(session){
   onlineSendToSession(session,{t:"game-start",yourSeat:ONLINE.seatBySession[session],
-   room:ONLINE.room,snap:snap});
+   room:ONLINE.room,snap:snap,backup:onlineHostBackup()});
  });
  onlineBroadcastLobby();updateHUD();onlineBroadcastSnapshot(true);
  setCamMode("follow",true,function(){G.busy=false;updateHUD();
@@ -4374,14 +4619,17 @@ function onlineGuestOnMessage(msg){
   onlineRenderLobby();return;
  }
  if(msg.t==="game-start"){
-  $("log").innerHTML="";$("chatMsgs").innerHTML="";
+  if(msg.backup)ONLINE.backup=msg.backup;
+  if(!(ONLINE.started&&ONLINE.seat===msg.yourSeat)){
+   $("log").innerHTML="";$("chatMsgs").innerHTML="";
+  }
   onlineGuestInitGame(msg.snap,msg.yourSeat);
   log("Ván online bắt đầu. Bạn là ghế "+(msg.yourSeat+1)+".");
   toast("Ván online bắt đầu!",2400);
   onlineSetStatus("Ván đã bắt đầu.");
   return;
  }
- if(msg.t==="snapshot"){onlineQueueSnapshot(msg.snap);return}
+ if(msg.t==="snapshot"){if(msg.backup)ONLINE.backup=msg.backup;onlineQueueSnapshot(msg.snap);return}
  if(msg.t==="log"){log(msg.msg);return}
  if(msg.t==="toast"){toast(msg.msg,msg.ms);return}
  if(msg.t==="chat"){onlineChatRender(msg.name,msg.text,msg.system);return}
@@ -4465,7 +4713,7 @@ function onlineGuestOnMessage(msg){
   return;
  }
  if(msg.t==="game-end"){toast("🏆 "+msg.winnerName+" thắng ván này!",3600);return}
- if(msg.t==="host-left"){onlineHostLeft();return}
+ if(msg.t==="host-left"){onlineSetStatus("Chủ phòng đã rời đi, đang chuyển quyền chủ phòng…");return}
 }
 
 /* ---------- Chủ phòng xử lý yêu cầu của khách ---------- */
@@ -4481,7 +4729,7 @@ function onlineMaybeRestoreSeat(session){
   onlineBroadcast({t:"chat",name:"",text:p.name+" đã nối lại ván.",system:true});
  }
  onlineSendToSession(session,{t:"game-start",yourSeat:seat,room:ONLINE.room,
-  snap:onlineSerializeState(G,ONLINE.lastDice)});
+  snap:onlineSerializeState(G,ONLINE.lastDice),backup:onlineHostBackup()});
  updateHUD();onlineBroadcastSnapshot(true);
 }
 function onlineGuestDisconnected(session){
