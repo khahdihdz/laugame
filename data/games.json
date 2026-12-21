@@ -103,7 +103,7 @@
     ],
     "featured": true,
     "status": "published",
-    "shareImage": "/images/games/co-ty-phu-3d/thumbnail.svg",
+    "shareImage": "/thumbnail/co-ty-phu-3d.png",
     "shareDescription": "Chơi Cờ Tỷ Phú 3D trên trình duyệt: bàn 40 ô địa danh Việt Nam, quân và nhà 3D, camera theo sau quân, online bằng mã phòng với đường dự phòng và tự chuyển chủ phòng. Miễn phí, không quảng cáo, không cần cài đặt trên Lẩu Game."
   },
   {
@@ -133,7 +133,7 @@
     ],
     "icon": "/images/games/nhay-qua-may/icon.svg",
     "banner": "/images/games/nhay-qua-may/thumbnail.svg",
-    "shareImage": "/images/games/nhay-qua-may/thumbnail.svg",
+    "shareImage": "/thumbnail/nhay-qua-may.png",
     "shareDescription": "Chơi Nhảy Qua Mây trên trình duyệt: chạm/giữ để mèo con nhảy qua mây hoàng hôn, ăn sao +25, tốc độ tăng tới trần 2,0× hiện trên HUD, kỷ lục lưu trên máy. Miễn phí, không quảng cáo, không cần cài đặt trên Lẩu Game.",
     "screenshots": [
       "/images/games/nhay-qua-may/shot-1.svg",

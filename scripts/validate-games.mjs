@@ -28,6 +28,14 @@ function checkLocalImage(slug, field, path) {
     fail(slug, `${field} phải là đường dẫn local bắt đầu bằng "/" (đang là: ${path})`);
     return;
   }
+  // shareImage có thể là PNG sinh động qua route /thumbnail/<slug>.png
+  // (app/thumbnail/[slug]/route.tsx) thay vì file tĩnh trong public/.
+  if (field === "shareImage" && path === `/thumbnail/${slug}.png`) {
+    if (!existsSync(join(root, "app", "thumbnail", "[slug]", "route.tsx"))) {
+      fail(slug, `${field} trỏ route thumbnail động nhưng thiếu app/thumbnail/[slug]/route.tsx`);
+    }
+    return;
+  }
   if (!existsSync(join(root, "public", path))) {
     fail(slug, `${field} không tồn tại trong public/: ${path}`);
   }
