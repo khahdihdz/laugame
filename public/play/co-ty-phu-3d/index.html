@@ -201,6 +201,10 @@ body:fullscreen,body:-webkit-full-screen{background:#0b2233}
 #topbar{top:calc(10px + env(safe-area-inset-top,0px));right:calc(10px + env(safe-area-inset-right,0px))}
 #cambar{top:calc(10px + env(safe-area-inset-top,0px))}
 #setupFsBtn{width:100%;min-height:44px;margin-top:7px}
+#setupQualityRow{display:flex;gap:8px;align-items:center;margin-top:9px}
+#setupQualityRow label{flex:0 0 auto;font-weight:800;font-size:.86rem}
+#setupQuality{flex:1 1 auto;min-width:0}
+#qualityNote{margin:6px 2px 0;font-size:.76rem;line-height:1.45;color:#b9cfdd}
 @media (max-width:700px){
  #topbar:not(.open) button#fsBtn{display:block}
  #players{top:calc(6px + env(safe-area-inset-top,0px));left:calc(6px + env(safe-area-inset-left,0px))}
@@ -218,7 +222,7 @@ body:fullscreen,body:-webkit-full-screen{background:#0b2233}
   <button id="fsBtn" aria-pressed="false" title="Bật/tắt hiển thị toàn màn hình, ẩn thanh địa chỉ trình duyệt">⛶ Toàn màn hình</button>
   <button id="shadowBtn" class="on" title="Bật/tắt đổ bóng 3D">Bóng: Bật</button>
   <button id="fxBtn" class="on" title="Bật/tắt chuyển động cảnh: xe, thuyền, cờ, nước, đèn giao thông">Hiệu ứng: Bật</button>
-  <button id="qualityBtn" title="Chất lượng hình ảnh: giới hạn tỉ lệ điểm ảnh để máy yếu vẫn mượt">Chất lượng: Vừa · 1,25×</button>
+  <button id="qualityBtn" title="Chất lượng hình ảnh. Nhẹ 1×: mượt nhất, ít tốn pin. Vừa 1,25×: cân bằng. HD 2×: nét nhất, bóng mềm 2048, tốn pin và nóng máy hơn; máy yếu game tự hạ độ phân giải.">Chất lượng: HD · 2×</button>
   <button id="tileNameBtn" class="on" aria-pressed="true" title="Bật/tắt tên in trực tiếp trên mặt ô và mặt đứng của ô đất">Tên ô: Bật</button>
   <button id="soundBtn" title="Hiệu ứng âm thanh, chỉ phát khi bạn bật">Âm thanh: Tắt</button>
   <button id="musicBtn" title="Nhạc nền, chỉ phát khi bạn bật">Nhạc: Tắt</button>
@@ -268,6 +272,15 @@ body:fullscreen,body:-webkit-full-screen{background:#0b2233}
   <div id="playerRows"></div>
   <button id="startBtn" class="primary">▶ Bắt đầu chơi</button>
   <button id="setupFsBtn" aria-pressed="false" title="Bật/tắt hiển thị toàn màn hình, ẩn thanh địa chỉ trình duyệt">⛶ Toàn màn hình</button>
+  <div id="setupQualityRow">
+    <label for="setupQuality">Đồ họa</label>
+    <select id="setupQuality" aria-label="Chất lượng đồ họa">
+      <option value="light">Nhẹ · 1× — mượt, ít tốn pin</option>
+      <option value="medium">Vừa · 1,25× — cân bằng</option>
+      <option value="hd" selected>HD · 2× — nét nhất, tốn pin hơn</option>
+    </select>
+  </div>
+  <p id="qualityNote">HD kết xuất tới 2× độ phân giải màn hình (có trần tổng điểm ảnh), chữ trên ô 1024px, bóng mềm 2048. Mức HD tốn pin và nóng máy hơn; nếu khung hình tụt kéo dài, game tự hạ độ phân giải theo bậc và báo cho bạn, không tự nâng vượt mức bạn chọn.</p>
   <p class="hint">Chọn “Người” để chơi hotseat nhiều người trên cùng máy, hoặc để máy làm “Bot”. Qua ô Bắt Đầu nhận lương 200. Camera mặc định chạy theo sau quân (Theo quân 3D) để đọc rõ tên ô phía trước; bấm Toàn bàn để xem tổng thể, Tự do để kéo xoay/zoom (giới hạn 6–30). Chạm vào ô đất để xem giá và tiền thuê. Bấm Bắt đầu chơi, màn chơi tự chuyển toàn màn hình; nút Toàn màn hình để bật/tắt thủ công.</p>
   <div id="onlineSection">
     <h2>🌐 Chơi <span>online</span> với bạn bè</h2>
@@ -473,7 +486,83 @@ var cam={theta:0.16,phi:0.72,r:17,tx:0,tz:0.4,mode:"follow",shift:0,shiftGoal:0}
 var camGoal=null,camTrans=null,popAnims=[],arrowMesh=null,ringMesh=null;
 var hoppingCount=0,sideViewIdx=-1,lastZoomLabel="",effectsOn=true;
 var vehicles=[],flags=[],ownerFlags=[],spinners=[],blinkers=[],trafficLights=[],boats=[],birds=[],treeCrowns=[],fountainJets=[],ripples=[],mists=[];
-var riverTex=null,qualityCap=1.25;
+var riverTex=null;
+/* ===== Chất lượng đồ họa HD =====
+   Nhẹ 1x / Vừa 1,25x / HD 2x, mỗi mức có trần tổng điểm ảnh để màn hình lớn
+   không kết xuất quá tải. autoScale là bậc tự hạ khi khung hình tụt kéo dài;
+   chỉ hạ, không tự nâng vượt mức người chơi đã chọn. */
+var QUALITY_LEVELS=[
+ {id:"light",name:"Nhẹ",cap:1,maxPixels:1700000,shadow:1024,soft:false,
+  desc:"Nhẹ 1×: mượt nhất, ít tốn pin, bóng 1024."},
+ {id:"medium",name:"Vừa",cap:1.25,maxPixels:2800000,shadow:1536,soft:true,
+  desc:"Vừa 1,25×: cân bằng độ nét và hiệu năng, bóng mềm 1536."},
+ {id:"hd",name:"HD",cap:2,maxPixels:4300000,shadow:2048,soft:true,
+  desc:"HD 2×: nét nhất, chữ trên ô 1024px, bóng mềm 2048. Tốn pin và nóng máy hơn; máy yếu game tự hạ độ phân giải."}
+];
+var qualityIdx=2,qualityCap=2,autoScale=1,autoStep=0;
+var AUTO_SCALES=[1,0.85,0.72,0.6];
+var fpsAcc=0,fpsFrames=0,fpsWindowStart=0,autoCooldownUntil=0;
+function qualityLevel(){return QUALITY_LEVELS[qualityIdx]}
+function effectivePixelRatio(){
+ var q=qualityLevel(),w=Math.max(1,innerWidth),h=Math.max(1,innerHeight);
+ var byBudget=Math.sqrt(q.maxPixels/(w*h));
+ var pr=Math.min(window.devicePixelRatio||1,q.cap,byBudget)*autoScale;
+ return Math.max(0.55,Math.round(pr*100)/100);
+}
+function applyQuality(announce){
+ var q=qualityLevel();qualityCap=q.cap;
+ if(typeof renderer!=="undefined"&&renderer){
+  renderer.setPixelRatio(effectivePixelRatio());
+  renderer.setSize(innerWidth,innerHeight);
+  var wantType=q.soft?THREE.PCFSoftShadowMap:THREE.PCFShadowMap;
+  if(renderer.shadowMap.type!==wantType){
+   renderer.shadowMap.type=wantType;
+   if(typeof scene!=="undefined"&&scene)scene.traverse(function(o){
+    if(o.isMesh){var ms=Array.isArray(o.material)?o.material:[o.material];
+     ms.forEach(function(m){if(m)m.needsUpdate=true})}
+   });
+  }
+  if(typeof scene!=="undefined"&&scene&&scene.userData.sun){
+   var sun=scene.userData.sun;
+   if(sun.shadow.mapSize.x!==q.shadow){
+    sun.shadow.mapSize.set(q.shadow,q.shadow);
+    if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}
+   }
+   sun.shadow.radius=q.id==="hd"?4:5;
+   sun.shadow.bias=q.id==="hd"?-0.00025:-0.0004;
+   sun.shadow.normalBias=q.id==="hd"?0.02:0.01;
+  }
+  renderer.toneMappingExposure=q.id==="hd"?1.12:(q.id==="medium"?1.08:1.04);
+ }
+ var label="Chất lượng: "+q.name+" · "+String(q.cap).replace(".",",")+"×"+
+  (autoStep>0?" (tự hạ "+Math.round(autoScale*100)+"%)":"");
+ var qb=$("qualityBtn");if(qb)qb.textContent=label;
+ var sq=$("setupQuality");if(sq&&sq.value!==q.id)sq.value=q.id;
+ if(announce&&typeof toast==="function")toast(q.desc,3400);
+}
+function setQualityById(id,announce){
+ var i=QUALITY_LEVELS.findIndex(function(l){return l.id===id});
+ if(i<0)return;
+ qualityIdx=i;autoStep=0;autoScale=1;fpsAcc=0;fpsFrames=0;fpsWindowStart=0;
+ applyQuality(announce);
+}
+/* Tự hạ bậc khi khung hình trung bình thấp kéo dài; đo theo cửa sổ 2,5 giây,
+   bỏ qua khung đầu sau khi ẩn tab (rawDt lớn) và chờ nguội giữa các bậc. */
+function autoQualityTick(rawDt,nowMs){
+ if(autoStep>=AUTO_SCALES.length-1)return;
+ if(rawDt<=0||rawDt>1){fpsAcc=0;fpsFrames=0;fpsWindowStart=nowMs;return}
+ if(!fpsWindowStart)fpsWindowStart=nowMs;
+ fpsAcc+=Math.min(rawDt,0.25);fpsFrames++;
+ if(nowMs-fpsWindowStart<2500)return;
+ var avgFps=fpsFrames/Math.max(0.001,fpsAcc);
+ fpsAcc=0;fpsFrames=0;fpsWindowStart=nowMs;
+ if(avgFps>=27||nowMs<autoCooldownUntil)return;
+ autoStep++;autoScale=AUTO_SCALES[autoStep];
+ autoCooldownUntil=nowMs+6000;
+ applyQuality(false);
+ if(typeof toast==="function")
+  toast("Máy đang tải nặng, game tự hạ độ phân giải xuống "+Math.round(autoScale*100)+"% để giữ mượt. Bạn vẫn đổi tay được ở nút Chất lượng.",3600);
+}
 var tileAngleGoals=[]; /* tên ô tự xoay: theo hướng đi ở Theo quân, xuôi chiều ở Toàn bàn */
 var BOARD_TOP=0.42;
 function tileXZ(i){
@@ -545,7 +634,7 @@ function balancedLines(ctx,name,maxW){
 }
 /* Mặt ô nền (không chữ): chữ nằm ở lớp riêng phía trên, không chịu bóng/sương */
 function tileTexture(t,i){
- return canvasTex(384,384,function(ctx,w,h){
+ return canvasTex(768,768,function(ctx,w,h){
   ctx.scale(w/1024,h/1024);w=1024;h=1024;
   var corner=(i%10===0),accent=tileAccent(t);
   var bg=ctx.createLinearGradient(0,0,0,h);
@@ -579,9 +668,9 @@ function tileSubText(t){
  return t.sub||(t.type==="chance"||t.type==="chest"?"Rút thẻ":(t.type==="rail"?"Nhà ga":(t.type==="util"?"Tiện ích":"")));
 }
 /* Lớp chữ trên mặt ô: biển kem sáng chiếm gần trọn ô, tên lớn ở giữa,
-   giá ngay dưới tên. Vẽ ở 768px và dùng vật liệu không chịu sáng/bóng/sương. */
+   giá ngay dưới tên. Vẽ ở 1024px (HD) và dùng vật liệu không chịu sáng/bóng/sương. */
 function tileNameTexture(t){
- return canvasTex(768,768,function(ctx,w,h){
+ return canvasTex(1024,1024,function(ctx,w,h){
   ctx.scale(w/1024,h/1024);w=1024;h=1024;
   var accent=tileAccent(t);
   ctx.clearRect(0,0,w,h);
@@ -629,7 +718,7 @@ function tileNameTexture(t){
 }
 /* Biển tên mặt đứng: cùng tên + giá, một dòng lớn đọc được ở góc camera thấp */
 function tileSideTexture(t){
- return canvasTex(768,224,function(ctx,w,h){
+ return canvasTex(1024,300,function(ctx,w,h){
   ctx.scale(w/1024,h/300);w=1024;h=300;
   var accent=tileAccent(t);
   ctx.fillStyle="#fff9ea";ctx.fillRect(0,0,w,h);
@@ -659,7 +748,8 @@ function tileSideTexture(t){
  });
 }
 function bandTexture(t){
- return canvasTex(512,96,function(ctx,w,h){
+ return canvasTex(1024,192,function(ctx,w,h){
+  ctx.scale(w/512,h/96);w=512;h=96;
   var g=ctx.createLinearGradient(0,0,0,h);
   g.addColorStop(0,tileAccent(t));g.addColorStop(0.45,"#ffffff");g.addColorStop(0.52,tileAccent(t));g.addColorStop(1,tileAccent(t));
   ctx.fillStyle=tileAccent(t);ctx.fillRect(0,0,w,h);
@@ -711,7 +801,8 @@ function centerTexture(){
  });
 }
 function buildingTexture(base){
- return canvasTex(128,256,function(ctx,w,h){
+ return canvasTex(256,512,function(ctx,w,h){
+  ctx.scale(w/128,h/256);w=128;h=256;
   ctx.fillStyle=base;ctx.fillRect(0,0,w,h);
   for(var y=14;y<h-20;y+=30)for(var x=12;x<w-16;x+=28){
     ctx.fillStyle=Math.random()<0.62?"#ffe9a3":"#9fc6dd";ctx.fillRect(x,y,16,19);
@@ -719,7 +810,8 @@ function buildingTexture(base){
  });
 }
 function houseFrontTexture(wall){
- return canvasTex(128,128,function(ctx,w,h){
+ return canvasTex(256,256,function(ctx,w,h){
+  ctx.scale(w/128,h/128);w=128;h=128;
   ctx.fillStyle=wall;ctx.fillRect(0,0,w,h);
   ctx.fillStyle="#5a3a22";ctx.fillRect(52,66,26,62);
   ctx.fillStyle="#ffd94d";ctx.beginPath();ctx.arc(72,98,3.4,0,7);ctx.fill();
@@ -730,7 +822,8 @@ function houseFrontTexture(wall){
  });
 }
 function hotelTexture(){
- return canvasTex(256,256,function(ctx,w,h){
+ return canvasTex(512,512,function(ctx,w,h){
+  ctx.scale(w/256,h/256);w=256;h=256;
   ctx.fillStyle="#f3e2c2";ctx.fillRect(0,0,w,h);
   for(var r=0;r<4;r++)for(var c=0;c<5;c++){
     ctx.fillStyle=(r+c)%2?"#ffe9a3":"#a8d4ec";
@@ -741,7 +834,8 @@ function hotelTexture(){
  });
 }
 function signTexture(){
- return canvasTex(512,96,function(ctx,w,h){
+ return canvasTex(1024,192,function(ctx,w,h){
+  ctx.scale(w/512,h/96);w=512;h=96;
   ctx.fillStyle="#c22f27";ctx.fillRect(0,0,w,h);
   ctx.strokeStyle="#ffd94d";ctx.lineWidth=6;ctx.strokeRect(5,5,w-10,h-10);
   ctx.fillStyle="#fff";ctx.font="900 54px 'Be Vietnam Pro',sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";
@@ -756,13 +850,13 @@ function mat(color,rough,metal){
 }
 function geoBox(w,h,d){var k="b"+w+","+h+","+d;if(!GEO_CACHE[k])GEO_CACHE[k]=new THREE.BoxGeometry(w,h,d);return GEO_CACHE[k]}
 function geoCyl(rt,rb,h,seg){var k="c"+rt+","+rb+","+h+","+seg;if(!GEO_CACHE[k])GEO_CACHE[k]=new THREE.CylinderGeometry(rt,rb,h,seg);return GEO_CACHE[k]}
-function geoSph(r){var k="s"+r;if(!GEO_CACHE[k])GEO_CACHE[k]=new THREE.SphereGeometry(r,14,10);return GEO_CACHE[k]}
+function geoSph(r){var k="s"+r;if(!GEO_CACHE[k])GEO_CACHE[k]=new THREE.SphereGeometry(r,22,16);return GEO_CACHE[k]}
 function box(w,h,d,color,x,y,z,rough){
  var m=new THREE.Mesh(geoBox(w,h,d),typeof color==="object"?color:mat(color,rough));
  m.position.set(x||0,y||0,z||0);m.castShadow=true;m.receiveShadow=true;return m;
 }
 function cyl(rt,rb,h,color,x,y,z,seg){
- var m=new THREE.Mesh(geoCyl(rt,rb,h,seg||14),typeof color==="object"?color:mat(color,0.55));
+ var m=new THREE.Mesh(geoCyl(rt,rb,h,seg?Math.max(seg,Math.round(seg*1.6)):22),typeof color==="object"?color:mat(color,0.55));
  m.position.set(x||0,y||0,z||0);m.castShadow=true;m.receiveShadow=true;return m;
 }
 function sph(r,color,x,y,z,sx,sy,sz){
@@ -782,7 +876,7 @@ var HOUSE_WALLS=["#fdf3d8","#ffe3ec","#e2f2e4","#e0ecff"];
 var HOUSE_ROOFS=[0xc0392b,0x8a5a3b,0x2e6da4,0x1d9e4b];
 function buildHouseMesh(variant){
  var g=new THREE.Group();
- var front=new THREE.MeshStandardMaterial({map:houseFrontTexture(HOUSE_WALLS[variant%4]),roughness:0.8});
+ var front=new THREE.MeshStandardMaterial({map:houseFrontTexture(HOUSE_WALLS[variant%4]),roughness:0.62});
  var side=mat(new THREE.Color(HOUSE_WALLS[variant%4]).getHex(),0.8);
  var walls=new THREE.Mesh(new THREE.BoxGeometry(0.2,0.17,0.18),[side,side,side,side,front,side]);
  walls.position.y=0.085;walls.castShadow=true;walls.receiveShadow=true;g.add(walls);
@@ -795,7 +889,7 @@ function buildHouseMesh(variant){
 function buildHotelMesh(){
  var g=new THREE.Group();
  var tex=hotelTexture();
- var sideM=new THREE.MeshStandardMaterial({map:tex,roughness:0.7});
+ var sideM=new THREE.MeshStandardMaterial({map:tex,roughness:0.55});
  var topM=mat(0xc22f27,0.7);
  var body=new THREE.Mesh(new THREE.BoxGeometry(0.56,0.52,0.4),[sideM,sideM,topM,topM,sideM,sideM]);
  body.position.y=0.26;body.castShadow=true;body.receiveShadow=true;g.add(body);
@@ -844,7 +938,8 @@ function refreshTileBuildings(i,animate){
 }
 
 function symbolPlane(symbol,color,size){
- var tex=canvasTex(128,128,function(ctx,w,h){
+ var tex=canvasTex(256,256,function(ctx,w,h){
+   ctx.scale(w/128,h/128);w=128;h=128;
    ctx.clearRect(0,0,w,h);ctx.fillStyle=color;ctx.textAlign="center";ctx.textBaseline="middle";
    ctx.font="900 96px 'Be Vietnam Pro',sans-serif";ctx.fillText(symbol,w/2,h/2+4);
  });
@@ -974,7 +1069,8 @@ function towerTexture(){
  return TOWER_TEX;
 }
 function stripeTexture(color){
- if(!STRIPE_TEX[color])STRIPE_TEX[color]=canvasTex(128,64,function(ctx,w,h){
+ if(!STRIPE_TEX[color])STRIPE_TEX[color]=canvasTex(256,128,function(ctx,w,h){
+   ctx.scale(w/128,h/64);w=128;h=64;
    for(var x=0;x<8;x++){ctx.fillStyle=x%2?"#ffffff":color;ctx.fillRect(x*16,0,16,h)}
  });
  return STRIPE_TEX[color];
@@ -1184,7 +1280,8 @@ function placeTokens(instant){
  });
 }
 function dieTexture(v){
- return canvasTex(128,128,function(ctx,w,h){
+ return canvasTex(256,256,function(ctx,w,h){
+  ctx.scale(w/128,h/128);w=128;h=128;
   ctx.fillStyle="#ffffff";ctx.fillRect(0,0,w,h);
   ctx.strokeStyle="#c9d4dd";ctx.lineWidth=8;ctx.strokeRect(4,4,w-8,h-8);
   var P={1:[[64,64]],2:[[36,36],[92,92]],3:[[32,32],[64,64],[96,96]],
@@ -1198,7 +1295,7 @@ var DIE_FACE_ROT={1:[0,0,0],6:[Math.PI,0,0],2:[-Math.PI/2,0,0],5:[Math.PI/2,0,0]
 function buildDice(){
  var vals=[3,4,1,6,2,5];
  for(var d=0;d<2;d++){
-   var mats=vals.map(function(v){return new THREE.MeshStandardMaterial({map:dieTexture(v),roughness:0.35})});
+   var mats=vals.map(function(v){return new THREE.MeshPhysicalMaterial({map:dieTexture(v),roughness:0.22,clearcoat:0.65,clearcoatRoughness:0.25})});
    var m=new THREE.Mesh(new THREE.BoxGeometry(0.62,0.62,0.62),mats);
    m.castShadow=true;m.receiveShadow=true;
    m.position.set(d===0?-0.55:0.55,DICE_Y,1.65);
@@ -1295,10 +1392,10 @@ function shrinkDice(){
 function buildCenterPark(){
  var fx=-2.55,fz=2.0;
  var basin=cyl(0.82,0.9,0.22,0xa9b4ae,fx,0.37,fz,28);scene.add(basin);
- var rimT=new THREE.Mesh(new THREE.TorusGeometry(0.82,0.05,10,36),mat(0xcfc4a8,0.55));
+ var rimT=new THREE.Mesh(new THREE.TorusGeometry(0.82,0.05,14,52),mat(0xcfc4a8,0.55));
  rimT.rotation.x=Math.PI/2;rimT.position.set(fx,0.5,fz);rimT.castShadow=true;scene.add(rimT);
- var water=new THREE.Mesh(new THREE.CircleGeometry(0.76,28),
-   new THREE.MeshStandardMaterial({color:0x4db8e8,roughness:0.15,metalness:0.1,transparent:true,opacity:0.92}));
+ var water=new THREE.Mesh(new THREE.CircleGeometry(0.76,44),
+   new THREE.MeshPhysicalMaterial({color:0x4db8e8,roughness:0.08,metalness:0.05,clearcoat:0.8,clearcoatRoughness:0.15,transparent:true,opacity:0.92}));
  water.rotation.x=-Math.PI/2;water.position.set(fx,0.492,fz);water.receiveShadow=true;scene.add(water);
  scene.add(cyl(0.09,0.14,0.34,0xa9b4ae,fx,0.55,fz,14));
  scene.add(cyl(0.3,0.2,0.09,0xcfc4a8,fx,0.74,fz,20));
@@ -1317,7 +1414,7 @@ function buildCenterPark(){
    fountainJets.push({obj:drop,phase:j*0.8+1.5,baseY:0.52});
  }
  for(var rp=0;rp<3;rp++){
-   var ring=new THREE.Mesh(new THREE.TorusGeometry(0.3,0.012,8,36),
+   var ring=new THREE.Mesh(new THREE.TorusGeometry(0.3,0.012,10,48),
      new THREE.MeshBasicMaterial({color:0xe8fbff,transparent:true,opacity:0.7}));
    ring.rotation.x=Math.PI/2;ring.position.set(fx,0.505,fz);scene.add(ring);
    ripples.push({obj:ring,phase:rp/3});
@@ -1354,21 +1451,21 @@ function buildCenterPark(){
    if(Math.abs(Math.sin(fpa))>0.92)continue;
    scene.add(box(0.045,0.3,0.045,0x5d7a52,fx+Math.cos(fpa)*1.05,0.41,fz+Math.sin(fpa)*1.05));
  }
- var hedge=new THREE.Mesh(new THREE.TorusGeometry(1.05,0.045,8,40),mat(0x2e7d46,0.9));
+ var hedge=new THREE.Mesh(new THREE.TorusGeometry(1.05,0.045,12,56),mat(0x2e7d46,0.9));
  hedge.rotation.x=Math.PI/2;hedge.position.set(fx,0.55,fz);hedge.castShadow=true;scene.add(hedge);
 }
 function initScene(){
- renderer=new THREE.WebGLRenderer({antialias:true});
- renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,qualityCap));
+ renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:"high-performance"});
+ renderer.setPixelRatio(effectivePixelRatio());
  renderer.setSize(innerWidth,innerHeight);
  renderer.shadowMap.enabled=true;
- renderer.shadowMap.type=THREE.PCFShadowMap;
+ renderer.shadowMap.type=THREE.PCFSoftShadowMap;
  renderer.outputColorSpace=THREE.SRGBColorSpace;
  renderer.toneMapping=THREE.ACESFilmicToneMapping;
- renderer.toneMappingExposure=1.08;
+ renderer.toneMappingExposure=1.12;
  $("scene").appendChild(renderer.domElement);
  scene=new THREE.Scene();
- scene.background=canvasTex(16,512,function(ctx,w,h){
+ scene.background=canvasTex(64,1024,function(ctx,w,h){
    var g=ctx.createLinearGradient(0,0,0,h);
    g.addColorStop(0,"#4f9fd0");g.addColorStop(0.42,"#9fd3e8");
    g.addColorStop(0.72,"#ffe3b3");g.addColorStop(0.9,"#ffc98f");g.addColorStop(1,"#ffb27d");
@@ -1376,18 +1473,22 @@ function initScene(){
  });
  scene.fog=new THREE.Fog(0xe6ddc8,38,96);
  camera=new THREE.PerspectiveCamera(45,innerWidth/innerHeight,0.1,160);applyFov();
- var hemi=new THREE.HemisphereLight(0xfff0d6,0x557a52,0.95);scene.add(hemi);
- var sun=new THREE.DirectionalLight(0xffdfae,2.25);
+ var hemi=new THREE.HemisphereLight(0xfff0d6,0x557a52,0.9);scene.add(hemi);
+ var sun=new THREE.DirectionalLight(0xffdfae,2.35);
  sun.position.set(14,22,9);sun.castShadow=true;
- var shadowSize=innerWidth<760?1024:1536;sun.shadow.mapSize.set(shadowSize,shadowSize);
+ sun.shadow.mapSize.set(qualityLevel().shadow,qualityLevel().shadow);
  sun.shadow.camera.left=-14;sun.shadow.camera.right=14;
  sun.shadow.camera.top=14;sun.shadow.camera.bottom=-14;
- sun.shadow.camera.far=60;sun.shadow.bias=-0.0004;sun.shadow.radius=5;
+ sun.shadow.camera.near=4;sun.shadow.camera.far=60;
+ sun.shadow.bias=-0.00025;sun.shadow.normalBias=0.02;sun.shadow.radius=4;
  scene.add(sun);scene.userData.sun=sun;
- var fill=new THREE.DirectionalLight(0xbfe0ff,0.45);fill.position.set(-12,10,-8);scene.add(fill);
+ var fill=new THREE.DirectionalLight(0xbfe0ff,0.5);fill.position.set(-12,10,-8);scene.add(fill);
+ /* viền sáng ấm từ phía hoàng hôn, tạo chiều sâu khối mà không cháy sáng */
+ var rim=new THREE.DirectionalLight(0xffb27d,0.55);rim.position.set(-18,7,-14);scene.add(rim);
 
  /* mặt đất + đường quanh bàn */
- var grassTex=canvasTex(512,512,function(ctx,w,h){
+ var grassTex=canvasTex(1024,1024,function(ctx,w,h){
+   ctx.scale(w/512,h/512);w=512;h=512;
    ctx.fillStyle="#67a86b";ctx.fillRect(0,0,w,h);
    for(var k=0;k<260;k++){
      ctx.fillStyle=["#5d9c62","#74b478","#6cab70","#82bc7e"][k%4];
@@ -1398,10 +1499,11 @@ function initScene(){
    ctx.beginPath();ctx.moveTo(110,0);ctx.quadraticCurveTo(190,256,90,512);ctx.stroke();
  });
  grassTex.wrapS=grassTex.wrapT=THREE.RepeatWrapping;grassTex.repeat.set(7,7);
- var ground=new THREE.Mesh(new THREE.CircleGeometry(64,48),
+ var ground=new THREE.Mesh(new THREE.CircleGeometry(64,72),
    new THREE.MeshStandardMaterial({map:grassTex,roughness:1}));
  ground.rotation.x=-Math.PI/2;ground.position.y=-0.62;ground.receiveShadow=true;scene.add(ground);
- var pavingTex=canvasTex(512,512,function(ctx,w,h){
+ var pavingTex=canvasTex(1024,1024,function(ctx,w,h){
+   ctx.scale(w/512,h/512);w=512;h=512;
    ctx.fillStyle="#aeb8ad";ctx.fillRect(0,0,w,h);
    for(var yy=0;yy<8;yy++)for(var xx=0;xx<8;xx++){
      ctx.fillStyle=(xx+yy)%2?"#a3aea4":"#b7c0b2";ctx.fillRect(xx*64+2,yy*64+2,60,60);
@@ -1440,7 +1542,7 @@ function initScene(){
    trim.position.set(r[0],0.27,r[1]);trim.castShadow=true;scene.add(trim);
  });
  [[-5.86,-5.86],[5.86,-5.86],[-5.86,5.86],[5.86,5.86]].forEach(function(cn){
-   var orb=new THREE.Mesh(new THREE.SphereGeometry(0.14,18,14),goldMat);
+   var orb=new THREE.Mesh(new THREE.SphereGeometry(0.14,28,20),goldMat);
    orb.position.set(cn[0],0.36,cn[1]);orb.castShadow=true;scene.add(orb);
    scene.add(cyl(0.07,0.1,0.16,0x5d3f27,cn[0],0.24,cn[1],12));
  });
@@ -1450,7 +1552,8 @@ function initScene(){
  scene.userData.centerMat=center.material;
  function cardStack(x,z,rot,bg,label,symbol){
    var g=new THREE.Group();
-   var topTex=canvasTex(256,384,function(ctx,w,h){
+   var topTex=canvasTex(512,768,function(ctx,w,h){
+     ctx.scale(w/256,h/384);w=256;h=384;
      ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
      ctx.strokeStyle="#ffffff";ctx.lineWidth=10;ctx.strokeRect(14,14,w-28,h-28);
      ctx.fillStyle="#ffffff";ctx.textAlign="center";
@@ -1584,7 +1687,7 @@ function initScene(){
  arrowMesh=new THREE.Mesh(new THREE.ConeGeometry(0.16,0.4,18),
    new THREE.MeshStandardMaterial({color:0xffb03a,emissive:0xcc7700,emissiveIntensity:0.55,roughness:0.4}));
  arrowMesh.rotation.x=Math.PI;arrowMesh.castShadow=true;arrowMesh.visible=false;scene.add(arrowMesh);
- ringMesh=new THREE.Mesh(new THREE.TorusGeometry(0.52,0.035,10,40),
+ ringMesh=new THREE.Mesh(new THREE.TorusGeometry(0.52,0.035,14,56),
    new THREE.MeshBasicMaterial({color:0xffb03a}));
  ringMesh.rotation.x=Math.PI/2;ringMesh.visible=false;scene.add(ringMesh);
  buildDice();setDieFace(diceMeshes[0],5,0.4);setDieFace(diceMeshes[1],3,-0.3);
@@ -1593,6 +1696,7 @@ function initScene(){
  bindCameraControls();
  window.addEventListener("resize",function(){
    camera.aspect=innerWidth/innerHeight;applyFov();
+   renderer.setPixelRatio(effectivePixelRatio());
    renderer.setSize(innerWidth,innerHeight);
    if(cam.mode==="board")fitCamera(false);
    if(document.body.classList.contains("setup-open"))setupCamera(false);
@@ -1602,6 +1706,7 @@ function initScene(){
    requestAnimationFrame(loop);
    try{
      var nowMs=performance.now(),rawDt=(nowMs-lastT)/1000,dt=Math.min(rawDt,0.5),dtCam=Math.min(rawDt,2),now=nowMs/1000;lastT=nowMs;
+    autoQualityTick(rawDt,nowMs);
      if(effectsOn){
        clouds.forEach(function(cl,i){cl.position.x+=dt*(0.22+i*0.03);if(cl.position.x>44)cl.position.x=-44});
        vehicles.forEach(function(v){
@@ -1821,7 +1926,8 @@ function buildEnvironment(){
    vehicles.push({grp:veh,dist:i*8.7,speed:(i%2? -1:1)*(1.15+(i%3)*0.22),lane:i%2?6.32:6.98});
  }
  /* cờ Việt Nam ở bốn góc quảng trường */
- var flagTex=canvasTex(256,170,function(ctx,w,h){
+ var flagTex=canvasTex(512,340,function(ctx,w,h){
+   ctx.scale(w/256,h/170);w=256;h=170;
    ctx.fillStyle="#da251d";ctx.fillRect(0,0,w,h);
    ctx.fillStyle="#ffde00";ctx.textAlign="center";ctx.textBaseline="middle";
    ctx.font="900 104px 'Be Vietnam Pro',sans-serif";ctx.fillText("★",w/2,h/2+4);
@@ -1893,7 +1999,8 @@ function buildEnvironment(){
    scene.add(box(0.95,0.02,0.3,0xf7f9fa,-6.65,-0.325,cw*0.48));
  }
  function vnSign(text,bg,fg,wdt,hgt){
-   var tex=canvasTex(512,128,function(ctx,w,h){
+   var tex=canvasTex(1024,256,function(ctx,w,h){
+     ctx.scale(w/512,h/128);w=512;h=128;
      ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
      ctx.strokeStyle=fg;ctx.lineWidth=7;ctx.strokeRect(8,8,w-16,h-16);
      ctx.fillStyle=fg;ctx.textAlign="center";ctx.textBaseline="middle";
@@ -1994,7 +2101,8 @@ function buildEnvironment(){
    var g=new THREE.Group();
    var wdt=2.7,hgt=2.45+(idx%4)*0.34,dep=1.7;
    var wall=SHOP_WALLS[idx%SHOP_WALLS.length];
-   var frontTex=canvasTex(192,240,function(ctx,w,h){
+   var frontTex=canvasTex(384,480,function(ctx,w,h){
+     ctx.scale(w/192,h/240);w=192;h=240;
      ctx.fillStyle=wall;ctx.fillRect(0,0,w,h);
      ctx.fillStyle=["#c22f27","#1668b4","#1d8a4c","#a85b00"][idx%4];ctx.fillRect(8,9,w-16,40);
      ctx.fillStyle="#ffffff";ctx.textAlign="center";ctx.textBaseline="middle";
@@ -2072,7 +2180,8 @@ function buildEnvironment(){
    g.position.set(0,-0.56,15.3);g.rotation.y=Math.PI;noShadow(g);scene.add(g);
  })();
  /* ===== Lớp xa: sông vòng quanh phố, cầu cong, thuyền ===== */
- riverTex=canvasTex(256,256,function(ctx,w,h){
+ riverTex=canvasTex(512,512,function(ctx,w,h){
+   ctx.scale(w/256,h/256);w=256;h=256;
    ctx.fillStyle="#3f9fd8";ctx.fillRect(0,0,w,h);
    ctx.strokeStyle="rgba(255,255,255,.5)";ctx.lineWidth=5;
    for(var wy=18;wy<h;wy+=34){
@@ -2084,7 +2193,7 @@ function buildEnvironment(){
    for(var sp=0;sp<26;sp++)ctx.fillRect((sp*67)%w,(sp*41)%h,22,4);
  });
  riverTex.wrapS=riverTex.wrapT=THREE.RepeatWrapping;riverTex.repeat.set(10,10);
- var riverMat=new THREE.MeshStandardMaterial({map:riverTex,roughness:0.14,metalness:0.08,transparent:true,opacity:0.96});
+ var riverMat=new THREE.MeshPhysicalMaterial({map:riverTex,roughness:0.1,metalness:0.05,clearcoat:0.7,clearcoatRoughness:0.2,transparent:true,opacity:0.96});
  [[0,-18.6,48,5.4],[0,18.6,48,5.4],[-18.6,0,5.4,48],[18.6,0,5.4,48]].forEach(function(rw){
    var river=new THREE.Mesh(new THREE.PlaneGeometry(rw[2],rw[3]),riverMat);
    river.rotation.x=-Math.PI/2;river.position.set(rw[0],-0.57,rw[1]);
@@ -2125,10 +2234,10 @@ function buildEnvironment(){
    boats.push({grp:g,dist:bt[0],speed:bt[1],lane:18.6,phase:k*2.4});
  });
  /* mặt trời hoàng hôn + sương nhẹ + chim bay xa */
- var sunBall=new THREE.Mesh(new THREE.SphereGeometry(2.3,24,18),
+ var sunBall=new THREE.Mesh(new THREE.SphereGeometry(2.3,36,26),
    new THREE.MeshBasicMaterial({color:0xffd27a,fog:false}));
  sunBall.position.set(-36,15,-44);scene.add(sunBall);
- var sunGlow=new THREE.Mesh(new THREE.SphereGeometry(3.9,24,18),
+ var sunGlow=new THREE.Mesh(new THREE.SphereGeometry(3.9,36,26),
    new THREE.MeshBasicMaterial({color:0xffbe78,transparent:true,opacity:0.28,fog:false}));
  sunGlow.position.copy(sunBall.position);scene.add(sunGlow);
  for(var mi=0;mi<6;mi++){
@@ -4963,7 +5072,7 @@ function fsStandalone(){return (window.matchMedia&&(matchMedia("(display-mode: s
 function fsSupported(){var el=document.documentElement;return !!(el.requestFullscreen||el.webkitRequestFullscreen)&&(document.fullscreenEnabled!==false)}
 function fsHint(){if(fsHintShown)return;fsHintShown=true;toast("Trình duyệt này không hỗ trợ toàn màn hình cho trang game. Game vẫn phủ kín khung nhìn; trên iPhone, hãy thêm trang vào Màn hình chính để chơi toàn màn hình.",5200)}
 function updateFsButtons(){var on=!!fsElement();["fsBtn","setupFsBtn"].forEach(function(id){var b=$(id);if(!b)return;b.textContent=on?"⛶ Thoát toàn màn hình":"⛶ Toàn màn hình";b.setAttribute("aria-pressed",on?"true":"false");b.classList.toggle("on",on)})}
-function resizeGame(){if(typeof renderer==="undefined"||!renderer||typeof camera==="undefined"||!camera)return;var w=innerWidth,h=innerHeight;if(!w||!h)return;camera.aspect=w/h;if(typeof applyFov==="function")applyFov();renderer.setSize(w,h);if(typeof cam!=="undefined"&&cam&&cam.mode==="board"&&typeof fitCamera==="function")fitCamera(false);if(document.body.classList.contains("setup-open")&&typeof setupCamera==="function")setupCamera(false)}
+function resizeGame(){if(typeof renderer==="undefined"||!renderer||typeof camera==="undefined"||!camera)return;var w=innerWidth,h=innerHeight;if(!w||!h)return;camera.aspect=w/h;if(typeof applyFov==="function")applyFov();if(typeof effectivePixelRatio==="function")renderer.setPixelRatio(effectivePixelRatio());renderer.setSize(w,h);if(typeof cam!=="undefined"&&cam&&cam.mode==="board"&&typeof fitCamera==="function")fitCamera(false);if(document.body.classList.contains("setup-open")&&typeof setupCamera==="function")setupCamera(false)}
 function enterFullscreen(auto){
  if(fsElement()||fsStandalone())return;
  if(auto&&fsOptedOut)return;
@@ -5021,15 +5130,13 @@ function bindUI(){
    toast(effectsOn?"Đã bật hiệu ứng cảnh: xe, thuyền, cờ, nước phun, đèn giao thông.":"Đã tắt hiệu ứng cảnh, hình khối và tên ô vẫn giữ nguyên.",2200);
  };
  $("qualityBtn").onclick=function(){
-   var levels=[[1.25,"Vừa"],[1,"Nhẹ"],[1.5,"Cao"]];
-   var cur=levels.findIndex(function(l){return l[0]===qualityCap});
-   var next=levels[(cur+1)%levels.length];
-   qualityCap=next[0];
-   renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,qualityCap));
-   renderer.setSize(innerWidth,innerHeight);
-   this.textContent="Chất lượng: "+next[1]+" · "+String(qualityCap).replace(".",",")+"×";
-   toast("Chất lượng "+next[1]+": giới hạn tỉ lệ điểm ảnh "+String(qualityCap).replace(".",",")+"×. Máy yếu chọn Nhẹ để mượt hơn.",2400);
+   var order=["hd","light","medium"];
+   var next=order[(order.indexOf(qualityLevel().id)+1)%order.length];
+   setQualityById(next,true);
  };
+ var setupQualityEl=$("setupQuality");
+ if(setupQualityEl)setupQualityEl.onchange=function(){setQualityById(this.value,true)};
+ applyQuality(false);
  $("tileNameBtn").onclick=function(){
    setTileNames(!tileNamesOn);
    toast(tileNamesOn?"Đã bật tên in trực tiếp trên mặt ô và mặt đứng của ô đất.":

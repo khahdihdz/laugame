@@ -18,8 +18,8 @@
       "3d",
       "nhieu-nguoi-choi"
     ],
-    "shortDescription": "Cờ tỷ phú 3D tiếng Việt trên bàn 40 ô địa danh: quân và nhà 3D, tên + giá in rõ trên từng ô, camera chạy theo sau quân, chơi online bằng mã phòng — ngay trên trình duyệt, miễn phí.",
-    "description": "Cờ Tỷ Phú 3D đưa bạn lên bàn cờ 40 ô địa danh Việt Nam với đồ họa 3D sống động: 6 mẫu quân cờ (ô tô, xe máy, máy bay, chó, mũ, thuyền) nhảy từng ô theo xúc xắc 3D, nhà cấp 1–4 và khách sạn mọc trên ô đất, tên và giá in lớn ngay trên mặt ô để bạn đọc rõ ở mọi góc camera. Trước ván đấu bạn nhìn toàn bộ bàn cờ, bấm Bắt đầu là màn chơi chuyển toàn màn hình và camera hạ thấp chạy theo sau quân ở góc nhìn thứ ba, tự vòng qua góc bàn; xúc xắc tung ở vùng trống phía trước quân và hiện rõ tổng điểm trước khi quân di chuyển.\n\nBạn chơi 2–4 người đấu bot, nhiều người chung một máy, hoặc online bằng mã phòng 5 ký tự: kết nối ưu tiên trực tiếp P2P, mạng chặn thì game tự chuyển đường dự phòng qua máy chủ phòng, có chat trong phòng, bot lấp ghế trống và tự chuyển quyền chủ phòng khi chủ cũ rời đi để ván không bị hủy. Luật đầy đủ gồm mua đất, tiền thuê, xây nhà đều theo bộ màu, bán nhà, cầm cố và chuộc lại, thẻ Cơ Hội/Khí Vận, nhà tù, đấu giá, giao dịch giữa người chơi và phá sản. Bạn lưu ván bằng file tải về máy, chọn chất lượng Nhẹ/Vừa/Cao và tắt bóng/hiệu ứng nếu máy yếu. Game chạy thẳng trên trình duyệt điện thoại và máy tính, miễn phí, không quảng cáo, không mua trong ứng dụng và không cần cài đặt.",
+    "shortDescription": "Cờ tỷ phú 3D tiếng Việt trên bàn 40 ô địa danh: đồ họa HD 2×, quân và nhà 3D, tên + giá in rõ trên từng ô, camera chạy theo sau quân, chơi online bằng mã phòng — ngay trên trình duyệt, miễn phí.",
+    "description": "Cờ Tỷ Phú 3D đưa bạn lên bàn cờ 40 ô địa danh Việt Nam với đồ họa 3D sống động: 6 mẫu quân cờ (ô tô, xe máy, máy bay, chó, mũ, thuyền) nhảy từng ô theo xúc xắc 3D, nhà cấp 1–4 và khách sạn mọc trên ô đất, tên và giá in lớn ngay trên mặt ô để bạn đọc rõ ở mọi góc camera. Trước ván đấu bạn nhìn toàn bộ bàn cờ, bấm Bắt đầu là màn chơi chuyển toàn màn hình và camera hạ thấp chạy theo sau quân ở góc nhìn thứ ba, tự vòng qua góc bàn; xúc xắc tung ở vùng trống phía trước quân và hiện rõ tổng điểm trước khi quân di chuyển.\n\nBạn chơi 2–4 người đấu bot, nhiều người chung một máy, hoặc online bằng mã phòng 5 ký tự: kết nối ưu tiên trực tiếp P2P, mạng chặn thì game tự chuyển đường dự phòng qua máy chủ phòng, có chat trong phòng, bot lấp ghế trống và tự chuyển quyền chủ phòng khi chủ cũ rời đi để ván không bị hủy. Luật đầy đủ gồm mua đất, tiền thuê, xây nhà đều theo bộ màu, bán nhà, cầm cố và chuộc lại, thẻ Cơ Hội/Khí Vận, nhà tù, đấu giá, giao dịch giữa người chơi và phá sản. Bạn lưu ván bằng file tải về máy và chọn đồ họa Nhẹ 1×, Vừa 1,25× hoặc HD 2× (chữ trên ô 1024px, bóng mềm 2048; HD tốn pin và nóng máy hơn, máy yếu game tự hạ độ phân giải theo bậc), tắt bóng/hiệu ứng nếu cần. Game chạy thẳng trên trình duyệt điện thoại và máy tính, miễn phí, không quảng cáo, không mua trong ứng dụng và không cần cài đặt.",
     "features": [
       "Bàn cờ 40 ô địa danh Việt Nam, tên và giá in lớn ngay trên mặt từng ô",
       "6 mẫu quân cờ 3D, nhà cấp 1–4 và khách sạn 3D trên ô đất",
@@ -29,7 +29,7 @@
       "Chat trong phòng, bot lấp ghế trống, tự chuyển chủ phòng khi chủ cũ rời đi",
       "2–4 người đấu bot hoặc chơi chung một máy",
       "Đủ luật mua đất, tiền thuê, xây nhà, cầm cố, đấu giá, giao dịch và phá sản",
-      "Lưu ván bằng file; chất lượng Nhẹ/Vừa/Cao, tắt bóng/hiệu ứng cho máy yếu",
+      "Lưu ván bằng file; đồ họa Nhẹ 1×/Vừa 1,25×/HD 2×, tự hạ độ phân giải khi máy yếu, tắt bóng/hiệu ứng",
       "Miễn phí, không quảng cáo, không cần cài đặt — chơi ngay trên trình duyệt"
     ],
     "icon": "/images/games/co-ty-phu-3d/icon.svg",
@@ -39,11 +39,11 @@
       "/images/games/co-ty-phu-3d/shot-2.svg",
       "/images/games/co-ty-phu-3d/shot-3.svg"
     ],
-    "version": "1.3.0",
+    "version": "1.4.0",
     "versionCode": null,
     "packageName": "",
     "fileType": "Web",
-    "fileSizeBytes": 1418570,
+    "fileSizeBytes": 1424412,
     "minAndroid": "",
     "architectures": [],
     "languages": [
@@ -56,7 +56,7 @@
     "downloads": 0,
     "releasedAt": "2026-12-20",
     "updatedAt": "2026-12-21",
-    "sha256": "171585e8a9f8ab3bfb37ece43464ef02ab802f147aabb81eb04b0f1da1517277",
+    "sha256": "7224f7c489831fad49353891433467d8b97b8110653a39d22a2b357c0b0f41e0",
     "sourceUrl": "https://github.com/khahdihdz/laugame",
     "downloadLinks": [
       {
