@@ -334,7 +334,7 @@ export default async function GameDetailPage({
       {related.length > 0 && (
         <section className="mt-14">
           <h2 className="text-2xl font-extrabold">Game liên quan</h2>
-          <div className="mt-5 grid grid-cols-3 gap-3 sm:grid-cols-4 sm:gap-4 lg:grid-cols-6">
+          <div className="mt-5 grid grid-cols-5 gap-2 sm:gap-4">
             {related.map((g) => (
               <GameCard key={g.slug} game={g} />
             ))}

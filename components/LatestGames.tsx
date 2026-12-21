@@ -4,14 +4,14 @@ import { useState } from "react";
 import GameCard from "@/components/GameCard";
 import type { Game } from "@/lib/games";
 
-const PAGE_SIZE = 6;
+const PAGE_SIZE = 10;
 
 export default function LatestGames({ games }: { games: Game[] }) {
   const [shown, setShown] = useState(PAGE_SIZE);
   const visible = games.slice(0, shown);
   return (
     <div>
-      <div className="grid grid-cols-3 gap-3 sm:grid-cols-4 sm:gap-4 lg:grid-cols-6 xl:grid-cols-8">
+      <div className="grid grid-cols-5 gap-2 sm:gap-4">
         {visible.map((game) => (
           <GameCard key={game.slug} game={game} />
         ))}

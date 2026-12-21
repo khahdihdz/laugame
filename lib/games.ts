@@ -100,7 +100,7 @@ export const ACTIVE_CATEGORIES: Category[] = CATEGORIES.filter(
   (cat) => gamesByCategory(cat.slug).length > 0,
 );
 
-export function relatedGames(game: Game, limit = 4): Game[] {
+export function relatedGames(game: Game, limit = 5): Game[] {
   return PUBLISHED_GAMES.filter(
     (g) => g.slug !== game.slug && g.categories.some((c) => game.categories.includes(c)),
   ).slice(0, limit);

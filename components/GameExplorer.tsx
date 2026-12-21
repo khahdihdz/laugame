@@ -210,7 +210,7 @@ export default function GameExplorer({
           </button>
         </div>
       ) : (
-        <div className="mt-6 grid grid-cols-3 gap-3 sm:grid-cols-4 sm:gap-4 lg:grid-cols-6 xl:grid-cols-8">
+        <div className="mt-6 grid grid-cols-5 gap-2 sm:gap-4">
           {results.map((game) => (
             <GameCard key={game.slug} game={game} />
           ))}

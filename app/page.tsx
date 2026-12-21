@@ -30,10 +30,10 @@ export default function HomePage() {
   const featured = PUBLISHED_GAMES.filter((g) => g.featured);
   const recentlyUpdated = [...PUBLISHED_GAMES]
     .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
-    .slice(0, 6);
+    .slice(0, 5);
   const hot = [...PUBLISHED_GAMES]
     .sort((a, b) => Number(b.featured) - Number(a.featured) || b.updatedAt.localeCompare(a.updatedAt))
-    .slice(0, 6);
+    .slice(0, 5);
   const latest = [...PUBLISHED_GAMES].sort((a, b) => b.releasedAt.localeCompare(a.releasedAt));
 
   const { total, vietnamese, updatedLast30Days } = siteStats();
@@ -80,7 +80,7 @@ export default function HomePage() {
       </section>
 
       <Section id="noi-bat" title="Game nổi bật" description="Những món được chọn đưa lên đầu nồi.">
-        <div className="grid grid-cols-3 gap-3 sm:grid-cols-4 sm:gap-4 lg:grid-cols-6 xl:grid-cols-8">
+        <div className="grid grid-cols-5 gap-2 sm:gap-4">
           {featured.map((game) => (
             <GameCard key={game.slug} game={game} />
           ))}
@@ -88,7 +88,7 @@ export default function HomePage() {
       </Section>
 
       <Section id="moi-cap-nhat" title="Mới cập nhật" description="Sắp xếp theo ngày cập nhật phiên bản mới nhất.">
-        <div className="grid grid-cols-3 gap-3 sm:grid-cols-4 sm:gap-4 lg:grid-cols-6 xl:grid-cols-8">
+        <div className="grid grid-cols-5 gap-2 sm:gap-4">
           {recentlyUpdated.map((game) => (
             <GameCard key={game.slug} game={game} />
           ))}
@@ -100,7 +100,7 @@ export default function HomePage() {
         title="Game hot"
         description="Ưu tiên game nổi bật, sau đó theo ngày cập nhật gần nhất."
       >
-        <ol className="grid grid-cols-3 gap-3 sm:grid-cols-4 sm:gap-4 lg:grid-cols-6 xl:grid-cols-8">
+        <ol className="grid grid-cols-5 gap-2 sm:gap-4">
           {hot.map((game, i) => (
             <li key={game.slug} className="relative min-w-0">
               <span
