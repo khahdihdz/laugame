@@ -17,16 +17,15 @@ export default function AboutPage() {
       <div className="mt-4 space-y-4 leading-relaxed text-muted">
         <p>
           {SITE_NAME} là {SITE_SUBTITLE.toLowerCase()}. Mỗi game đều ghi rõ phiên bản, dung lượng,
-          định dạng file APK/XAPK/APKS, yêu cầu Android tối thiểu, kiến trúc CPU, ngôn ngữ và nguồn tải
-          để bạn quyết định trước khi bấm tải — không cần đăng ký tài khoản.
+          ngôn ngữ và nguồn để bạn biết rõ trước khi bấm chơi — không cần đăng ký tài khoản.
         </p>
         <p>
-          Bạn có thể tìm game không dấu, lọc theo thể loại, máy Android của mình, chơi offline hay online,
-          và xem hướng dẫn cài đặt cho từng định dạng file.
+          Bạn có thể tìm game không dấu, lọc theo thể loại, chơi offline hay online,
+          hoặc cài menu chơi ngay thành ứng dụng PWA trên điện thoại và máy tính.
         </p>
         <h2 className="pt-2 text-xl font-extrabold text-ink">Gửi game hoặc báo link hỏng</h2>
         <p>
-          Muốn giới thiệu một game bạn có quyền chia sẻ, hoặc phát hiện link tải không còn hoạt động?
+          Muốn giới thiệu một game bạn có quyền chia sẻ, hoặc phát hiện game không còn mở được?
           Hãy nhắn qua Facebook kèm tên game, phiên bản và link nguồn chính thức để mình kiểm tra và cập nhật.
         </p>
         <div className="flex flex-wrap items-center gap-3">

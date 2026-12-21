@@ -2,16 +2,15 @@
 
 import { useMemo, useState } from "react";
 import GameCard from "@/components/GameCard";
-import { CATEGORIES, matchesQuery, type Game } from "@/lib/games";
+import { CATEGORIES, languageName, matchesQuery, type Game } from "@/lib/games";
 
 type SortKey = "updated" | "name" | "size-asc" | "size-desc" | "rating";
 
-const SORTS: { value: SortKey; label: string }[] = [
+const BASE_SORTS: { value: SortKey; label: string }[] = [
   { value: "updated", label: "Mới cập nhật" },
   { value: "name", label: "Tên A–Z" },
   { value: "size-asc", label: "Dung lượng nhỏ nhất" },
   { value: "size-desc", label: "Dung lượng lớn nhất" },
-  { value: "rating", label: "Đánh giá cao nhất" },
 ];
 
 const ANDROID_OPTIONS = ["7.0", "8.0", "9.0", "10.0", "11.0", "12.0", "13.0"];
@@ -44,6 +43,21 @@ export default function GameExplorer({
   const [iap, setIap] = useState("");
   const [offline, setOffline] = useState("");
   const [sort, setSort] = useState<SortKey>("updated");
+
+  // Chỉ hiện lựa chọn lọc thật sự có game tương ứng trong dữ liệu hiện tại.
+  const availableCategories = CATEGORIES.filter((c) =>
+    games.some((g) => g.categories.includes(c.slug)),
+  );
+  const availableLanguages = [...new Set(games.flatMap((g) => g.languages))];
+  const availableFileTypes = [...new Set(games.map((g) => g.fileType))];
+  const hasAndroidGames = games.some((g) => g.fileType !== "Web");
+  const hasNoIapGames = games.some((g) => !g.hasInAppPurchases);
+  const hasIapGames = games.some((g) => g.hasInAppPurchases);
+  const hasOfflineGames = games.some((g) => g.offline);
+  const hasOnlineGames = games.some((g) => !g.offline);
+  const sorts = games.some((g) => g.rating !== null)
+    ? [...BASE_SORTS, { value: "rating" as SortKey, label: "Đánh giá cao nhất" }]
+    : BASE_SORTS;
 
   const results = useMemo(() => {
     const filtered = games.filter((g) => {
@@ -102,14 +116,14 @@ export default function GameExplorer({
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Ví dụ: dua xe, hiệp sĩ, nông trại…"
+              placeholder="Ví dụ: co ty phu, nhay qua may…"
               className={selectClass}
             />
           </div>
           <div>
             <label className={labelClass} htmlFor="explorer-sort">Sắp xếp</label>
             <select id="explorer-sort" value={sort} onChange={(e) => setSort(e.target.value as SortKey)} className={selectClass}>
-              {SORTS.map((s) => (
+              {sorts.map((s) => (
                 <option key={s.value} value={s.value}>{s.label}</option>
               ))}
             </select>
@@ -119,7 +133,7 @@ export default function GameExplorer({
               <label className={labelClass} htmlFor="explorer-cat">Thể loại</label>
               <select id="explorer-cat" value={category} onChange={(e) => setCategory(e.target.value)} className={selectClass}>
                 <option value="">Tất cả thể loại</option>
-                {CATEGORIES.map((c) => (
+                {availableCategories.map((c) => (
                   <option key={c.slug} value={c.slug}>{c.name}</option>
                 ))}
               </select>
@@ -129,20 +143,23 @@ export default function GameExplorer({
             <label className={labelClass} htmlFor="explorer-lang">Ngôn ngữ</label>
             <select id="explorer-lang" value={language} onChange={(e) => setLanguage(e.target.value)} className={selectClass}>
               <option value="">Mọi ngôn ngữ</option>
-              <option value="vi">Tiếng Việt</option>
-              <option value="en">Tiếng Anh</option>
+              {availableLanguages.map((code) => (
+                <option key={code} value={code}>{languageName(code)}</option>
+              ))}
             </select>
           </div>
           <div>
             <label className={labelClass} htmlFor="explorer-file">Định dạng file</label>
             <select id="explorer-file" value={fileType} onChange={(e) => setFileType(e.target.value)} className={selectClass}>
-              <option value="">APK / XAPK / APKS / Web</option>
-              <option value="APK">APK</option>
-              <option value="XAPK">XAPK</option>
-              <option value="APKS">APKS</option>
-              <option value="Web">Web — chơi trên trình duyệt</option>
+              <option value="">{availableFileTypes.join(" / ")}</option>
+              {availableFileTypes.map((type) => (
+                <option key={type} value={type}>
+                  {type === "Web" ? "Web — chơi trên trình duyệt" : type}
+                </option>
+              ))}
             </select>
           </div>
+          {hasAndroidGames && (
           <div>
             <label className={labelClass} htmlFor="explorer-android">Máy của bạn chạy Android</label>
             <select id="explorer-android" value={android} onChange={(e) => setAndroid(e.target.value)} className={selectClass}>
@@ -152,20 +169,21 @@ export default function GameExplorer({
               ))}
             </select>
           </div>
+          )}
           <div>
             <label className={labelClass} htmlFor="explorer-iap">Mua trong ứng dụng</label>
             <select id="explorer-iap" value={iap} onChange={(e) => setIap(e.target.value)} className={selectClass}>
               <option value="">Tất cả</option>
-              <option value="no">Không mua trong ứng dụng</option>
-              <option value="yes">Có mua trong ứng dụng</option>
+              {hasNoIapGames && <option value="no">Không mua trong ứng dụng</option>}
+              {hasIapGames && <option value="yes">Có mua trong ứng dụng</option>}
             </select>
           </div>
           <div>
             <label className={labelClass} htmlFor="explorer-offline">Chơi offline / online</label>
             <select id="explorer-offline" value={offline} onChange={(e) => setOffline(e.target.value)} className={selectClass}>
               <option value="">Tất cả</option>
-              <option value="offline">Chơi offline</option>
-              <option value="online">Cần mạng (online)</option>
+              {hasOfflineGames && <option value="offline">Chơi offline</option>}
+              {hasOnlineGames && <option value="online">Cần mạng (online)</option>}
             </select>
           </div>
         </div>

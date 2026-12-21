@@ -22,7 +22,7 @@ export default function PlayMenu({ games }: { games: Game[] }) {
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Tìm game… (gõ không dấu cũng được, ví dụ: ran san moi)"
+          placeholder="Tìm game… (gõ không dấu cũng được, ví dụ: co ty phu)"
           className="min-h-11 w-full min-w-0 flex-1 rounded-xl border border-line bg-surface px-4 text-ink placeholder:text-muted"
         />
         <label className="sr-only" htmlFor="play-category">Lọc theo thể loại</label>

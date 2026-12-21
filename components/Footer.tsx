@@ -9,7 +9,7 @@ export default function Footer() {
         <div>
           <p className="text-lg font-extrabold">{SITE_NAME}</p>
           <p className="mt-1 font-medium">{SITE_TAGLINE}</p>
-          <p className="mt-2 text-sm text-muted">{SITE_SUBTITLE}. Không cần tài khoản để xem và tải game.</p>
+          <p className="mt-2 text-sm text-muted">{SITE_SUBTITLE}. Không cần tài khoản để chơi game.</p>
         </div>
         <nav aria-label="Liên kết cuối trang" className="grid min-w-0 grid-cols-1 content-start gap-1 text-sm">
           <Link className="flex min-h-11 items-center font-bold hover:underline" href="/choi">🎮 Chơi ngay trên trình duyệt</Link>
@@ -28,7 +28,6 @@ export default function Footer() {
             <span>Gặp link hỏng?</span>
             <ReportButton label="Báo lỗi qua Facebook" />
           </div>
-          <p className="mt-3">Dữ liệu game hiện tại là dữ liệu mẫu hư cấu để kiểm tra giao diện.</p>
         </div>
       </div>
     </footer>

@@ -3,7 +3,7 @@ import GameCard from "@/components/GameCard";
 import LatestGames from "@/components/LatestGames";
 import PostCard from "@/components/PostCard";
 import { getAllPosts } from "@/lib/posts";
-import { CATEGORIES, PUBLISHED_GAMES, gamesByCategory, siteStats } from "@/lib/games";
+import { ACTIVE_CATEGORIES, PUBLISHED_GAMES, gamesByCategory, siteStats } from "@/lib/games";
 import { SITE_NAME, SITE_SUBTITLE, SITE_TAGLINE } from "@/lib/site";
 
 function Section({
@@ -31,7 +31,9 @@ export default function HomePage() {
   const recentlyUpdated = [...PUBLISHED_GAMES]
     .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
     .slice(0, 6);
-  const hot = [...PUBLISHED_GAMES].sort((a, b) => b.downloads - a.downloads).slice(0, 6);
+  const hot = [...PUBLISHED_GAMES]
+    .sort((a, b) => Number(b.featured) - Number(a.featured) || b.updatedAt.localeCompare(a.updatedAt))
+    .slice(0, 6);
   const latest = [...PUBLISHED_GAMES].sort((a, b) => b.releasedAt.localeCompare(a.releasedAt));
 
   const { total, vietnamese, updatedLast30Days } = siteStats();
@@ -50,12 +52,12 @@ export default function HomePage() {
           <p className="mx-auto mt-2 max-w-2xl text-muted">{SITE_SUBTITLE}.</p>
 
           <form action="/tim-kiem" method="get" role="search" className="mx-auto mt-7 flex max-w-xl">
-            <label className="sr-only" htmlFor="hero-search">Tìm game Android</label>
+            <label className="sr-only" htmlFor="hero-search">Tìm game</label>
             <input
               id="hero-search"
               name="q"
               type="search"
-              placeholder="Tìm game… ví dụ: dua xe, hiệp sĩ, nông trại"
+              placeholder="Tìm game… ví dụ: co ty phu, nhay qua may"
               className="min-h-12 w-full min-w-0 rounded-l-xl border border-line bg-bg px-4 text-ink placeholder:text-muted"
             />
             <button type="submit" className="min-h-12 shrink-0 rounded-r-xl bg-accent px-5 font-bold text-accentink">
@@ -72,7 +74,7 @@ export default function HomePage() {
             ))}
           </dl>
           <p className="mt-3 text-xs text-muted">
-            Số liệu tính trực tiếp từ dữ liệu game trên web. Dữ liệu hiện tại là mẫu hư cấu để kiểm tra giao diện.
+            Số liệu tính trực tiếp từ {total} game thật đang đăng trên web.
           </p>
         </div>
       </section>
@@ -96,7 +98,7 @@ export default function HomePage() {
       <Section
         id="game-hot"
         title="Game hot"
-        description="Xếp theo lượt tải ghi nhận trong dữ liệu của web (hiện là số liệu mẫu)."
+        description="Ưu tiên game nổi bật, sau đó theo ngày cập nhật gần nhất."
       >
         <ol className="grid grid-cols-3 gap-3 sm:grid-cols-4 sm:gap-4 lg:grid-cols-6 xl:grid-cols-8">
           {hot.map((game, i) => (
@@ -115,7 +117,7 @@ export default function HomePage() {
 
       <Section id="the-loai" title="Thể loại" description="Chọn món theo khẩu vị của bạn.">
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-          {CATEGORIES.map((cat) => (
+          {ACTIVE_CATEGORIES.map((cat) => (
             <Link
               key={cat.slug}
               href={`/the-loai/${cat.slug}`}
@@ -134,7 +136,7 @@ export default function HomePage() {
       <Section title="Game mới nhất" description="Theo ngày phát hành, bấm Xem thêm để tải tiếp danh sách.">
         <LatestGames games={latest} />
         <p className="mt-6 text-center text-sm">
-          Muốn lọc theo Android, dung lượng, offline?{" "}
+          Muốn lọc theo thể loại, dung lượng, offline?{" "}
           <Link href="/games" className="font-bold text-accent underline">
             Mở trang tất cả game
           </Link>

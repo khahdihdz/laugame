@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { CATEGORIES, PUBLISHED_GAMES } from "@/lib/games";
+import { ACTIVE_CATEGORIES, PUBLISHED_GAMES } from "@/lib/games";
 import { POST_CATEGORIES, getAllPosts } from "@/lib/posts";
 import { siteUrl } from "@/lib/site";
 
@@ -12,7 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly" as const,
       priority: path === "" ? 1 : 0.7,
     })),
-    ...CATEGORIES.map((cat) => ({
+    ...ACTIVE_CATEGORIES.map((cat) => ({
       url: `${base}/the-loai/${cat.slug}`,
       changeFrequency: "weekly" as const,
       priority: 0.8,

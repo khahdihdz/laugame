@@ -159,9 +159,6 @@ export default async function GameDetailPage({
     applicationCategory: "GameApplication",
     operatingSystem: isWeb ? "Any (web browser)" : `Android ${game.minAndroid}+`,
     softwareVersion: game.version,
-    ...(game.rating !== null
-      ? { aggregateRating: { "@type": "AggregateRating", ratingValue: game.rating, ratingCount: 1 } }
-      : {}),
   };
 
   return (
@@ -192,8 +189,16 @@ export default async function GameDetailPage({
               <span className="font-semibold text-accent">Chơi trực tiếp trên trình duyệt</span>
             ) : (
               <>
-                {game.rating !== null && <span>★ {String(game.rating).replace(".", ",")} (đánh giá mẫu)</span>}
-                <span>{formatNumber(game.downloads)} lượt tải ghi nhận (số liệu mẫu)</span>
+                <span>
+                  {game.rating !== null
+                    ? `★ ${String(game.rating).replace(".", ",")}`
+                    : "Chưa có đánh giá"}
+                </span>
+                <span>
+                  {game.downloads > 0
+                    ? `${formatNumber(game.downloads)} lượt tải ghi nhận`
+                    : "Chưa ghi nhận lượt tải"}
+                </span>
               </>
             )}
             {isVietnamese(game) && <span className="font-semibold text-accent">Có tiếng Việt</span>}
@@ -208,7 +213,7 @@ export default async function GameDetailPage({
         <p className="mt-1 text-sm text-muted">
           {isWeb
             ? `Phiên bản ${game.version} · ${formatSize(game.fileSizeBytes)} · Web — chơi trực tiếp trên trình duyệt điện thoại và máy tính, không cần cài đặt.`
-            : `Phiên bản ${game.version} · ${formatSize(game.fileSizeBytes)} · ${game.fileType} · Android ${game.minAndroid} trở lên. Link tải hiện là link mẫu, sẽ thay bằng link thật khi đăng game chính thức.`}
+            : `Phiên bản ${game.version} · ${formatSize(game.fileSizeBytes)} · ${game.fileType} · Android ${game.minAndroid} trở lên.`}
         </p>
         <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
           {game.downloadLinks.map((link, i) => (

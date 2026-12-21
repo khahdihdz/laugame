@@ -15,7 +15,7 @@ function SearchContent() {
         {q ? (
           <>
             Kết quả cho từ khóa <strong className="text-ink">“{q}”</strong>. Gõ không dấu vẫn tìm được,
-            ví dụ “dua xe” ra “Đua Xe”.
+            ví dụ “co ty phu” ra “Cờ Tỷ Phú 3D”.
           </>
         ) : (
           "Nhập từ khóa hoặc dùng bộ lọc bên dưới. Gõ không dấu vẫn tìm được."

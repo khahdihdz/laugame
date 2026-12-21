@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     default: `${SITE_NAME} — ${SITE_TAGLINE}`,
     template: `%s | ${SITE_NAME}`,
   },
-  description: `${SITE_SUBTITLE}. Tìm game Android theo thể loại, xem rõ phiên bản, dung lượng, yêu cầu Android và nguồn tải trước khi cài.`,
+  description: `${SITE_SUBTITLE}. Chơi ngay trên điện thoại và máy tính, xem rõ phiên bản, dung lượng và nguồn của từng game.`,
   icons: { icon: "/logo.png", apple: "/logo.png" },
   manifest: "/manifest.webmanifest",
   appleWebApp: { capable: true, title: SITE_NAME, statusBarStyle: "black-translucent" },

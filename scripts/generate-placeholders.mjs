@@ -1,9 +1,9 @@
 #!/usr/bin/env node
-// Tạo ảnh SVG mẫu (icon/banner/screenshot) cho từng game trong data/games.json.
-// Chạy lại khi thêm game mẫu mới: npm run generate:placeholders
-// Ảnh thật khi đăng game chính thức: thay file trong public/images/games/<slug>/,
-// giữ nguyên tên file hoặc sửa đường dẫn trong data/games.json.
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+// Tạo ảnh SVG tạm (icon/banner/screenshot) CHỈ cho file còn thiếu của game
+// trong data/games.json. Script không bao giờ ghi đè ảnh đã có, nên chạy lại
+// an toàn: npm run generate:placeholders
+// Khi có ảnh thật, thay file trong public/images/games/<slug>/ bằng tay.
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -37,26 +37,32 @@ function svg(width, height, colors, title, subtitle) {
 `;
 }
 
-let count = 0;
+let created = 0;
+let skipped = 0;
+
+function writeIfMissing(relativePath, content) {
+  const target = join(root, "public", relativePath.replace(/^\//, ""));
+  if (existsSync(target)) {
+    skipped += 1;
+    return;
+  }
+  mkdirSync(dirname(target), { recursive: true });
+  writeFileSync(target, content);
+  created += 1;
+}
+
 games.forEach((game, index) => {
   const colors = PALETTES[index % PALETTES.length];
-  const dir = join(root, "public", "images", "games", game.slug);
-  mkdirSync(dir, { recursive: true });
-  const shortName = game.name.replace(/\s*\(Mẫu\)\s*/g, "");
-  writeFileSync(join(dir, "icon.svg"), svg(512, 512, colors, initials(game.name), "Lẩu Game · mẫu"));
-  writeFileSync(join(dir, "banner.svg"), svg(1200, 675, colors, shortName, "Ảnh bìa mẫu — Lẩu Game"));
-  game.screenshots.forEach((_, i) => {
-    writeFileSync(
-      join(dir, `shot-${i + 1}.svg`),
-      svg(1200, 675, colors, `${shortName} · ${i + 1}`, "Ảnh chụp màn hình mẫu"),
-    );
+  writeIfMissing(game.icon, svg(512, 512, colors, initials(game.name), "Lẩu Game"));
+  writeIfMissing(game.banner, svg(1200, 675, colors, game.name, "Ảnh bìa — Lẩu Game"));
+  game.screenshots.forEach((shot, i) => {
+    writeIfMissing(shot, svg(1200, 675, colors, `${game.name} · ${i + 1}`, "Ảnh chụp màn hình"));
   });
-  count += 2 + game.screenshots.length;
 });
 
-// Icon và ảnh OG của website.
-writeFileSync(
-  join(root, "public", "icon.svg"),
+// Icon và ảnh OG của website: cũng chỉ tạo khi còn thiếu.
+writeIfMissing(
+  "/icon.svg",
   `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Lẩu Game">
   <rect width="512" height="512" rx="96" fill="#0b1020"/>
   <path d="M96 240h320a160 140 0 0 1-320 0z" fill="#b91c1c"/>
@@ -66,8 +72,8 @@ writeFileSync(
 </svg>
 `,
 );
-writeFileSync(
-  join(root, "public", "og-image.svg"),
+writeIfMissing(
+  "/og-image.svg",
   svg(1200, 630, ["#0f766e", "#0b1020"], "Lẩu Game", "Mỗi game một món, nhúng vào là chơi"),
 );
-console.log(`Đã tạo ${count + 2} file SVG mẫu.`);
+console.log(`Đã tạo ${created} file SVG còn thiếu, giữ nguyên ${skipped} file đã có (không ghi đè).`);

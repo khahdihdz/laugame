@@ -1,7 +1,7 @@
 export const SITE_NAME = "Lẩu Game";
 export const SITE_TAGLINE = "Mỗi game một món, nhúng vào là chơi";
 export const SITE_SUBTITLE =
-  "Kho tải game Android — rõ phiên bản, rõ dung lượng, rõ nguồn tải";
+  "Game thật chơi trực tiếp trên trình duyệt — rõ phiên bản, rõ dung lượng, rõ nguồn";
 export const FACEBOOK_URL = "https://facebook.com/khahdihdz";
 
 export function siteUrl(): string {

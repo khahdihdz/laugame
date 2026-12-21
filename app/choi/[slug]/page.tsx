@@ -5,11 +5,8 @@ import { PUBLISHED_GAMES, getGame } from "@/lib/games";
 import { SITE_NAME, siteUrl } from "@/lib/site";
 
 const CONTROLS: Record<string, string> = {
+  "co-ty-phu-3d": "Chọn 2–4 người chơi (đấu bot, chung máy hoặc online bằng mã phòng), chọn quân cờ 3D rồi bấm Bắt đầu. Tới lượt bấm Tung xúc xắc, mua đất, xây nhà theo bộ màu và dùng nút Toàn bàn / Theo quân 3D để đổi góc camera.",
   "nhay-qua-may": "Chạm màn hình, bấm chuột, Space hoặc phím ↑ để nhảy; giữ lâu nhảy cao hơn. Ăn sao +25 điểm, tốc độ tăng dần tới trần 2,0×.",
-  "ran-san-moi": "Vuốt trên bàn chơi hoặc phím mũi tên / WASD để đổi hướng. Ăn táo +10 điểm, tốc độ tăng dần tới trần 2,5× hiện trên màn hình.",
-  "ghep-so-2048": "Vuốt hoặc phím mũi tên để trượt ô. Hai ô giống nhau ghép thành ô gấp đôi; đạt 2048 là thắng và chơi tiếp được.",
-  "tri-nho-lat-the": "Chạm để lật thẻ và ghép cặp giống nhau. Chọn mức Dễ 6 cặp, Vừa 8 cặp hoặc Khó 12 cặp ngay trong game.",
-  "do-min": "Chạm để mở ô. Bật chế độ cắm cờ rồi chạm để cắm cờ, hoặc chạm giữ một ô. Mức Dễ 9×9 · 10 mìn, Vừa 12×12 · 24 mìn, Khó 16×16 · 40 mìn.",
 };
 
 export function generateStaticParams() {

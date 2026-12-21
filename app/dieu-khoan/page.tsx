@@ -36,10 +36,11 @@ export default function TermsPage() {
           </p>
         </section>
         <section>
-          <h2 className="text-xl font-extrabold text-ink">Dữ liệu mẫu</h2>
+          <h2 className="text-xl font-extrabold text-ink">Game trên Lẩu Game</h2>
           <p className="mt-2">
-            Trong giai đoạn xây dựng, danh sách game hiển thị là dữ liệu mẫu hư cấu kèm link tải mẫu,
-            không đại diện cho game thật nào. Nội dung mẫu sẽ được thay bằng dữ liệu thật trước khi công khai chính thức.
+            Các game đang đăng trên Lẩu Game là game thật chơi trực tiếp trên trình duyệt.
+            Phiên bản, dung lượng và nguồn của từng game được ghi trên trang chi tiết;
+            khi chưa có đánh giá hoặc số lượt chơi ghi nhận, web ghi rõ là chưa có thay vì hiển thị số liệu không có căn cứ.
           </p>
         </section>
       </div>
