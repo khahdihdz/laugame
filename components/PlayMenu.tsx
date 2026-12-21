@@ -15,14 +15,14 @@ export default function PlayMenu({ games }: { games: Game[] }) {
 
   return (
     <section aria-label="Menu game chơi trực tiếp">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+      <div className="flex items-center gap-2 sm:gap-3">
         <label className="sr-only" htmlFor="play-search">Tìm game chơi ngay</label>
         <input
           id="play-search"
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Tìm game… (gõ không dấu cũng được, ví dụ: co ty phu)"
+          placeholder="Tìm game… (gõ không dấu cũng được)"
           className="min-h-11 w-full min-w-0 flex-1 rounded-xl border border-line bg-surface px-4 text-ink placeholder:text-muted"
         />
         <label className="sr-only" htmlFor="play-category">Lọc theo thể loại</label>
@@ -30,7 +30,7 @@ export default function PlayMenu({ games }: { games: Game[] }) {
           id="play-category"
           value={category}
           onChange={(e) => setCategory(e.target.value)}
-          className="min-h-11 rounded-xl border border-line bg-surface px-3 text-ink"
+          className="min-h-11 w-32 shrink-0 rounded-xl border border-line bg-surface px-2 text-sm text-ink sm:w-auto sm:px-3 sm:text-base"
         >
           <option value="tat-ca">Tất cả thể loại</option>
           {usedCategories.map((c) => (
@@ -52,7 +52,7 @@ export default function PlayMenu({ games }: { games: Game[] }) {
           </button>
         </div>
       ) : (
-        <ul className="mt-6 grid grid-cols-5 gap-2 sm:gap-4" role="list">
+        <ul className="mt-4 grid grid-cols-5 gap-2 sm:gap-4" role="list">
           {visible.map((game) => (
             <li key={game.slug} className="min-w-0">
               <div className="flex h-full min-w-0 flex-col items-center rounded-2xl border border-line bg-surface p-1.5 text-center sm:p-3">

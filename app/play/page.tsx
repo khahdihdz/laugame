@@ -12,28 +12,35 @@ export const metadata: Metadata = {
 export default function PlayPage() {
   const games = PUBLISHED_GAMES.filter((g) => g.fileType === "Web");
   const totalBytes = games.reduce((sum, g) => sum + g.fileSizeBytes, 0);
+  const chips = [
+    `${games.length} game chơi trực tiếp`,
+    `~${formatSize(totalBytes)} tải lần đầu`,
+    "Offline sau lần mở đầu",
+    "Không tài khoản · Không quảng cáo",
+  ];
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-6">
+    <div className="mx-auto w-full max-w-6xl px-4 py-4 sm:py-6">
       <h1 className="text-2xl font-extrabold sm:text-3xl">🎮 Chơi ngay trên trình duyệt</h1>
-      <p className="mt-2 max-w-3xl text-muted">
-        Menu game như màn hình chính điện thoại: chạm vào biểu tượng hoặc nút “Chơi ngay” là vào
-        chơi luôn, không cần tải file cài đặt.
+      <p className="mt-1 text-sm text-muted">
+        Chạm vào biểu tượng hoặc nút “Chơi ngay” là vào chơi luôn, không cần tải file cài đặt.
       </p>
 
-      <div className="mt-5 grid grid-cols-1 gap-3 rounded-2xl border border-line bg-surface p-4 text-sm sm:grid-cols-2">
-        <p><b>{games.length} game</b> chơi trực tiếp trên trình duyệt.</p>
-        <p>
-          Dung lượng tải lần đầu ước tính khoảng <b>{formatSize(totalBytes)}</b> cho toàn bộ{" "}
-          {games.length} game (ước tính từ dung lượng từng game, chưa gồm giao diện trang).
-        </p>
-        <p>Chơi <b>offline sau lần mở đầu</b> khi trình duyệt đã lưu bộ nhớ đệm hoặc đã cài ứng dụng.</p>
-        <p><b>Không tài khoản, không quảng cáo</b>, không mua trong ứng dụng ở các game trong menu này.</p>
-        <div className="sm:col-span-2">
-          <InstallPwaButton />
-        </div>
+      <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="Thông tin menu game">
+        {chips.map((chip) => (
+          <li
+            key={chip}
+            className="rounded-full border border-line bg-surface px-2.5 py-1 text-xs font-semibold"
+          >
+            {chip}
+          </li>
+        ))}
+      </ul>
+
+      <div className="mt-3">
+        <InstallPwaButton />
       </div>
 
-      <div className="mt-6">
+      <div className="mt-4">
         <PlayMenu games={games} />
       </div>
     </div>

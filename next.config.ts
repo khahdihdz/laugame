@@ -48,8 +48,17 @@ const nextConfig: NextConfig = {
   images: {
     // Ảnh game là SVG trong public/; cho phép next/image phục vụ SVG an toàn.
     dangerouslyAllowSVG: true,
-    // Banner thumbnail mang ?v= để bỏ cache ảnh cũ khi đổi thiết kế.
-    localPatterns: [{ pathname: "/images/games/**", search: "?v=2" }],
+    // Khi khai localPatterns, Next chỉ tối ưu ảnh local khớp một pattern:
+    // phải liệt kê đủ logo, ảnh chia sẻ mặc định, icon web và ảnh game
+    // (icon/ảnh chụp không có query, banner thumbnail mang ?v=2 bỏ cache cũ).
+    // Thiếu pattern nào là ảnh đó vỡ (400) trên web, như logo từng bị.
+    localPatterns: [
+      { pathname: "/logo.png" },
+      { pathname: "/og-image.png" },
+      { pathname: "/icon.svg" },
+      { pathname: "/images/games/**" },
+      { pathname: "/images/games/**", search: "?v=2" },
+    ],
     contentDispositionType: "attachment",
     contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
   },

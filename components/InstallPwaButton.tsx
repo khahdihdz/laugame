@@ -54,41 +54,40 @@ export default function InstallPwaButton() {
 
   if (state === "installed") {
     return (
-      <p className="inline-flex min-h-11 items-center rounded-xl border border-line bg-surface px-4 font-bold" role="status">
-        ✓ Đã cài đặt — bạn đang dùng bản ứng dụng, chơi offline được sau lần mở đầu.
+      <p className="inline-flex min-h-11 items-center rounded-xl border border-line bg-surface px-4 text-sm font-bold" role="status">
+        ✓ Đã cài đặt — chơi offline được sau lần mở đầu.
       </p>
     );
   }
 
   return (
     <div>
-      <button
-        type="button"
-        onClick={install}
-        className="min-h-11 rounded-xl bg-accent px-5 font-extrabold text-accentink"
-      >
-        ⬇ Cài đặt ứng dụng
-      </button>
-      <p className="mt-2 text-sm text-muted">
-        Miễn phí, không tài khoản, không quảng cáo. Chrome/Edge trên Android và máy tính: bấm nút
-        Cài đặt ở trên. iPhone/iPad dùng Safari: bấm Chia sẻ → Thêm vào Màn hình chính.
-      </p>
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+        <button
+          type="button"
+          onClick={install}
+          className="min-h-11 shrink-0 rounded-xl bg-accent px-5 font-extrabold text-accentink"
+        >
+          ⬇ Cài đặt ứng dụng
+        </button>
+        <p className="min-w-0 flex-1 text-xs leading-5 text-muted">
+          Miễn phí. Android/máy tính (Chrome/Edge): bấm nút cài. iPhone/iPad (Safari): Chia sẻ →
+          Thêm vào Màn hình chính.
+        </p>
+      </div>
       {state === "ios" && (
-        <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm">
+        <ol className="mt-2 list-decimal space-y-0.5 pl-5 text-xs leading-5">
           <li>Mở trang này bằng Safari.</li>
           <li>Bấm nút Chia sẻ (hình vuông có mũi tên lên).</li>
           <li>Chọn “Thêm vào Màn hình chính”, rồi bấm Thêm.</li>
         </ol>
       )}
       {state !== "ios" && showHelp && (
-        <p className="mt-2 text-sm">
-          Trình duyệt chưa hiện nút cài tự động. Hãy bấm menu ⋮ của trình duyệt rồi chọn “Cài đặt
-          ứng dụng” hoặc “Thêm vào màn hình chính”. Nếu không thấy mục này, trình duyệt của bạn
-          chưa hỗ trợ cài PWA — bạn vẫn chơi trực tiếp trên trang này bình thường.
+        <p className="mt-2 text-xs leading-5">
+          Trình duyệt chưa hiện nút cài tự động. Hãy bấm menu ⋮ rồi chọn “Cài đặt ứng dụng” hoặc
+          “Thêm vào màn hình chính”. Không thấy mục này thì trình duyệt của bạn chưa hỗ trợ cài
+          PWA — bạn vẫn chơi trực tiếp trên trang này bình thường.
         </p>
-      )}
-      {state === "can-install" && (
-        <p className="mt-2 text-sm">Trình duyệt đã sẵn sàng: bấm nút Cài đặt để thêm Lẩu Game vào màn hình chính.</p>
       )}
     </div>
   );
