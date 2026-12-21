@@ -1,11 +1,10 @@
 import type { MetadataRoute } from "next";
 import { ACTIVE_CATEGORIES, PUBLISHED_GAMES } from "@/lib/games";
-import { POST_CATEGORIES, getAllPosts } from "@/lib/posts";
 import { siteUrl } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = siteUrl();
-  const staticPages = ["", "/choi", "/games", "/bai-viet", "/huong-dan-cai-dat", "/gioi-thieu", "/dieu-khoan"];
+  const staticPages = ["", "/choi", "/games", "/huong-dan-cai-dat", "/gioi-thieu", "/dieu-khoan"];
   return [
     ...staticPages.map((path) => ({
       url: `${base}${path}`,
@@ -15,18 +14,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...ACTIVE_CATEGORIES.map((cat) => ({
       url: `${base}/the-loai/${cat.slug}`,
       changeFrequency: "weekly" as const,
-      priority: 0.8,
-    })),
-    ...POST_CATEGORIES.map((cat) => ({
-      url: `${base}/chuyen-muc/${cat.slug}`,
-      changeFrequency: "weekly" as const,
-      priority: 0.7,
-    })),
-    // Chỉ bài đã đăng mới vào sitemap; bài nháp bị loại bởi getAllPosts().
-    ...getAllPosts().map((post) => ({
-      url: `${base}/bai-viet/${post.slug}`,
-      lastModified: post.date ? new Date(`${post.date}T00:00:00Z`) : undefined,
-      changeFrequency: "monthly" as const,
       priority: 0.8,
     })),
     ...PUBLISHED_GAMES.filter((g) => g.fileType === "Web").map((game) => ({

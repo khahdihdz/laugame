@@ -1,10 +1,9 @@
-import { handleOAuthStart } from "@/lib/oauth-auth";
+// Endpoint cũ của hệ thống bài viết/Decap đã bị loại bỏ (21/12/2026).
+// Stub này giữ để địa chỉ cũ trả 404.
+export function GET() {
+  return new Response("Not Found", { status: 404 });
+}
 
-// Endpoint đăng nhập mặc định của Decap CMS: khi config.yml không khai
-// auth_endpoint, Decap mở popup tới {base_url}/auth?provider=github
-// &site_id=<host>&scope=repo. Route này chạy cùng logic với /api/auth
-// (lib/oauth-auth.ts) để URL mặc định đó không 404, kể cả khi trình duyệt
-// còn cache config.yml cũ.
-export const dynamic = "force-dynamic";
-
-export const GET = handleOAuthStart;
+export function POST() {
+  return new Response("Not Found", { status: 404 });
+}

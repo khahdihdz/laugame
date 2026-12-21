@@ -14,7 +14,6 @@ export default function Footer() {
         <nav aria-label="Liên kết cuối trang" className="grid min-w-0 grid-cols-1 content-start gap-1 text-sm">
           <Link className="flex min-h-11 items-center font-bold hover:underline" href="/choi">🎮 Chơi ngay trên trình duyệt</Link>
           <Link className="flex min-h-11 items-center hover:underline" href="/games">Tất cả game</Link>
-          <Link className="flex min-h-11 items-center hover:underline" href="/bai-viet">Bài viết</Link>
           <Link className="flex min-h-11 items-center hover:underline" href="/huong-dan-cai-dat">Hướng dẫn cài đặt</Link>
           <Link className="flex min-h-11 items-center hover:underline" href="/gioi-thieu">Giới thiệu</Link>
           <Link className="flex min-h-11 items-center hover:underline" href="/dieu-khoan">Điều khoản &amp; quyền sở hữu</Link>

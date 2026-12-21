@@ -1,9 +1,9 @@
-import { handleOAuthStart } from "@/lib/oauth-auth";
+// Endpoint cũ của hệ thống bài viết/Decap đã bị loại bỏ (21/12/2026).
+// Stub này giữ để địa chỉ cũ trả 404.
+export function GET() {
+  return new Response("Not Found", { status: 404 });
+}
 
-// Bắt đầu flow đăng nhập GitHub cho Decap CMS.
-// Decap mở popup tới {base_url}/{auth_endpoint} =
-// https://laugame.vercel.app/api/auth?provider=github&site_id=laugame.vercel.app&scope=repo
-// Logic dùng chung với /auth nằm ở lib/oauth-auth.ts.
-export const dynamic = "force-dynamic";
-
-export const GET = handleOAuthStart;
+export function POST() {
+  return new Response("Not Found", { status: 404 });
+}

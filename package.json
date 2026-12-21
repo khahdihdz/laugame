@@ -1,12 +1,10 @@
 {
   "dependencies": {
-    "gray-matter": "^4.0.3",
-    "marked": "^12.0.2",
     "next": "16.5.1",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
-  "description": "Lẩu Game — Kho tải game Android: rõ phiên bản, rõ dung lượng, rõ nguồn tải.",
+  "description": "Lẩu Game — Game thật chơi trực tiếp trên trình duyệt, rõ phiên bản, rõ dung lượng, rõ nguồn.",
   "devDependencies": {
     "@tailwindcss/postcss": "4.3.5",
     "@types/node": "26.6.12",
