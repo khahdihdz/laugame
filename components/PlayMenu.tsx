@@ -52,11 +52,11 @@ export default function PlayMenu({ games }: { games: Game[] }) {
           </button>
         </div>
       ) : (
-        <ul className="mt-4 grid grid-cols-5 gap-2 sm:gap-4" role="list">
+        <ul className="mt-4 grid grid-cols-3 gap-3 sm:grid-cols-4 sm:gap-4 lg:grid-cols-5" role="list">
           {visible.map((game) => (
-            <li key={game.slug} className="min-w-0">
-              <div className="flex h-full min-w-0 flex-col items-center rounded-2xl border border-line bg-surface p-1.5 text-center sm:p-3">
-                <Link href={`/play/${game.slug}`} aria-label={`Chơi ngay ${game.name}`} className="mx-auto block w-full max-w-12 sm:max-w-24">
+            <li key={game.slug} className="h-full min-w-0">
+              <div className="flex h-full min-w-0 flex-col items-center rounded-3xl border border-line bg-surface p-2.5 text-center shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-lg focus-within:ring-2 focus-within:ring-accent sm:p-3">
+                <Link href={`/play/${game.slug}`} aria-label={`Chơi ngay ${game.name}`} className="mx-auto block w-full max-w-16 sm:max-w-20 lg:max-w-24">
                   <Image
                     src={game.icon}
                     alt=""
@@ -65,18 +65,20 @@ export default function PlayMenu({ games }: { games: Game[] }) {
                     className="aspect-square w-full rounded-[26%] border border-line object-cover"
                   />
                 </Link>
-                <p className="mt-1.5 line-clamp-2 min-h-7 w-full text-[11px] font-bold leading-tight [overflow-wrap:anywhere] sm:mt-2 sm:min-h-10 sm:text-sm sm:leading-5">{game.name}</p>
-                <p className="mt-1 hidden w-full truncate text-xs text-muted sm:block">
-                  {game.categories.map(categoryName).slice(0, 2).join(" · ")}
+                <p className="mt-2 line-clamp-2 min-h-10 w-full text-sm font-bold leading-snug [overflow-wrap:anywhere] sm:text-base">{game.name}</p>
+                <p className="mt-0.5 w-full truncate text-xs text-muted">
+                  {game.categories[0] ? `${categoryName(game.categories[0])} · ` : ""}
+                  {formatSize(game.fileSizeBytes)}
                 </p>
-                <p className="w-full truncate text-[10px] text-muted sm:text-xs">
-                  {formatSize(game.fileSizeBytes)}{game.offline ? " · Offline" : ""}
-                </p>
+                {game.offline && (
+                  <span className="mt-1.5 rounded-full bg-chip px-1.5 py-0.5 text-[10px] font-semibold leading-tight">Offline</span>
+                )}
+                <div className="h-2.5 shrink-0" aria-hidden="true" />
                 <Link
                   href={`/play/${game.slug}`}
-                  className="mt-2 flex min-h-9 w-full items-center justify-center whitespace-nowrap rounded-xl bg-accent px-0.5 pt-0 text-[11px] font-extrabold text-accentink sm:mt-3 sm:min-h-11 sm:px-2 sm:text-sm"
+                  className="mt-auto flex min-h-11 w-full items-center justify-center whitespace-nowrap rounded-full bg-accent px-2 pt-0 text-sm font-extrabold text-accentink transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
-                  <span aria-hidden="true" className="hidden sm:inline">▶&nbsp;</span>Chơi ngay
+                  <span aria-hidden="true">▶&nbsp;</span>Chơi ngay
                 </Link>
               </div>
             </li>

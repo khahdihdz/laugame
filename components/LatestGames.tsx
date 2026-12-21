@@ -11,7 +11,7 @@ export default function LatestGames({ games }: { games: Game[] }) {
   const visible = games.slice(0, shown);
   return (
     <div>
-      <div className="grid grid-cols-5 gap-2 sm:gap-4">
+      <div className="grid grid-cols-3 gap-3 sm:grid-cols-4 sm:gap-4 lg:grid-cols-5">
         {visible.map((game) => (
           <GameCard key={game.slug} game={game} />
         ))}
