@@ -11,7 +11,6 @@ const NAV = [
   { href: "/#moi-cap-nhat", label: "Game mới" },
   { href: "/#game-hot", label: "Game hot" },
   { href: "/#the-loai", label: "Thể loại" },
-  { href: "/huong-dan-cai-dat", label: "Hướng dẫn cài đặt" },
 ];
 
 function subscribeTheme(onChange: () => void) {

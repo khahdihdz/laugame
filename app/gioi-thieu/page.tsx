@@ -23,10 +23,10 @@ export default function AboutPage() {
           Bạn có thể tìm game không dấu, lọc theo thể loại, chơi offline hay online,
           hoặc cài menu chơi ngay thành ứng dụng PWA trên điện thoại và máy tính.
         </p>
-        <h2 className="pt-2 text-xl font-extrabold text-ink">Gửi game hoặc báo link hỏng</h2>
+        <h2 className="pt-2 text-xl font-extrabold text-ink">Báo lỗi game</h2>
         <p>
-          Muốn giới thiệu một game bạn có quyền chia sẻ, hoặc phát hiện game không còn mở được?
-          Hãy nhắn qua Facebook kèm tên game, phiên bản và link nguồn chính thức để mình kiểm tra và cập nhật.
+          Phát hiện game không còn mở được hoặc chơi bị lỗi? Hãy nhắn qua Facebook kèm tên game,
+          phiên bản và mô tả lỗi để mình kiểm tra và cập nhật.
         </p>
         <div className="flex flex-wrap items-center gap-3">
           <ReportButton label="Nhắn Facebook cho Lẩu Game" />

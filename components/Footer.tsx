@@ -14,17 +14,15 @@ export default function Footer() {
         <nav aria-label="Liên kết cuối trang" className="grid min-w-0 grid-cols-1 content-start gap-1 text-sm">
           <Link className="flex min-h-11 items-center font-bold hover:underline" href="/choi">🎮 Chơi ngay trên trình duyệt</Link>
           <Link className="flex min-h-11 items-center hover:underline" href="/games">Tất cả game</Link>
-          <Link className="flex min-h-11 items-center hover:underline" href="/huong-dan-cai-dat">Hướng dẫn cài đặt</Link>
           <Link className="flex min-h-11 items-center hover:underline" href="/gioi-thieu">Giới thiệu</Link>
           <Link className="flex min-h-11 items-center hover:underline" href="/dieu-khoan">Điều khoản &amp; quyền sở hữu</Link>
         </nav>
         <div className="text-sm text-muted">
           <p>
-            {SITE_NAME} chỉ đăng game do quản trị viên có quyền chia sẻ, game miễn phí/mã nguồn mở,
-            hoặc link tới nguồn chính thức. Quyền sở hữu game thuộc về nhà phát triển.
+            {SITE_NAME} chỉ đăng game thật chơi trực tiếp trên trình duyệt do quản trị viên có quyền chia sẻ. Quyền sở hữu game thuộc về nhà phát triển.
           </p>
           <div className="mt-3 flex flex-wrap items-center gap-3">
-            <span>Gặp link hỏng?</span>
+            <span>Game không mở được?</span>
             <ReportButton label="Báo lỗi qua Facebook" />
           </div>
         </div>

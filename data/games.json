@@ -18,22 +18,22 @@
       "3d",
       "nhieu-nguoi-choi"
     ],
-    "shortDescription": "Cờ tỷ phú 3D tiếng Việt: quân cờ và nhà cửa 3D, tên in rõ trên từng ô đất, camera chạy theo sau quân, chơi online P2P bằng mã phòng — ngay trên trình duyệt.",
-    "description": "Cờ Tỷ Phú 3D là game cờ bàn 40 ô địa danh Việt Nam với đồ họa 3D: 6 mẫu quân cờ (ô tô, xe máy, máy bay, chó, mũ, thuyền) nhảy từng ô theo xúc xắc, nhà cấp 1–4 và khách sạn mọc trên ô đất, tên và giá in lớn ngay trên mặt ô. Trước khi chơi camera hiện toàn bộ bàn cờ, bấm Bắt đầu máy quay hạ thấp xuống sau quân và chạy theo ở góc nhìn thứ ba; xúc xắc tung ở vùng trống phía trước quân cho dễ nhìn.\n\nChơi 2–4 người đấu bot AI hoặc nhiều người chung một máy, đủ luật mua đất, tiền thuê, xây nhà theo bộ màu, bán nhà/cầm cố, thẻ Cơ Hội/Khí Vận, nhà tù, đấu giá, giao dịch và phá sản. Khung cảnh thành phố thu nhỏ Việt Nam quanh bàn, có nút chất lượng và tắt bóng/hiệu ứng cho máy yếu, lưu ván bằng file tải về máy. Chạy thẳng trên trình duyệt điện thoại và máy tính, không cần cài đặt, không quảng cáo và không mua trong ứng dụng.",
+    "shortDescription": "Cờ tỷ phú 3D tiếng Việt trên bàn 40 ô địa danh: quân và nhà 3D, tên + giá in rõ trên từng ô, camera chạy theo sau quân, chơi online bằng mã phòng — ngay trên trình duyệt, miễn phí.",
+    "description": "Cờ Tỷ Phú 3D đưa bạn lên bàn cờ 40 ô địa danh Việt Nam với đồ họa 3D sống động: 6 mẫu quân cờ (ô tô, xe máy, máy bay, chó, mũ, thuyền) nhảy từng ô theo xúc xắc 3D, nhà cấp 1–4 và khách sạn mọc trên ô đất, tên và giá in lớn ngay trên mặt ô để bạn đọc rõ ở mọi góc camera. Trước ván đấu bạn nhìn toàn bộ bàn cờ, bấm Bắt đầu là màn chơi chuyển toàn màn hình và camera hạ thấp chạy theo sau quân ở góc nhìn thứ ba, tự vòng qua góc bàn; xúc xắc tung ở vùng trống phía trước quân và hiện rõ tổng điểm trước khi quân di chuyển.\n\nBạn chơi 2–4 người đấu bot, nhiều người chung một máy, hoặc online bằng mã phòng 5 ký tự: kết nối ưu tiên trực tiếp P2P, mạng chặn thì game tự chuyển đường dự phòng qua máy chủ phòng, có chat trong phòng, bot lấp ghế trống và tự chuyển quyền chủ phòng khi chủ cũ rời đi để ván không bị hủy. Luật đầy đủ gồm mua đất, tiền thuê, xây nhà đều theo bộ màu, bán nhà, cầm cố và chuộc lại, thẻ Cơ Hội/Khí Vận, nhà tù, đấu giá, giao dịch giữa người chơi và phá sản. Bạn lưu ván bằng file tải về máy, chọn chất lượng Nhẹ/Vừa/Cao và tắt bóng/hiệu ứng nếu máy yếu. Game chạy thẳng trên trình duyệt điện thoại và máy tính, miễn phí, không quảng cáo, không mua trong ứng dụng và không cần cài đặt.",
     "features": [
-      "Quân cờ 3D 6 mẫu: ô tô, xe máy, máy bay, chó, mũ, thuyền",
-      "Nhà cấp 1–4 và khách sạn 3D trên ô đất, tên và giá in rõ trên mặt ô",
-      "Camera toàn bàn trước khi chơi, hạ thấp sau quân và chạy theo góc nhìn thứ ba",
-      "Xúc xắc 3D tung ở nơi dễ nhìn, hiện rõ tổng điểm trước khi quân đi",
-      "Màn chơi tự chuyển toàn màn hình khi bắt đầu ván, nút Toàn màn hình để bật/tắt",
-      "Chơi online bằng mã phòng 5 ký tự: ưu tiên P2P trực tiếp, mạng chặn thì tự chuyển đường dự phòng; chat trong phòng, bot lấp ghế",
-      "2–4 người chơi: đấu bot AI hoặc nhiều người chung một máy",
-      "Đủ luật mua đất, tiền thuê, xây nhà, cầm cố, đấu giá, giao dịch, phá sản",
-      "Khung cảnh thành phố thu nhỏ, nút chất lượng Nhẹ/Vừa/Cao cho máy yếu",
-      "Lưu ván bằng file, không quảng cáo, không cần cài đặt"
+      "Bàn cờ 40 ô địa danh Việt Nam, tên và giá in lớn ngay trên mặt từng ô",
+      "6 mẫu quân cờ 3D, nhà cấp 1–4 và khách sạn 3D trên ô đất",
+      "Camera toàn bàn trước ván, hạ thấp chạy theo sau quân; xúc xắc 3D tung nơi dễ nhìn",
+      "Màn chơi toàn màn hình khi bắt đầu ván, nút Toàn màn hình để bật/tắt",
+      "Online mã phòng 5 ký tự: ưu tiên P2P trực tiếp, tự chuyển đường dự phòng khi mạng chặn",
+      "Chat trong phòng, bot lấp ghế trống, tự chuyển chủ phòng khi chủ cũ rời đi",
+      "2–4 người đấu bot hoặc chơi chung một máy",
+      "Đủ luật mua đất, tiền thuê, xây nhà, cầm cố, đấu giá, giao dịch và phá sản",
+      "Lưu ván bằng file; chất lượng Nhẹ/Vừa/Cao, tắt bóng/hiệu ứng cho máy yếu",
+      "Miễn phí, không quảng cáo, không cần cài đặt — chơi ngay trên trình duyệt"
     ],
     "icon": "/images/games/co-ty-phu-3d/icon.svg",
-    "banner": "/images/games/co-ty-phu-3d/banner.svg",
+    "banner": "/images/games/co-ty-phu-3d/thumbnail.svg",
     "screenshots": [
       "/images/games/co-ty-phu-3d/shot-1.svg",
       "/images/games/co-ty-phu-3d/shot-2.svg",
@@ -102,7 +102,9 @@
       }
     ],
     "featured": true,
-    "status": "published"
+    "status": "published",
+    "shareImage": "/images/games/co-ty-phu-3d/thumbnail.svg",
+    "shareDescription": "Chơi Cờ Tỷ Phú 3D trên trình duyệt: bàn 40 ô địa danh Việt Nam, quân và nhà 3D, camera theo sau quân, online bằng mã phòng với đường dự phòng và tự chuyển chủ phòng. Miễn phí, không quảng cáo, không cần cài đặt trên Lẩu Game."
   },
   {
     "slug": "nhay-qua-may",
@@ -119,20 +121,20 @@
       "choi-tren-trinh-duyet",
       "khong-can-cai-dat"
     ],
-    "shortDescription": "Chạm để nhảy qua những đám mây lúc hoàng hôn, ăn sao và phá kỷ lục của chính bạn — chơi ngay trên trình duyệt, không cần cài đặt.",
-    "description": "Nhảy Qua Mây là game phản xạ một nút bấm: nhân vật mèo tự chạy trên những đám mây lúc hoàng hôn, bạn chạm màn hình, bấm chuột hoặc nhấn Space/phím ↑ để nhảy qua các khoảng trống. Chạm nhanh nhảy thấp, giữ lâu nhảy cao hơn; ăn sao được +25 điểm, tốc độ tăng dần tới trần 2,0× hiện rõ trên màn hình, rơi khỏi mây là thua và chơi lại ngay chỉ một chạm.\n\nGame chạy thẳng trên trình duyệt điện thoại và máy tính, hiển thị full màn hình, không cần cài đặt, không quảng cáo và không mua trong ứng dụng. Kỷ lục được lưu trên máy của bạn. Nếu máy yếu, bạn có thể chuyển Đồ họa sang mức Thấp ngay ở màn hình bắt đầu.",
+    "shortDescription": "Chạm và giữ để mèo con nhảy qua những đám mây hoàng hôn, ăn sao +25 và phá kỷ lục của chính bạn — chơi ngay trên trình duyệt, miễn phí, không cần cài đặt.",
+    "description": "Nhảy Qua Mây là game phản xạ một nút bấm: mèo con tự chạy trên những đám mây lúc hoàng hôn, bạn chạm màn hình, bấm chuột hoặc nhấn Space/phím ↑ để nhảy qua các khoảng trống. Chạm nhanh nhảy thấp, giữ lâu nhảy cao hơn; game hỗ trợ nhảy muộn và đệm phím để cú nhảy luôn công bằng. Ăn sao được +25 điểm, tốc độ tăng dần tới trần 2,0× hiện rõ trên màn hình, rơi khỏi mây là thua và bạn chơi lại ngay chỉ với một chạm.\n\nKhung cảnh hoàng hôn nhiều lớp với đảo bay có tháp chùa, đèn lồng trời, cánh hoa rơi và biển mây dưới chân trời; mèo con chớp mắt, đeo ba lô, chuông cổ và khăn quàng. Game hiển thị toàn màn hình trên điện thoại và máy tính, có nút tạm dừng, bật/tắt âm thanh và đồ họa Cao/Thấp cho máy yếu; kỷ lục được lưu trên máy của bạn. Miễn phí, không quảng cáo, không mua trong ứng dụng và không cần cài đặt.",
     "features": [
       "Chạm, bấm chuột, Space hoặc phím ↑ để nhảy; giữ lâu nhảy cao hơn",
       "Hỗ trợ nhảy muộn và đệm phím nhảy để cú nhảy luôn công bằng",
-      "Ăn sao +25 điểm, tốc độ tăng dần tới trần 2,0× hiện rõ trên màn hình",
-      "Hiển thị full màn hình, có nút Toàn màn hình, tạm dừng và bật/tắt âm thanh",
-      "Đồ họa Cao/Thấp cho máy yếu, kỷ lục lưu trên máy",
-      "Không quảng cáo, không mua trong ứng dụng, không cần cài đặt"
+      "Ăn sao +25 điểm, tốc độ tăng dần tới trần 2,0× hiện rõ trên HUD",
+      "Mèo con và khung cảnh mây hoàng hôn: đảo chùa bay, đèn lồng, cánh hoa rơi",
+      "Toàn màn hình, tạm dừng, bật/tắt âm thanh, đồ họa Cao/Thấp cho máy yếu",
+      "Kỷ lục lưu trên máy; miễn phí, không quảng cáo, không cần cài đặt"
     ],
     "icon": "/images/games/nhay-qua-may/icon.svg",
-    "banner": "/images/games/nhay-qua-may/banner.svg",
-    "shareImage": "/og-image.png",
-    "shareDescription": "Chơi Nhảy Qua Mây trên trình duyệt, không cần cài đặt: chạm/giữ để mèo con nhảy qua mây hoàng hôn, ăn sao +25, tốc độ tăng tới trần 2,0×, kỷ lục lưu trên máy. Miễn phí, không quảng cáo trên Lẩu Game.",
+    "banner": "/images/games/nhay-qua-may/thumbnail.svg",
+    "shareImage": "/images/games/nhay-qua-may/thumbnail.svg",
+    "shareDescription": "Chơi Nhảy Qua Mây trên trình duyệt: chạm/giữ để mèo con nhảy qua mây hoàng hôn, ăn sao +25, tốc độ tăng tới trần 2,0× hiện trên HUD, kỷ lục lưu trên máy. Miễn phí, không quảng cáo, không cần cài đặt trên Lẩu Game.",
     "screenshots": [
       "/images/games/nhay-qua-may/shot-1.svg",
       "/images/games/nhay-qua-may/shot-2.svg",

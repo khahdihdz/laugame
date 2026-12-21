@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import PlayFrame from "@/components/PlayFrame";
 import { PUBLISHED_GAMES, getGame } from "@/lib/games";
 import { SITE_NAME, siteUrl } from "@/lib/site";
+import { normalizeRoomCode } from "@/lib/room-code";
 
 const CONTROLS: Record<string, string> = {
   "co-ty-phu-3d": "Chọn 2–4 người chơi (đấu bot, chung máy hoặc online bằng mã phòng), chọn quân cờ 3D rồi bấm Bắt đầu. Tới lượt bấm Tung xúc xắc, mua đất, xây nhà theo bộ màu và dùng nút Toàn bàn / Theo quân 3D để đổi góc camera.",
@@ -13,10 +14,45 @@ export function generateStaticParams() {
   return PUBLISHED_GAMES.filter((g) => g.fileType === "Web").map((g) => ({ slug: g.slug }));
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ slug: string }>;
+  searchParams: Promise<{ room?: string | string[] }>;
+}): Promise<Metadata> {
   const { slug } = await params;
   const game = getGame(slug);
   if (!game || game.fileType !== "Web") return { title: "Không tìm thấy game" };
+  // Link mời vào phòng chờ Cờ Tỷ Phú 3D (?room=XXXXX): thẻ chia sẻ riêng
+  // cho phòng, mã hợp lệ mới dùng, mã rác rơi về thẻ game thường ở dưới.
+  const roomCode =
+    game.slug === "co-ty-phu-3d" ? normalizeRoomCode((await searchParams).room) : null;
+  if (roomCode) {
+    const title = `Vào phòng chờ Cờ Tỷ Phú 3D — Mã phòng ${roomCode} | ${SITE_NAME}`;
+    const description = `Bạn được mời vào phòng chờ Cờ Tỷ Phú 3D trên ${SITE_NAME}. Bấm link để vào phòng ${roomCode}, chọn quân cờ và chờ chủ phòng bắt đầu — chơi ngay trên trình duyệt, miễn phí, không cần cài đặt.`;
+    const image = {
+      url: `${siteUrl()}/phong-cho/${roomCode}`,
+      width: 1200,
+      height: 630,
+      alt: `Phòng chờ Cờ Tỷ Phú 3D — mã phòng ${roomCode}`,
+    };
+    return {
+      title: { absolute: title },
+      description,
+      alternates: { canonical: `/choi/${game.slug}?room=${roomCode}` },
+      openGraph: {
+        type: "website",
+        locale: "vi_VN",
+        siteName: SITE_NAME,
+        url: `${siteUrl()}/choi/${game.slug}?room=${roomCode}`,
+        title,
+        description,
+        images: [image],
+      },
+      twitter: { card: "summary_large_image", title, description, images: [image.url] },
+    };
+  }
   const title = `Chơi ${game.name} trên trình duyệt — không cần cài đặt`;
   if (!game.shareImage && !game.shareDescription) {
     return { title: `Chơi ${game.name}`, description: game.shortDescription };
@@ -45,9 +81,24 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   };
 }
 
-export default async function PlayGamePage({ params }: { params: Promise<{ slug: string }> }) {
+export default async function PlayGamePage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ slug: string }>;
+  searchParams: Promise<{ room?: string | string[] }>;
+}) {
   const { slug } = await params;
   const game = getGame(slug);
   if (!game || game.fileType !== "Web") notFound();
-  return <PlayFrame slug={game.slug} name={game.name} controls={CONTROLS[game.slug] ?? game.shortDescription} />;
+  const roomCode =
+    game.slug === "co-ty-phu-3d" ? normalizeRoomCode((await searchParams).room) : null;
+  return (
+    <PlayFrame
+      slug={game.slug}
+      name={game.name}
+      controls={CONTROLS[game.slug] ?? game.shortDescription}
+      roomCode={roomCode}
+    />
+  );
 }

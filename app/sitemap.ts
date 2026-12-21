@@ -4,7 +4,7 @@ import { siteUrl } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = siteUrl();
-  const staticPages = ["", "/choi", "/games", "/huong-dan-cai-dat", "/gioi-thieu", "/dieu-khoan"];
+  const staticPages = ["", "/choi", "/games", "/gioi-thieu", "/dieu-khoan"];
   return [
     ...staticPages.map((path) => ({
       url: `${base}${path}`,

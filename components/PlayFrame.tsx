@@ -3,7 +3,17 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
-export default function PlayFrame({ slug, name, controls }: { slug: string; name: string; controls: string }) {
+export default function PlayFrame({
+  slug,
+  name,
+  controls,
+  roomCode,
+}: {
+  slug: string;
+  name: string;
+  controls: string;
+  roomCode?: string | null;
+}) {
   const frameRef = useRef<HTMLIFrameElement>(null);
   const [barOpen, setBarOpen] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
@@ -55,7 +65,7 @@ export default function PlayFrame({ slug, name, controls }: { slug: string; name
       {barOpen && <p className="pb-2 text-sm text-muted">{controls}</p>}
       <iframe
         ref={frameRef}
-        src={`/choi/${slug}/index.html`}
+        src={`/choi/${slug}/index.html${roomCode ? `?room=${roomCode}` : ""}`}
         title={`Chơi ${name}`}
         allow="fullscreen"
         allowFullScreen
