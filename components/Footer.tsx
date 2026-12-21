@@ -12,7 +12,7 @@ export default function Footer() {
           <p className="mt-2 text-sm text-muted">{SITE_SUBTITLE}. Không cần tài khoản để chơi game.</p>
         </div>
         <nav aria-label="Liên kết cuối trang" className="grid min-w-0 grid-cols-1 content-start gap-1 text-sm">
-          <Link className="flex min-h-11 items-center font-bold hover:underline" href="/choi">🎮 Chơi ngay trên trình duyệt</Link>
+          <Link className="flex min-h-11 items-center font-bold hover:underline" href="/play">🎮 Chơi ngay trên trình duyệt</Link>
           <Link className="flex min-h-11 items-center hover:underline" href="/games">Tất cả game</Link>
           <Link className="flex min-h-11 items-center hover:underline" href="/gioi-thieu">Giới thiệu</Link>
           <Link className="flex min-h-11 items-center hover:underline" href="/dieu-khoan">Điều khoản &amp; quyền sở hữu</Link>

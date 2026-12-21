@@ -7,7 +7,7 @@ import { SITE_NAME } from "@/lib/site";
 
 const NAV = [
   { href: "/", label: "Trang chủ" },
-  { href: "/choi", label: "🎮 Chơi ngay" },
+  { href: "/play", label: "🎮 Chơi ngay" },
   { href: "/#moi-cap-nhat", label: "Game mới" },
   { href: "/#game-hot", label: "Game hot" },
   { href: "/#the-loai", label: "Thể loại" },

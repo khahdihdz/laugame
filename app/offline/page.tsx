@@ -13,10 +13,10 @@ export default function OfflinePage() {
         menu game.
       </p>
       <div className="mt-6 flex flex-wrap justify-center gap-3">
-        <Link href="/choi" className="flex min-h-11 items-center rounded-xl bg-accent px-5 font-extrabold text-accentink">
+        <Link href="/play" className="flex min-h-11 items-center rounded-xl bg-accent px-5 font-extrabold text-accentink">
           🎮 Về menu game
         </Link>
-        <Link href="/choi" className="flex min-h-11 items-center rounded-xl border border-line bg-surface px-5 font-bold">
+        <Link href="/play" className="flex min-h-11 items-center rounded-xl border border-line bg-surface px-5 font-bold">
           ↻ Thử lại
         </Link>
       </div>

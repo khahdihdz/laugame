@@ -3,14 +3,14 @@
 **Mỗi game một món, nhúng vào là chơi**
 Game thật chơi trực tiếp trên trình duyệt — rõ phiên bản, rõ dung lượng, rõ nguồn.
 
-Website game tiếng Việt: menu chơi ngay tại `/choi` cài được thành PWA và chơi offline sau lần mở đầu, tìm kiếm không dấu, lọc theo thể loại/ngôn ngữ/định dạng/offline, trang chi tiết từng game với phiên bản, dung lượng, SHA-256 và changelog. Hiện có 2 game thật (Cờ Tỷ Phú 3D và Nhảy Qua Mây), cả hai chơi trực tiếp trên trình duyệt; không cần tài khoản, không cần database.
+Website game tiếng Việt: menu chơi ngay tại `/play` cài được thành PWA và chơi offline sau lần mở đầu, tìm kiếm không dấu, lọc theo thể loại/ngôn ngữ/định dạng/offline, trang chi tiết từng game với phiên bản, dung lượng, SHA-256 và changelog. Hiện có 2 game thật (Cờ Tỷ Phú 3D và Nhảy Qua Mây), cả hai chơi trực tiếp trên trình duyệt; không cần tài khoản, không cần database.
 
 ## Công nghệ
 
 - Next.js 16 (App Router) + React 19 + TypeScript
 - Tailwind CSS 4
 - Dữ liệu game trong `data/games.json`, trang game static-generate khi build
-- Game Web nằm trong `public/choi/<slug>/index.html`; nếu sau này đăng game APK/XAPK thì không host file cài đặt trong repo/Vercel, chỉ giữ metadata và link tải ngoài (GitHub Releases, Gofile, Pixeldrain, trang chính thức)
+- Game Web nằm trong `public/play/<slug>/index.html`; nếu sau này đăng game APK/XAPK thì không host file cài đặt trong repo/Vercel, chỉ giữ metadata và link tải ngoài (GitHub Releases, Gofile, Pixeldrain, trang chính thức)
 
 ## Chạy ở máy local
 
@@ -90,7 +90,7 @@ Quy ước dữ liệu:
 
 - `slug`: duy nhất, chữ thường không dấu, số và dấu gạch ngang; là URL `/game/<slug>`.
 - `categories`: một hoặc nhiều trong `hanh-dong`, `nhap-vai`, `chien-thuat`, `dua-xe`, `giai-do`, `mo-phong`, `the-thao`, `phieu-luu`, `indie`, `viet-hoa`.
-- `fileType`: `Web` (chơi trực tiếp, `downloadLinks[].url` là đường dẫn local `/choi/<slug>/index.html`), `APK`, `XAPK` hoặc `APKS`. `fileSizeBytes`: dung lượng file tính bằng byte (web tự hiển thị MB/GB).
+- `fileType`: `Web` (chơi trực tiếp, `downloadLinks[].url` là đường dẫn local `/play/<slug>/index.html`), `APK`, `XAPK` hoặc `APKS`. `fileSizeBytes`: dung lượng file tính bằng byte (web tự hiển thị MB/GB).
 - `sha256`: mã SHA-256 thật của file tải (64 ký tự hex) hoặc `null` nếu chưa có — web sẽ ghi “Chưa cập nhật”, không bịa mã.
 - `downloadLinks[].url`: game Web dùng đường dẫn local trong `public/`; game tải ngoài bắt buộc HTTPS thật. Link đầu tiên là nút chính, các link sau là dự phòng.
 - `rating`/`downloads`: chỉ điền số liệu thật; chưa có thì để `rating: null`, `downloads: 0` — web ghi “Chưa có đánh giá”/“Chưa ghi nhận lượt tải”, không hiển thị số bịa.
@@ -121,14 +121,14 @@ Không cần token Vercel, không cần Vercel CLI, không cần server riêng.
 
 ```text
 laugame/
-├─ app/                        # Trang chủ, /choi, /games, /the-loai/[slug], /game/[slug],
+├─ app/                        # Trang chủ, /play, /games, /the-loai/[slug], /game/[slug],
 │                              # /tim-kiem, hướng dẫn, điều khoản, giới thiệu, 404,
 │                              # sitemap.ts, robots.ts, manifest.ts
 ├─ components/                 # Header, Footer, GameCard, GameExplorer (lọc/sắp xếp),
 │                              # Gallery, ShareAndCopy, LatestGames
 ├─ data/games.json             # Toàn bộ dữ liệu game
 ├─ lib/                        # Đọc dữ liệu, tìm kiếm không dấu, format dung lượng/ngày
-├─ public/choi/<slug>/         # file game Web chơi trực tiếp
+├─ public/play/<slug>/         # file game Web chơi trực tiếp
 ├─ public/images/games/<slug>/ # icon, banner, screenshot từng game
 ├─ public/sw.js                # service worker PWA (tăng VERSION khi đổi dữ liệu game)
 ├─ public/icon.svg, og-image.svg
@@ -152,4 +152,4 @@ laugame/
 - Chưa có backend đếm lượt chơi/lượt tải thật: `downloads` là số ghi trong dữ liệu, sửa tay khi có số liệu thật.
 - Thêm/sửa game bằng cách sửa `data/games.json` rồi push lên `main`; web chỉ tập trung đăng game, không còn hệ thống bài viết/blog hay trang quản trị.
 - Báo link hỏng qua nút Facebook `https://facebook.com/khahdihdz`, chưa có form gửi dữ liệu vì chưa có backend.
-- PWA có manifest + service worker (`public/sw.js`) cache menu `/choi` và file game để chơi offline sau lần mở đầu; khi đổi danh sách game phải tăng `VERSION` trong `sw.js` để người dùng cũ nhận bản mới.
+- PWA có manifest + service worker (`public/sw.js`) cache menu `/play` và file game để chơi offline sau lần mở đầu; khi đổi danh sách game phải tăng `VERSION` trong `sw.js` để người dùng cũ nhận bản mới.

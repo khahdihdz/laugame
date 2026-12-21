@@ -62,7 +62,7 @@
       {
         "label": "Chơi ngay",
         "provider": "Lẩu Game",
-        "url": "/choi/co-ty-phu-3d/index.html"
+        "url": "/play/co-ty-phu-3d/index.html"
       }
     ],
     "changelog": [
@@ -163,7 +163,7 @@
       {
         "label": "Chơi ngay",
         "provider": "Lẩu Game",
-        "url": "/choi/nhay-qua-may/index.html"
+        "url": "/play/nhay-qua-may/index.html"
       }
     ],
     "changelog": [

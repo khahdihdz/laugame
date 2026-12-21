@@ -56,7 +56,7 @@ export default function PlayMenu({ games }: { games: Game[] }) {
           {visible.map((game) => (
             <li key={game.slug} className="min-w-0">
               <div className="flex h-full min-w-0 flex-col items-center rounded-2xl border border-line bg-surface p-1.5 text-center sm:p-3">
-                <Link href={`/choi/${game.slug}`} aria-label={`Chơi ngay ${game.name}`} className="mx-auto block w-full max-w-12 sm:max-w-24">
+                <Link href={`/play/${game.slug}`} aria-label={`Chơi ngay ${game.name}`} className="mx-auto block w-full max-w-12 sm:max-w-24">
                   <Image
                     src={game.icon}
                     alt=""
@@ -73,7 +73,7 @@ export default function PlayMenu({ games }: { games: Game[] }) {
                   {formatSize(game.fileSizeBytes)}{game.offline ? " · Offline" : ""}
                 </p>
                 <Link
-                  href={`/choi/${game.slug}`}
+                  href={`/play/${game.slug}`}
                   className="mt-2 flex min-h-9 w-full items-center justify-center whitespace-nowrap rounded-xl bg-accent px-0.5 pt-0 text-[11px] font-extrabold text-accentink sm:mt-3 sm:min-h-11 sm:px-2 sm:text-sm"
                 >
                   <span aria-hidden="true" className="hidden sm:inline">▶&nbsp;</span>Chơi ngay

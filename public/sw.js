@@ -1,16 +1,16 @@
 /* Lẩu Game — service worker cho menu chơi trực tiếp + PWA.
    Không cache /admin, /api/ hay dữ liệu đăng nhập. */
-const VERSION = "laugame-pwa-v12";
+const VERSION = "laugame-pwa-v13";
 const STATIC_CACHE = VERSION + "-static";
 const PAGE_CACHE = VERSION + "-pages";
 const PRECACHE = [
-  "/choi",
+  "/play",
   "/offline",
   "/manifest.webmanifest",
   "/logo.png",
   "/icon.svg",
-  "/choi/co-ty-phu-3d/index.html",
-  "/choi/nhay-qua-may/index.html",
+  "/play/co-ty-phu-3d/index.html",
+  "/play/nhay-qua-may/index.html",
   "/images/games/co-ty-phu-3d/icon.svg",
   "/images/games/nhay-qua-may/icon.svg",
   "/images/games/co-ty-phu-3d/thumbnail.svg?v=2",
@@ -63,8 +63,8 @@ self.addEventListener("fetch", (event) => {
         .catch(async () => {
           const cached = await caches.match(event.request, { ignoreSearch: true });
           if (cached) return cached;
-          const menu = await caches.match("/choi");
-          if (url.pathname.startsWith("/choi") && menu) return menu;
+          const menu = await caches.match("/play");
+          if (url.pathname.startsWith("/play") && menu) return menu;
           return caches.match("/offline");
         }),
     );

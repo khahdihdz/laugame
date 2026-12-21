@@ -41,7 +41,7 @@ export default function PlayFrame({
   return (
     <div className="mx-auto w-full max-w-6xl px-2 pb-4 sm:px-4">
       <div className="flex min-h-11 flex-wrap items-center gap-2 py-2">
-        <Link href="/choi" className="flex min-h-11 items-center rounded-lg border border-line bg-surface px-3 text-sm font-bold">
+        <Link href="/play" className="flex min-h-11 items-center rounded-lg border border-line bg-surface px-3 text-sm font-bold">
           ← Menu game
         </Link>
         <h1 className="min-w-0 flex-1 truncate text-base font-extrabold sm:text-lg">{name}</h1>
@@ -65,7 +65,7 @@ export default function PlayFrame({
       {barOpen && <p className="pb-2 text-sm text-muted">{controls}</p>}
       <iframe
         ref={frameRef}
-        src={`/choi/${slug}/index.html${roomCode ? `?room=${roomCode}` : ""}`}
+        src={`/play/${slug}/index.html${roomCode ? `?room=${roomCode}` : ""}`}
         title={`Chơi ${name}`}
         allow="fullscreen"
         allowFullScreen

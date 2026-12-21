@@ -4,7 +4,7 @@ import { siteUrl } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = siteUrl();
-  const staticPages = ["", "/choi", "/games", "/gioi-thieu", "/dieu-khoan"];
+  const staticPages = ["", "/play", "/games", "/gioi-thieu", "/dieu-khoan"];
   return [
     ...staticPages.map((path) => ({
       url: `${base}${path}`,
@@ -17,7 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     })),
     ...PUBLISHED_GAMES.filter((g) => g.fileType === "Web").map((game) => ({
-      url: `${base}/choi/${game.slug}`,
+      url: `${base}/play/${game.slug}`,
       lastModified: new Date(`${game.updatedAt}T00:00:00Z`),
       changeFrequency: "weekly" as const,
       priority: 0.9,
