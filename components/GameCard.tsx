@@ -3,9 +3,10 @@ import Link from "next/link";
 import { categoryName, formatSize, isVietnamese, type Game } from "@/lib/games";
 
 /**
- * Ô icon game kiểu màn hình chính điện thoại: icon lớn bo góc ở trên,
- * tên game ở dưới, một dòng thông tin ngắn và nút hành động nhanh.
- * Toàn bộ chi tiết (phiên bản, Android, ngày cập nhật…) nằm ở trang game.
+ * Thẻ game: ảnh thumbnail 1200×630 (cảnh game kèm mẫu nữ) phủ đầu thẻ
+ * đúng tỉ lệ, không cắt; dưới là tên, một dòng thông tin ngắn, nhãn và
+ * nút hành động nhanh. Icon vuông lớn bỏ đi để thẻ không quá dài —
+ * thumbnail đã mang tên game và hình ảnh nhận diện.
  */
 export default function GameCard({ game }: { game: Game }) {
   const badges: string[] = [];
@@ -17,31 +18,33 @@ export default function GameCard({ game }: { game: Game }) {
   const playUrl = game.downloadLinks[0]?.url ?? `/game/${game.slug}`;
 
   return (
-    <article className="flex h-full w-full min-w-0 flex-col items-center rounded-3xl border border-line bg-surface px-2 py-3 text-center shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-lg focus-within:ring-2 focus-within:ring-accent sm:px-3 sm:py-4">
+    <article className="flex h-full w-full min-w-0 flex-col overflow-hidden rounded-3xl border border-line bg-surface text-center shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-lg focus-within:ring-2 focus-within:ring-accent">
       <Link
         href={`/game/${game.slug}`}
         className="flex w-full min-w-0 flex-col items-center"
         aria-label={`Xem chi tiết ${game.name}`}
       >
         <Image
-          src={game.icon}
-          alt=""
-          width={96}
-          height={96}
-          sizes="(max-width: 640px) 64px, (max-width: 1024px) 80px, 96px"
-          className="h-16 w-16 shrink-0 rounded-[22%] shadow-md ring-1 ring-line sm:h-20 sm:w-20 lg:h-24 lg:w-24"
+          src={game.banner}
+          alt={`Ảnh thumbnail ${game.name} kèm mẫu nữ giới thiệu game`}
+          width={1200}
+          height={630}
+          sizes="(max-width: 640px) 33vw, (max-width: 1024px) 25vw, 220px"
+          className="aspect-[1200/630] w-full shrink-0 object-cover"
         />
-        <h3 className="mt-2 line-clamp-2 min-h-10 w-full text-sm font-bold leading-snug [overflow-wrap:anywhere] sm:text-base">
-          {game.name}
-        </h3>
-        <p className="mt-0.5 w-full truncate text-xs text-muted">
-          {game.categories[0] ? `${categoryName(game.categories[0])} · ` : ""}
-          {formatSize(game.fileSizeBytes)}
-        </p>
+        <div className="flex w-full min-w-0 flex-col items-center px-2 pt-2 sm:px-3">
+          <h3 className="line-clamp-2 min-h-10 w-full text-sm font-bold leading-snug [overflow-wrap:anywhere] sm:text-base">
+            {game.name}
+          </h3>
+          <p className="mt-0.5 w-full truncate text-xs text-muted">
+            {game.categories[0] ? `${categoryName(game.categories[0])} · ` : ""}
+            {formatSize(game.fileSizeBytes)}
+          </p>
+        </div>
       </Link>
 
       {badges.length > 0 && (
-        <ul className="mt-1.5 flex flex-wrap justify-center gap-1" aria-label="Nhãn game">
+        <ul className="mt-1.5 flex flex-wrap justify-center gap-1 px-2" aria-label="Nhãn game">
           {badges.map((b) => (
             <li
               key={b}
@@ -53,7 +56,7 @@ export default function GameCard({ game }: { game: Game }) {
         </ul>
       )}
 
-      <div className="mt-auto w-full pt-2.5">
+      <div className="mt-auto w-full px-2 pb-2.5 pt-2.5 sm:px-3 sm:pb-3">
         <Link
           href={isWeb ? playUrl : `/game/${game.slug}#tai-xuong`}
           aria-label={isWeb ? `Chơi ngay ${game.name}` : `Tải ${game.fileType} ${game.name}`}

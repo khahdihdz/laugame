@@ -55,18 +55,19 @@ export default function PlayMenu({ games }: { games: Game[] }) {
         <ul className="mt-4 grid grid-cols-3 gap-3 sm:grid-cols-4 sm:gap-4 lg:grid-cols-5" role="list">
           {visible.map((game) => (
             <li key={game.slug} className="h-full min-w-0">
-              <div className="flex h-full min-w-0 flex-col items-center rounded-3xl border border-line bg-surface p-2.5 text-center shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-lg focus-within:ring-2 focus-within:ring-accent sm:p-3">
-                <Link href={`/play/${game.slug}`} aria-label={`Chơi ngay ${game.name}`} className="mx-auto block w-full max-w-16 sm:max-w-20 lg:max-w-24">
+              <div className="flex h-full min-w-0 flex-col items-center overflow-hidden rounded-3xl border border-line bg-surface text-center shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-lg focus-within:ring-2 focus-within:ring-accent">
+                <Link href={`/play/${game.slug}`} aria-label={`Chơi ngay ${game.name}`} className="block w-full">
                   <Image
-                    src={game.icon}
-                    alt=""
-                    width={512}
-                    height={512}
-                    className="aspect-square w-full rounded-[26%] border border-line object-cover"
+                    src={game.banner}
+                    alt={`Ảnh thumbnail ${game.name} kèm mẫu nữ giới thiệu game`}
+                    width={1200}
+                    height={630}
+                    sizes="(max-width: 640px) 33vw, (max-width: 1024px) 25vw, 220px"
+                    className="aspect-[1200/630] w-full object-cover"
                   />
                 </Link>
-                <p className="mt-2 line-clamp-2 min-h-10 w-full text-sm font-bold leading-snug [overflow-wrap:anywhere] sm:text-base">{game.name}</p>
-                <p className="mt-0.5 w-full truncate text-xs text-muted">
+                <p className="mt-2 line-clamp-2 min-h-10 w-full px-2 text-sm font-bold leading-snug [overflow-wrap:anywhere] sm:px-3 sm:text-base">{game.name}</p>
+                <p className="mt-0.5 w-full truncate px-2 text-xs text-muted sm:px-3">
                   {game.categories[0] ? `${categoryName(game.categories[0])} · ` : ""}
                   {formatSize(game.fileSizeBytes)}
                 </p>
@@ -74,12 +75,14 @@ export default function PlayMenu({ games }: { games: Game[] }) {
                   <span className="mt-1.5 rounded-full bg-chip px-1.5 py-0.5 text-[10px] font-semibold leading-tight">Offline</span>
                 )}
                 <div className="h-2.5 shrink-0" aria-hidden="true" />
-                <Link
-                  href={`/play/${game.slug}`}
-                  className="mt-auto flex min-h-11 w-full items-center justify-center whitespace-nowrap rounded-full bg-accent px-2 pt-0 text-sm font-extrabold text-accentink transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-                >
-                  <span aria-hidden="true">▶&nbsp;</span>Chơi ngay
-                </Link>
+                <div className="mt-auto w-full px-2 pb-2.5 sm:px-3 sm:pb-3">
+                  <Link
+                    href={`/play/${game.slug}`}
+                    className="flex min-h-11 w-full items-center justify-center whitespace-nowrap rounded-full bg-accent px-2 text-sm font-extrabold text-accentink transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  >
+                    <span aria-hidden="true">▶&nbsp;</span>Chơi ngay
+                  </Link>
+                </div>
               </div>
             </li>
           ))}

@@ -124,7 +124,7 @@ export default async function GameDetailPage({
     name: game.name,
     description: game.shortDescription,
     url: `${siteUrl()}/game/${game.slug}`,
-    image: `${siteUrl()}${game.banner}`,
+    image: `${siteUrl()}${game.shareImage ?? game.banner}`,
     author: { "@type": "Organization", name: game.developer },
     genre: game.categories.map(categoryName),
     gamePlatform: "Web browser",
@@ -145,7 +145,7 @@ export default async function GameDetailPage({
         <span className="text-ink">{game.name}</span>
       </nav>
 
-      <div className="relative mt-4 aspect-video overflow-hidden rounded-2xl border border-line bg-surface2">
+      <div className="relative mt-4 aspect-[1200/630] overflow-hidden rounded-2xl border border-line bg-surface2">
         <Image src={game.banner} alt={`Ảnh bìa ${game.name}`} fill priority sizes="(max-width: 1152px) 100vw, 1152px" className="object-cover" />
       </div>
 
