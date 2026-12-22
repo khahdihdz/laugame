@@ -211,6 +211,57 @@ body:fullscreen,body:-webkit-full-screen{background:#0b2233}
  #topbar{top:calc(6px + env(safe-area-inset-top,0px));right:calc(6px + env(safe-area-inset-right,0px))}
  #cambar{top:calc(52px + env(safe-area-inset-top,0px))}
 }
+
+/* Bảng thiết lập thu gọn: chọn Chơi đơn / Chơi online, chỉ hiện chế độ đang chọn */
+#setup{display:flex;flex-direction:column;overflow:hidden;width:min(400px,94vw);max-height:calc(100dvh - 24px);padding:12px 14px 10px}
+#setupHead{display:flex;align-items:baseline;gap:8px;margin-bottom:8px}
+#setupHead h1{font-size:1.28rem;margin:0}
+#setupHead .ver{font-size:.72rem;font-weight:800;color:#93aec2}
+#modeTabs{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:9px}
+.modeTab{min-height:52px;padding:7px 10px;text-align:left;border-radius:14px;line-height:1.25}
+.modeTab b{display:block;font-size:.98rem}
+.modeTab small{display:block;font-size:.7rem;font-weight:600;color:#b9cfdd;margin-top:1px}
+.modeTab.on{background:linear-gradient(180deg,#ffb03a,#f07f13);color:#2a1500;box-shadow:0 4px 14px rgba(240,127,19,.4)}
+.modeTab.on small{color:#5c3400}
+#setupScroll{overflow-y:auto;min-height:0;scrollbar-width:thin;padding-right:1px}
+#setup[data-mode="solo"] #onlineSection{display:none}
+#setup[data-mode="online"] #soloPanel{display:none}
+#onlineSection{margin-top:0;border-top:0;padding-top:0}
+#onlineSection h2{display:none}
+.setupRow{margin-bottom:7px}
+.setupRow label{min-width:0;font-size:.74rem}
+.setupRow select{min-height:35px
+.prow{margin-bottom:5px}
+.prow .pdot{width:26px;height:26px;flex-basis:26px}
+.prow input[type=text],.prow select{min-height:34px;font-size:.86rem}
+#startBtn{min-height:48px;margin-top:5px;position:sticky;bottom:0;z-index:2}
+#setup .hint{display:block;font-size:.7rem;margin:7px 0 0;line-height:1.4}
+.onlineGrid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:7px}
+.onlineGrid label{min-width:0;font-size:.74rem}
+.onlineGrid label.codeLabel{grid-column:1/-1}
+.onlineGrid input,.onlineGrid select{min-height:37px}
+.onlineBtns button{min-height:44px}
+.onlineLimits{font-size:.72rem;margin:7px 0 0;line-height:1.4}
+.onlineStatus{margin:6px 0 0}
+#lobbyStartBtn{position:sticky;bottom:0;z-index:2}
+#setupFooter{border-top:1px solid rgba(255,255,255,.13);margin-top:9px;padding-top:8px}
+#setupCommon{display:flex;gap:6px;align-items:center}
+#setupCommon label{font-weight:800;font-size:.82rem;flex:0 0 auto}
+#setupQuality{flex:1 1 92px;min-width:0;min-height:38px;padding:5px 6px;font-size:.84rem}
+#setupFsBtn{width:auto;flex:0 1 auto;min-height:38px;margin-top:0;padding:6px 9px;font-size:.8rem;white-space:nowrap}
+#setupLoadBtn{flex:0 0 auto;min-height:38px;padding:6px 9px;font-size:.8rem;white-space:nowrap}
+#qualityNote{margin:5px 1px 0;font-size:.7rem;line-height:1.35}
+@media (max-width:700px){
+ #setup{width:96vw;max-height:55dvh;padding:10px 12px 8px}
+ #setupHead{margin-bottom:6px}
+ #setupHead h1{font-size:1.12rem}
+ .modeTab{min-height:46px;padding:6px 9px}
+ .modeTab b{font-size:.92rem}
+ #modeTabs{margin-bottom:7px}
+ #setup .hint{font-size:.68rem}
+ #setupCommon label{display:none}
+ #qualityNote{font-size:.68rem}
+}
 </style>
 </head>
 <body class="setup-open">
@@ -254,9 +305,14 @@ body:fullscreen,body:-webkit-full-screen{background:#0b2233}
   </div>
 </div>
 
-<section id="setup">
-  <h1>CỜ TỶ PHÚ <span>3D</span></h1>
-  <p class="lead">Mua đất khắp Việt Nam, xây nhà, dựng khách sạn và thu tiền thuê. Người cuối cùng còn tiền sẽ thắng!</p>
+<section id="setup" data-mode="solo">
+  <div id="setupHead"><h1>CỜ TỶ PHÚ <span>3D</span></h1><span class="ver">v1.4.1</span></div>
+  <div id="modeTabs" role="tablist" aria-label="Chọn chế độ chơi">
+    <button id="modeSoloBtn" class="modeTab on" role="tab" aria-selected="true"><b>🎲 Chơi đơn</b><small>Đấu bot · chung một máy</small></button>
+    <button id="modeOnlineBtn" class="modeTab" role="tab" aria-selected="false"><b>🌐 Chơi online</b><small>Mã phòng với bạn bè</small></button>
+  </div>
+  <div id="setupScroll">
+  <div id="soloPanel">
   <div class="setupRow">
     <label>Số người chơi (2–4)
       <select id="numPlayers"><option>2</option><option>3</option><option selected>4</option></select>
@@ -271,17 +327,8 @@ body:fullscreen,body:-webkit-full-screen{background:#0b2233}
   </div>
   <div id="playerRows"></div>
   <button id="startBtn" class="primary">▶ Bắt đầu chơi</button>
-  <button id="setupFsBtn" aria-pressed="false" title="Bật/tắt hiển thị toàn màn hình, ẩn thanh địa chỉ trình duyệt">⛶ Toàn màn hình</button>
-  <div id="setupQualityRow">
-    <label for="setupQuality">Đồ họa</label>
-    <select id="setupQuality" aria-label="Chất lượng đồ họa">
-      <option value="light">Nhẹ · 1× — mượt, ít tốn pin</option>
-      <option value="medium">Vừa · 1,25× — cân bằng</option>
-      <option value="hd" selected>HD · 2× — nét nhất, tốn pin hơn</option>
-    </select>
+  <p class="hint">“Người” = chơi chung một máy · “Bot” = máy điều khiển. Chạm vào ô đất để xem giá và tiền thuê.</p>
   </div>
-  <p id="qualityNote">HD kết xuất tới 2× độ phân giải màn hình (có trần tổng điểm ảnh), chữ trên ô 1024px, bóng mềm 2048. Mức HD tốn pin và nóng máy hơn; nếu khung hình tụt kéo dài, game tự hạ độ phân giải theo bậc và báo cho bạn, không tự nâng vượt mức bạn chọn.</p>
-  <p class="hint">Chọn “Người” để chơi hotseat nhiều người trên cùng máy, hoặc để máy làm “Bot”. Qua ô Bắt Đầu nhận lương 200. Camera mặc định chạy theo sau quân (Theo quân 3D) để đọc rõ tên ô phía trước; bấm Toàn bàn để xem tổng thể, Tự do để kéo xoay/zoom (giới hạn 6–30). Chạm vào ô đất để xem giá và tiền thuê. Bấm Bắt đầu chơi, màn chơi tự chuyển toàn màn hình; nút Toàn màn hình để bật/tắt thủ công.</p>
   <div id="onlineSection">
     <h2>🌐 Chơi <span>online</span> với bạn bè</h2>
     <div class="onlineGrid">
@@ -291,7 +338,7 @@ body:fullscreen,body:-webkit-full-screen{background:#0b2233}
       <label>Quân cờ của bạn
         <select id="onlineToken" aria-label="Quân cờ của bạn khi chơi online"></select>
       </label>
-      <label>Mã phòng (khi vào phòng)
+      <label class="codeLabel">Mã phòng (khi vào phòng)
         <input type="text" id="onlineCode" maxlength="5" placeholder="VD: AB3K9" style="text-transform:uppercase" aria-label="Mã phòng online">
       </label>
     </div>
@@ -299,7 +346,7 @@ body:fullscreen,body:-webkit-full-screen{background:#0b2233}
       <button id="createRoomBtn" class="good">Tạo phòng</button>
       <button id="joinRoomBtn" class="primary">Vào phòng</button>
     </div>
-    <p class="onlineLimits">Giới hạn chơi online: tối đa 4 người một phòng; chủ phòng rời đi thì quyền chủ tự chuyển cho người còn lại vào sớm nhất, ván tiếp tục; game ưu tiên nối trực tiếp P2P; mạng chặn kết nối trực tiếp sẽ tự chuyển qua đường dự phòng của máy chủ phòng (chậm hơn một chút). Khách mất nối sẽ được bot tạm điều khiển ghế, nối lại cùng trình duyệt sẽ được trả ghế.</p>
+    <p class="onlineLimits">Tối đa 4 người/phòng · ưu tiên nối trực tiếp, mạng chặn tự qua đường dự phòng · chủ phòng rời đi tự chuyển host, ván tiếp tục.</p>
     <p class="onlineStatus" id="onlineStatus" role="status"></p>
     <button id="onlineRetry" class="small">Thử lại kết nối</button>
     <div id="onlineLobby">
@@ -336,6 +383,20 @@ body:fullscreen,body:-webkit-full-screen{background:#0b2233}
         <p class="onlineLimits" id="lobbyGuestHint"></p>
       </div>
     </div>
+  </div>
+  </div>
+  <div id="setupFooter">
+    <div id="setupCommon">
+      <label for="setupQuality">Đồ họa</label>
+      <select id="setupQuality" aria-label="Chất lượng đồ họa">
+        <option value="light">Nhẹ · 1×</option>
+        <option value="medium">Vừa · 1,25×</option>
+        <option value="hd" selected>HD · 2×</option>
+      </select>
+      <button id="setupFsBtn" aria-pressed="false" title="Bật/tắt hiển thị toàn màn hình, ẩn thanh địa chỉ trình duyệt">⛶ Toàn màn hình</button>
+      <button id="setupLoadBtn" title="Mở file lưu ván đã tải trước đó">Tải ván</button>
+    </div>
+    <p id="qualityNote">HD nét nhất, tốn pin/nóng máy hơn; máy yếu tự hạ nét.</p>
   </div>
 </section>
 
@@ -3500,7 +3561,7 @@ function showSetup(){
  if(typeof ONLINE!=="undefined"&&ONLINE.mode)onlineLeave(true);
  closeModal();
  document.body.classList.add("setup-open");
- $("setup").style.display="block";
+ $("setup").style.display="flex";
  $("bottombar").style.display="none";
  buildSetupRows();setupCamera(false);
 }
@@ -3808,6 +3869,7 @@ function onlineConnSummary(){
 function onlineRenderLobby(){
  var box=$("onlineLobby");if(!box)return;
  if(!ONLINE.mode){box.style.display="none";return}
+ if(typeof setSetupMode==="function")setSetupMode("online");
  box.style.display="block";
  $("onlineRoomCode").textContent=ONLINE.room||"—";
  var link=$("inviteLink");if(link)link.value=ONLINE.room?onlineInviteLink():"";
@@ -4991,11 +5053,7 @@ function onlineBindUI(){
   else if(savedRoom)$("onlineCode").value=savedRoom;
   if(roomParam){
    onlineSetStatus("Bạn được mời vào phòng "+roomParam+
-    ". Nhập tên, chọn quân rồi bấm Vào phòng.");
-   setTimeout(function(){
-    var sec=$("onlineSection");
-    if(sec)sec.scrollIntoView({behavior:"smooth",block:"start"});
-   },350);
+    ". Nhập tên, chọn quân rồi bấm Vào phòng.");    setSetupMode("online");
   }
  }catch(e){}
  $("createRoomBtn").onclick=function(){audioCtx();onlineCreateRoom()};
@@ -5096,7 +5154,19 @@ function bindFullscreen(){
  updateFsButtons();
 }
 /* ============ GẮN SỰ KIỆN + KHỞI ĐỘNG ============ */
+function setSetupMode(mode){
+ var setupEl=$("setup");if(!setupEl)return;
+ var m=mode==="online"?"online":"solo";setupEl.dataset.mode=m;
+ [["modeSoloBtn","solo"],["modeOnlineBtn","online"]].forEach(function(pair){
+  var b=$(pair[0]);if(!b)return;var on=pair[1]===m;
+  b.classList.toggle("on",on);b.setAttribute("aria-selected",on?"true":"false");
+ });
+}
 function bindUI(){
+ $("modeSoloBtn").onclick=function(){setSetupMode("solo")};
+ $("modeOnlineBtn").onclick=function(){setSetupMode("online")};
+ var setupLoadBtn=$("setupLoadBtn");
+ if(setupLoadBtn)setupLoadBtn.onclick=function(){enterFullscreen(true);$("loadFile").click()};
  bindFullscreen();
  if(typeof ONLINE!=="undefined")onlineBindUI();
  $("numPlayers").onchange=buildSetupRows;

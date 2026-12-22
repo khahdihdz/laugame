@@ -21,6 +21,7 @@
     "shortDescription": "Cờ tỷ phú 3D tiếng Việt trên bàn 40 ô địa danh: đồ họa HD 2×, quân và nhà 3D, tên + giá in rõ trên từng ô, camera chạy theo sau quân, chơi online bằng mã phòng — ngay trên trình duyệt, miễn phí.",
     "description": "Cờ Tỷ Phú 3D đưa bạn lên bàn cờ 40 ô địa danh Việt Nam với đồ họa 3D sống động: 6 mẫu quân cờ (ô tô, xe máy, máy bay, chó, mũ, thuyền) nhảy từng ô theo xúc xắc 3D, nhà cấp 1–4 và khách sạn mọc trên ô đất, tên và giá in lớn ngay trên mặt ô để bạn đọc rõ ở mọi góc camera. Trước ván đấu bạn nhìn toàn bộ bàn cờ, bấm Bắt đầu là màn chơi chuyển toàn màn hình và camera hạ thấp chạy theo sau quân ở góc nhìn thứ ba, tự vòng qua góc bàn; xúc xắc tung ở vùng trống phía trước quân và hiện rõ tổng điểm trước khi quân di chuyển.\n\nBạn chơi 2–4 người đấu bot, nhiều người chung một máy, hoặc online bằng mã phòng 5 ký tự: kết nối ưu tiên trực tiếp P2P, mạng chặn thì game tự chuyển đường dự phòng qua máy chủ phòng, có chat trong phòng, bot lấp ghế trống và tự chuyển quyền chủ phòng khi chủ cũ rời đi để ván không bị hủy. Luật đầy đủ gồm mua đất, tiền thuê, xây nhà đều theo bộ màu, bán nhà, cầm cố và chuộc lại, thẻ Cơ Hội/Khí Vận, nhà tù, đấu giá, giao dịch giữa người chơi và phá sản. Bạn lưu ván bằng file tải về máy và chọn đồ họa Nhẹ 1×, Vừa 1,25× hoặc HD 2× (chữ trên ô 1024px, bóng mềm 2048; HD tốn pin và nóng máy hơn, máy yếu game tự hạ độ phân giải theo bậc), tắt bóng/hiệu ứng nếu cần. Game chạy thẳng trên trình duyệt điện thoại và máy tính, miễn phí, không quảng cáo, không mua trong ứng dụng và không cần cài đặt.",
     "features": [
+      "Bảng thiết lập gọn: chọn Chơi đơn hoặc Chơi online ngay đầu bảng",
       "Bàn cờ 40 ô địa danh Việt Nam, tên và giá in lớn ngay trên mặt từng ô",
       "6 mẫu quân cờ 3D, nhà cấp 1–4 và khách sạn 3D trên ô đất",
       "Camera toàn bàn trước ván, hạ thấp chạy theo sau quân; xúc xắc 3D tung nơi dễ nhìn",
@@ -39,11 +40,11 @@
       "/images/games/co-ty-phu-3d/shot-2.svg",
       "/images/games/co-ty-phu-3d/shot-3.svg"
     ],
-    "version": "1.4.0",
+    "version": "1.4.1",
     "versionCode": null,
     "packageName": "",
     "fileType": "Web",
-    "fileSizeBytes": 1424412,
+    "fileSizeBytes": 1427420,
     "minAndroid": "",
     "architectures": [],
     "languages": [
@@ -55,8 +56,8 @@
     "rating": null,
     "downloads": 0,
     "releasedAt": "2026-12-20",
-    "updatedAt": "2026-12-21",
-    "sha256": "7224f7c489831fad49353891433467d8b97b8110653a39d22a2b357c0b0f41e0",
+    "updatedAt": "2026-12-22",
+    "sha256": "d17afc099b18f07efb0ba2c546d1efeab1ebcbdc72deed47e02b196ee39322e4",
     "sourceUrl": "https://github.com/khahdihdz/laugame",
     "downloadLinks": [
       {
@@ -66,6 +67,14 @@
       }
     ],
     "changelog": [
+      {
+        "version": "1.4.1",
+        "date": "2026-12-22",
+        "notes": [
+          "Thu gọn bảng thiết lập: đầu bảng chọn rõ Chơi đơn (đấu bot/chung một máy) hoặc Chơi online (mã phòng với bạn bè), chỉ hiện nội dung của chế độ đang chọn; link mời tự mở sẵn tab Online và điền mã phòng.",
+          "Trên điện thoại bảng chiếm tối đa khoảng 55% chiều cao màn hình, bàn cờ vẫn thấy phía trên, nút Bắt đầu chơi/Tạo phòng/Vào phòng luôn nhìn thấy; đồ họa, Toàn màn hình và Tải ván thu thành một hàng nhỏ ở đáy bảng."
+        ]
+      },
       {
         "version": "1.3.0",
         "date": "2026-12-21",
