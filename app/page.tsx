@@ -34,10 +34,10 @@ export default function HomePage() {
     .slice(0, 5);
   const latest = [...PUBLISHED_GAMES].sort((a, b) => b.releasedAt.localeCompare(a.releasedAt));
 
-  const { total, vietnamese, updatedLast30Days } = siteStats();
+  const { total, offline, updatedLast30Days } = siteStats();
   const stats = [
     { value: total, label: "game trong kho" },
-    { value: vietnamese, label: "game có tiếng Việt" },
+    { value: offline, label: "game chơi offline" },
     { value: updatedLast30Days, label: "game cập nhật trong 30 ngày" },
   ];
 

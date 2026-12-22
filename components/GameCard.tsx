@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { categoryName, formatSize, isVietnamese, type Game } from "@/lib/games";
+import { categoryName, formatSize, type Game } from "@/lib/games";
 
 /**
  * Thẻ game: ảnh thumbnail 1200×630 (cảnh game kèm mẫu nữ) phủ đầu thẻ
@@ -11,7 +11,6 @@ import { categoryName, formatSize, isVietnamese, type Game } from "@/lib/games";
 export default function GameCard({ game }: { game: Game }) {
   const badges: string[] = [];
   if (game.featured) badges.push("Nổi bật");
-  if (isVietnamese(game)) badges.push("Việt hóa");
   if (game.offline) badges.push("Offline");
 
   const isWeb = game.fileType === "Web";

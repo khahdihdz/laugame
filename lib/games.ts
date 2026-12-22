@@ -73,7 +73,6 @@ export const CATEGORIES: Category[] = [
   { slug: "the-thao", name: "Thể thao", description: "Bóng đá và các môn thể thao trên điện thoại." },
   { slug: "phieu-luu", name: "Phiêu lưu", description: "Khám phá thế giới, cốt truyện và kho báu." },
   { slug: "indie", name: "Indie", description: "Game độc lập, ý tưởng lạ, làm bằng đam mê." },
-  { slug: "viet-hoa", name: "Việt hóa", description: "Game có tiếng Việt, dễ chơi dễ hiểu." },
 ];
 
 export function categoryName(slug: string): string {
@@ -104,10 +103,6 @@ export function relatedGames(game: Game, limit = 5): Game[] {
   return PUBLISHED_GAMES.filter(
     (g) => g.slug !== game.slug && g.categories.some((c) => game.categories.includes(c)),
   ).slice(0, limit);
-}
-
-export function isVietnamese(game: Game): boolean {
-  return game.languages.includes("vi") || game.tags.includes("viet-hoa") || game.categories.includes("viet-hoa");
 }
 
 export function matchesQuery(game: Game, query: string): boolean {
@@ -150,11 +145,11 @@ export function languageName(code: string): string {
 }
 
 /** Thống kê trang chủ tính trực tiếp từ dữ liệu đã đăng. */
-export function siteStats(): { total: number; vietnamese: number; updatedLast30Days: number } {
+export function siteStats(): { total: number; offline: number; updatedLast30Days: number } {
   const now = Date.now();
   return {
     total: PUBLISHED_GAMES.length,
-    vietnamese: PUBLISHED_GAMES.filter(isVietnamese).length,
+    offline: PUBLISHED_GAMES.filter((g) => g.offline).length,
     updatedLast30Days: PUBLISHED_GAMES.filter(
       (g) => now - new Date(`${g.updatedAt}T00:00:00Z`).getTime() <= 30 * 24 * 60 * 60 * 1000,
     ).length,

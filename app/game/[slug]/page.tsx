@@ -12,7 +12,6 @@ import {
   formatDate,
   formatSize,
   getGame,
-  isVietnamese,
   languageName,
   relatedGames,
   type Game,
@@ -158,7 +157,6 @@ export default async function GameDetailPage({
           </p>
           <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
             <span className="font-semibold text-accent">Chơi trực tiếp trên trình duyệt</span>
-            {isVietnamese(game) && <span className="font-semibold text-accent">Có tiếng Việt</span>}
             {game.offline && <span className="font-semibold text-accent">Chơi offline</span>}
           </p>
         </div>
