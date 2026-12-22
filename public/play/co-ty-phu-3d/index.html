@@ -278,6 +278,23 @@ body:fullscreen,body:-webkit-full-screen{background:#0b2233}
 #setup[data-lobby="1"] #onlineSection>.onlineGrid,
 #setup[data-lobby="1"] #onlineSection>.onlineBtns,
 #setup[data-lobby="1"] #onlineSection>.onlineLimits{display:none}
+
+/* Phòng chờ gọn: vừa một màn điện thoại dọc, nút bắt đầu không đè nội dung */
+#setup[data-lobby="1"] #onlineStatus{font-size:.72rem;line-height:1.35;margin:4px 0 0}
+#onlineLobby{margin-top:8px;padding:10px}
+#onlineLobby h3{font-size:.84rem}
+#onlineRoomCode{font-size:1.5rem}
+#inviteLink{margin:5px 0;min-height:34px}
+#onlineLobby .onlineBtns{display:grid;grid-template-columns:1.25fr 1.25fr .8fr;gap:6px}
+#onlineLobby .onlineBtns button{min-width:0;min-height:40px;padding:6px 7px;font-size:.78rem}
+#lobbyPlayers{margin-top:4px!important}
+.lobbyPlayer{padding:4px 0;font-size:.8rem}
+.lpState{font-size:.7rem}
+#lobbyHostControls .onlineGrid{grid-template-columns:.85fr 1.25fr 1fr;gap:6px;margin-top:7px!important}
+#lobbyHostControls .onlineGrid label{font-size:.68rem}
+#lobbyHostControls .onlineGrid select{min-height:34px;font-size:.8rem;padding:4px 5px}
+#lobbyStartBtn{min-height:46px;margin-top:6px}
+#onlineLobby .onlineLimits{margin:5px 0 0;font-size:.68rem}
 </style>
 </head>
 <body class="setup-open">

@@ -1,6 +1,6 @@
 /* Lẩu Game — service worker cho menu chơi trực tiếp + PWA.
    Không cache /admin, /api/ hay dữ liệu đăng nhập. */
-const VERSION = "laugame-pwa-v21";
+const VERSION = "laugame-pwa-v22";
 const STATIC_CACHE = VERSION + "-static";
 const PAGE_CACHE = VERSION + "-pages";
 const PRECACHE = [
