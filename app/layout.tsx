@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import ServiceWorkerRegister from "@/components/ServiceWorkerRegister";
+import StatsBeacon from "@/components/StatsBeacon";
 import { SITE_NAME, SITE_SUBTITLE, SITE_TAGLINE, siteUrl } from "@/lib/site";
 import "./globals.css";
 
@@ -52,6 +53,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main>{children}</main>
         <Footer />
         <ServiceWorkerRegister />
+        <StatsBeacon />
       </body>
     </html>
   );
