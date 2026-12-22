@@ -262,6 +262,22 @@ body:fullscreen,body:-webkit-full-screen{background:#0b2233}
  #setupCommon label{display:none}
  #qualityNote{font-size:.68rem}
 }
+
+/* Vá gọn hàng cài đặt chung + phòng chờ không chiếm hết màn hình */
+#setup{width:min(400px,96vw)}
+#setupCommon{flex-wrap:nowrap}
+#setupFsBtn{width:auto!important;flex:0 0 auto}
+#setupLoadBtn{flex:0 0 auto}
+#setupQuality{flex:1 1 70px}
+@media (orientation:portrait){
+ #setup{max-height:55dvh;padding:10px 12px 8px}
+ #setupCommon label{display:none}
+ #setup[data-lobby="1"]{max-height:74dvh}
+}
+#setup[data-lobby="1"] #setupFooter{display:none}
+#setup[data-lobby="1"] #onlineSection>.onlineGrid,
+#setup[data-lobby="1"] #onlineSection>.onlineBtns,
+#setup[data-lobby="1"] #onlineSection>.onlineLimits{display:none}
 </style>
 </head>
 <body class="setup-open">
@@ -3868,8 +3884,9 @@ function onlineConnSummary(){
 }
 function onlineRenderLobby(){
  var box=$("onlineLobby");if(!box)return;
- if(!ONLINE.mode){box.style.display="none";return}
+ if(!ONLINE.mode){box.style.display="none";var st0=$("setup");if(st0)delete st0.dataset.lobby;return}
  if(typeof setSetupMode==="function")setSetupMode("online");
+ var st1=$("setup");if(st1)st1.dataset.lobby="1";
  box.style.display="block";
  $("onlineRoomCode").textContent=ONLINE.room||"—";
  var link=$("inviteLink");if(link)link.value=ONLINE.room?onlineInviteLink():"";
