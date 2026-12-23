@@ -1,8 +1,38 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import GameCard from "@/components/GameCard";
 import LatestGames from "@/components/LatestGames";
 import { ACTIVE_CATEGORIES, PUBLISHED_GAMES, gamesByCategory, siteStats } from "@/lib/games";
-import { SITE_NAME, SITE_SUBTITLE, SITE_TAGLINE } from "@/lib/site";
+import { SITE_NAME, SITE_SHARE_IMAGE, SITE_SUBTITLE, SITE_TAGLINE, siteUrl } from "@/lib/site";
+
+export const metadata: Metadata = {
+  title: { absolute: `${SITE_NAME} — ${SITE_TAGLINE}` },
+  description: `${SITE_SUBTITLE}. Chơi ngay trên điện thoại và máy tính, không cần cài đặt.`,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: "vi_VN",
+    siteName: SITE_NAME,
+    url: `${siteUrl()}/`,
+    title: `${SITE_NAME} — ${SITE_TAGLINE}`,
+    description: SITE_SUBTITLE,
+    images: [
+      {
+        url: SITE_SHARE_IMAGE,
+        width: 1200,
+        height: 630,
+        type: "image/png",
+        alt: `${SITE_NAME} — ${SITE_TAGLINE}`,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${SITE_NAME} — ${SITE_TAGLINE}`,
+    description: SITE_SUBTITLE,
+    images: [SITE_SHARE_IMAGE],
+  },
+};
 
 function Section({
   id,

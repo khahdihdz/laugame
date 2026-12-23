@@ -2,11 +2,39 @@ import type { Metadata } from "next";
 import InstallPwaButton from "@/components/InstallPwaButton";
 import PlayMenu from "@/components/PlayMenu";
 import { PUBLISHED_GAMES, formatSize } from "@/lib/games";
+import { SITE_NAME, SITE_SHARE_IMAGE, siteUrl } from "@/lib/site";
+
+const PLAY_TITLE = "Chơi ngay — Menu game trên trình duyệt";
+const PLAY_DESCRIPTION =
+  "Chơi game trực tiếp trên trình duyệt tại Lẩu Game: không cần cài đặt, không tài khoản, không quảng cáo, chơi offline sau lần mở đầu và cài được thành ứng dụng PWA.";
 
 export const metadata: Metadata = {
-  title: "Chơi ngay — Menu game trên trình duyệt",
-  description:
-    "Chơi game trực tiếp trên trình duyệt tại Lẩu Game: không cần cài đặt, không tài khoản, không quảng cáo, chơi offline sau lần mở đầu và cài được thành ứng dụng PWA.",
+  title: PLAY_TITLE,
+  description: PLAY_DESCRIPTION,
+  alternates: { canonical: "/play" },
+  openGraph: {
+    type: "website",
+    locale: "vi_VN",
+    siteName: SITE_NAME,
+    url: `${siteUrl()}/play`,
+    title: `${PLAY_TITLE} | ${SITE_NAME}`,
+    description: PLAY_DESCRIPTION,
+    images: [
+      {
+        url: SITE_SHARE_IMAGE,
+        width: 1200,
+        height: 630,
+        type: "image/png",
+        alt: `${SITE_NAME} — Chơi ngay trên trình duyệt`,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${PLAY_TITLE} | ${SITE_NAME}`,
+    description: PLAY_DESCRIPTION,
+    images: [SITE_SHARE_IMAGE],
+  },
 };
 
 export default function PlayPage() {

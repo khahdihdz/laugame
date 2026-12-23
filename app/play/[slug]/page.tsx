@@ -36,6 +36,7 @@ export async function generateMetadata({
       url: `${siteUrl()}/phong-cho/${roomCode}`,
       width: 1200,
       height: 630,
+      type: "image/png",
       alt: `Phòng chờ Cờ Tỷ Phú 3D — mã phòng ${roomCode}`,
     };
     return {
@@ -71,7 +72,7 @@ export async function generateMetadata({
       url: `${siteUrl()}/play/${game.slug}`,
       title,
       description: shareDescription,
-      images: [{ url: shareImage, width: 1200, height: 630, alt: `${game.name} trên ${SITE_NAME}` }],
+      images: [{ url: shareImage, width: 1200, height: 630, type: "image/png", alt: `${game.name} trên ${SITE_NAME}` }],
     },
     twitter: {
       card: "summary_large_image",

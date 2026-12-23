@@ -36,6 +36,7 @@ export async function generateMetadata({
     url: game.shareImage ?? game.banner,
     width: 1200,
     height: 630,
+    type: "image/png",
     alt: `${game.name} trên ${SITE_NAME}`,
   };
   return {

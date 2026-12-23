@@ -3,7 +3,7 @@ import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import ServiceWorkerRegister from "@/components/ServiceWorkerRegister";
 import StatsBeacon from "@/components/StatsBeacon";
-import { SITE_NAME, SITE_SUBTITLE, SITE_TAGLINE, siteUrl } from "@/lib/site";
+import { SITE_NAME, SITE_SHARE_IMAGE, SITE_SUBTITLE, SITE_TAGLINE, siteUrl } from "@/lib/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -21,15 +21,24 @@ export const metadata: Metadata = {
     type: "website",
     locale: "vi_VN",
     siteName: SITE_NAME,
+    url: `${siteUrl()}/`,
     title: `${SITE_NAME} — ${SITE_TAGLINE}`,
     description: SITE_SUBTITLE,
-    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: SITE_NAME }],
+    images: [
+      {
+        url: SITE_SHARE_IMAGE,
+        width: 1200,
+        height: 630,
+        type: "image/png",
+        alt: `${SITE_NAME} — ${SITE_TAGLINE}`,
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: `${SITE_NAME} — ${SITE_TAGLINE}`,
     description: SITE_SUBTITLE,
-    images: ["/og-image.png"],
+    images: [SITE_SHARE_IMAGE],
   },
 };
 
