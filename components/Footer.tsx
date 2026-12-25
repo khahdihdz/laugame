@@ -19,7 +19,7 @@ export default function Footer() {
         </nav>
         <div className="text-sm text-muted">
           <p>
-            {SITE_NAME} chỉ đăng game thật chơi trực tiếp trên trình duyệt do quản trị viên có quyền chia sẻ. Quyền sở hữu game thuộc về nhà phát triển.
+            {SITE_NAME} đăng game chơi trực tiếp trên trình duyệt và game Android việt hóa, ghi rõ phiên bản, dung lượng và nguồn. Quyền sở hữu game thuộc về nhà phát triển tương ứng.
           </p>
           <div className="mt-3 flex flex-wrap items-center gap-3">
             <span>Game không mở được?</span>

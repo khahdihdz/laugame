@@ -539,13 +539,94 @@ function Jackal({ model }: { model: string | null }) {
   );
 }
 
+function CoDauGiay9({ model }: { model: string | null }) {
+  return (
+    <div
+      style={{
+        width: "100%",
+        height: "100%",
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "flex-start",
+        backgroundImage: "linear-gradient(135deg, #042f2e 0%, #134e4a 55%, #450a0a 100%)",
+        fontFamily: "Be Vietnam Pro, sans-serif",
+        color: "#ffffff",
+        position: "relative",
+      }}
+    >
+      <div
+        style={{
+          position: "absolute",
+          right: 470,
+          top: 330,
+          width: 64,
+          height: 64,
+          borderRadius: "50%",
+          backgroundColor: "#fef3c7",
+          boxShadow: "0 0 70px rgba(253,230,138,0.75)",
+          display: "flex",
+        }}
+      />
+      <div style={{ marginTop: 42, marginLeft: 52, fontSize: 82, fontWeight: 900, lineHeight: 1.08, textShadow: "0 5px 0 #450a0a" }}>
+        Cô Dâu Giấy 9
+      </div>
+      <div style={{ marginTop: 8, marginLeft: 56, fontSize: 40, fontWeight: 900, color: "#fde68a" }}>
+        Giấc Mộng La Phù
+      </div>
+      <div style={{ marginTop: 14, marginLeft: 56, fontSize: 29, fontWeight: 700, color: "#ccfbf1" }}>
+        Giải đố kinh dị dân gian · 16+
+      </div>
+      <div style={{ display: "flex", marginTop: 26, marginLeft: 52 }}>
+        <div style={{ backgroundColor: "#dc2626", borderRadius: 999, padding: "12px 30px", fontSize: 28, fontWeight: 900 }}>
+          VIỆT HÓA
+        </div>
+        <div style={{ backgroundColor: "#facc15", color: "#451a03", borderRadius: 999, padding: "12px 30px", fontSize: 28, fontWeight: 900, marginLeft: 16 }}>
+          MENU MOD
+        </div>
+      </div>
+      <div
+        style={{
+          position: "absolute",
+          left: 330,
+          bottom: 132,
+          backgroundColor: "#fef3c7",
+          color: "#7f1d1d",
+          border: "6px solid #92400e",
+          borderRadius: 12,
+          padding: "10px 28px",
+          fontSize: 30,
+          fontWeight: 900,
+          display: "flex",
+        }}
+      >
+        GA LA PHÙ
+      </div>
+      <div
+        style={{
+          position: "absolute",
+          left: 52,
+          bottom: 34,
+          fontSize: 29,
+          fontWeight: 800,
+          backgroundColor: "rgba(69,10,10,0.95)",
+          borderRadius: 999,
+          padding: "13px 32px",
+        }}
+      >
+        Tải APK Android · 357 MB
+      </div>
+      <ModelGirl src={model} right={34} top={92} width={396} height={396} accent="#dc2626" />
+    </div>
+  );
+}
+
 export async function GET(
   request: Request,
   { params }: { params: Promise<{ slug: string }> },
 ) {
   const { slug: rawSlug } = await params;
   const slug = rawSlug.replace(/\.png$/i, "");
-  if (slug !== "co-ty-phu-3d" && slug !== "nhay-qua-may" && slug !== "jackal-2d") {
+  if (slug !== "co-ty-phu-3d" && slug !== "nhay-qua-may" && slug !== "jackal-2d" && slug !== "co-dau-giay-9") {
     return new Response("Không tìm thấy game", { status: 404 });
   }
 
@@ -564,7 +645,15 @@ export async function GET(
   ];
 
   return new ImageResponse(
-    slug === "co-ty-phu-3d" ? <CoTyPhu model={model} /> : slug === "jackal-2d" ? <Jackal model={model} /> : <NhayQuaMay model={model} />,
+    slug === "co-ty-phu-3d" ? (
+      <CoTyPhu model={model} />
+    ) : slug === "jackal-2d" ? (
+      <Jackal model={model} />
+    ) : slug === "co-dau-giay-9" ? (
+      <CoDauGiay9 model={model} />
+    ) : (
+      <NhayQuaMay model={model} />
+    ),
     {
     width: 1200,
     height: 630,

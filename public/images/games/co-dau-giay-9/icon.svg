@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Biểu tượng Cô Dâu Giấy 9">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#042f2e"/><stop offset="1" stop-color="#7f1d1d"/></linearGradient></defs>
+<rect width="512" height="512" rx="96" fill="url(#bg)"/>
+<circle cx="408" cy="92" r="52" fill="#fef3c7" opacity="0.92"/>
+<path d="M0 392 L130 318 L250 392 L370 310 L512 398 L512 512 L0 512Z" fill="#022c22"/>
+<g transform="translate(256 238) scale(0.82)">
+<ellipse cx="0" cy="252" rx="92" ry="16" fill="#000" opacity="0.35"/>
+<path d="M0 -118 C -58 -70 -72 30 -104 238 L104 238 C72 30 58 -70 0 -118Z" fill="#b91c1c"/>
+<path d="M0 -118 C -30 -60 -38 60 -52 238 L52 238 C38 60 30 -60 0 -118Z" fill="#7f1d1d" opacity="0.55"/>
+<path d="M-58 -42 C -104 28 -118 92 -112 150 L-76 156 C-72 96 -58 40 -34 -8Z" fill="#7f1d1d"/>
+<path d="M58 -42 C104 28 118 92 112 150 L76 156 C72 96 58 40 34 -8Z" fill="#7f1d1d"/>
+<circle cx="0" cy="-150" r="54" fill="#f5e6d3"/>
+<path d="M-56 -150 C-58 -214 58 -214 56 -150 C56 -104 34 -92 28 -132 C18 -104 -18 -104 -28 -132 C-34 -92 -56 -104 -56 -150Z" fill="#171717"/>
+<path d="M-56 -156 L-44 -34 L-24 -40 L-30 -150Z M56 -156 L44 -34 L24 -40 L30 -150Z" fill="#171717"/>
+<circle cx="-18" cy="-146" r="5" fill="#262626"/><circle cx="18" cy="-146" r="5" fill="#262626"/>
+<path d="M-10 -122 Q0 -116 10 -122" stroke="#991b1b" stroke-width="5" fill="none" stroke-linecap="round"/>
+<circle cx="0" cy="-72" r="17" fill="#facc15" stroke="#92400e" stroke-width="4"/>
+<text x="0" y="-64" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="900" fill="#7f1d1d">9</text>
+</g>
+<rect x="112" y="438" width="288" height="48" rx="24" fill="#dc2626"/>
+<text x="256" y="471" text-anchor="middle" font-family="sans-serif" font-size="27" font-weight="900" fill="#fff">CÔ DÂU GIẤY 9</text>
+</svg>

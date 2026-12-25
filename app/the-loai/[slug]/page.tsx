@@ -16,7 +16,7 @@ export async function generateMetadata({
   const cat = CATEGORIES.find((c) => c.slug === slug);
   if (!cat || gamesByCategory(slug).length === 0) return { title: "Không tìm thấy thể loại" };
   return {
-    title: `Game ${cat.name} chơi trực tiếp trên trình duyệt`,
+    title: `Game ${cat.name} trên Lẩu Game`,
     description: `${cat.description} Chơi game ${cat.name} thật trên Lẩu Game, rõ phiên bản, dung lượng và nguồn.`,
     alternates: { canonical: `/the-loai/${cat.slug}` },
   };

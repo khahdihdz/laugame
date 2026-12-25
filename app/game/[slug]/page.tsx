@@ -30,7 +30,10 @@ export async function generateMetadata({
   const { slug } = await params;
   const game = getGame(slug);
   if (!game) return { title: "Không tìm thấy game" };
-  const title = `Chơi ${game.name} trên trình duyệt — không cần cài đặt`;
+  const title =
+    game.fileType === "Web"
+      ? `Chơi ${game.name} trên trình duyệt — không cần cài đặt`
+      : `Tải ${game.name} ${game.fileType} việt hóa cho Android`;
   const shareDescription = game.shareDescription ?? game.shortDescription;
   const shareImage = {
     url: game.shareImage ?? game.banner,
@@ -86,6 +89,21 @@ function howToPlay(game: Game): string[] {
       "Nhặt tù binh ★ và thùng ★ để nâng cấp lựu đạn thành tên lửa, rồi đánh sập lõi pháo đài ở cuối bản đồ để thắng trận.",
     ];
   }
+  if (game.slug === "co-dau-giay-9") {
+    return [
+      "Bấm “Tải APK — Gofile” ở mục Tải xuống, tải file CoDauGiay9_GiacMongLaPhu_VI-MOD-v10.apk về điện thoại Android 7.0 trở lên rồi cài đặt (cho phép cài từ trình duyệt/tệp nếu Android hỏi).",
+      "Nếu máy đang có bản gốc tiếng Trung, hãy sao lưu dữ liệu nếu có thể rồi gỡ bản gốc trước khi cài, vì bản việt hóa khác chữ ký. Đang dùng bản VI-MOD cũ thì cài đè để giữ dữ liệu.",
+      "Mở game và chờ màn hình chờ tự vào game, đừng bấm vội khi game đang khởi tạo. Chạm để đọc thoại, khám phá cảnh, nhặt vật phẩm và dùng manh mối để giải đố.",
+      "Nút MOD nhỏ ở mép màn hình kéo thả được: chạm để mở bảng, chỉ bật tính năng bạn muốn dùng; không tính năng nào tự bật.",
+    ];
+  }
+  if (game.fileType !== "Web") {
+    return [
+      `Bấm nút tải ${game.fileType} ở mục Tải xuống, tải file về điện thoại Android rồi cài đặt.`,
+      "Kiểm tra phiên bản, dung lượng và SHA-256 trên trang này trước khi cài.",
+      "Mở game và chơi theo hướng dẫn hiện trong game.",
+    ];
+  }
   return [
     "Bấm “Chơi ngay” để mở game ngay trên trình duyệt, không cần tải hay cài đặt gì thêm.",
     "Điều khiển bằng chạm màn hình, chuột hoặc bàn phím theo hướng dẫn hiện trong game.",
@@ -103,20 +121,23 @@ export default async function GameDetailPage({
   if (!game) notFound();
   const related = relatedGames(game);
 
+  const isWeb = game.fileType === "Web";
   const info: [string, string][] = [
     ["Phiên bản", game.version],
-    ["Nền tảng", "Trình duyệt web (điện thoại và máy tính)"],
-    ["Định dạng", "Web — chơi trực tiếp, không cần cài đặt"],
+    ...(game.versionCode ? [["Mã phiên bản", String(game.versionCode)] as [string, string]] : []),
+    ["Nền tảng", isWeb ? "Trình duyệt web (điện thoại và máy tính)" : `Android ${game.minAndroid} trở lên`],
+    ["Định dạng", isWeb ? "Web — chơi trực tiếp, không cần cài đặt" : `${game.fileType} — tải về cài trên Android`],
+    ...(game.packageName ? [["Tên gói", game.packageName] as [string, string]] : []),
     ["Dung lượng", formatSize(game.fileSizeBytes)],
     ["Ngôn ngữ", game.languages.map(languageName).join(", ")],
-    ["Chơi offline", game.offline ? "Có, chơi offline được" : "Không, cần kết nối mạng để mở game"],
+    ["Chơi offline", game.offline ? "Có, phần chơi chính chơi offline được" : "Không, cần kết nối mạng để mở game"],
     ["Quảng cáo", game.hasAds ? "Có quảng cáo" : "Không quảng cáo"],
     ["Mua trong ứng dụng", game.hasInAppPurchases ? "Có" : "Không"],
     ["Nhà phát triển", game.developer],
     ["Nhà phát hành", game.publisher ?? "Chưa cập nhật"],
     ["Ngày phát hành", formatDate(game.releasedAt)],
     ["Ngày cập nhật", formatDate(game.updatedAt)],
-      ];
+  ];
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -127,9 +148,9 @@ export default async function GameDetailPage({
     image: `${siteUrl()}${game.shareImage ?? game.banner}`,
     author: { "@type": "Organization", name: game.developer },
     genre: game.categories.map(categoryName),
-    gamePlatform: "Web browser",
+    gamePlatform: isWeb ? "Web browser" : "Android",
     applicationCategory: "GameApplication",
-    operatingSystem: "Any (web browser)",
+    operatingSystem: isWeb ? "Any (web browser)" : `Android ${game.minAndroid}+`,
     softwareVersion: game.version,
   };
 
@@ -157,17 +178,24 @@ export default async function GameDetailPage({
             {game.developer} · {game.categories.map(categoryName).join(" · ")}
           </p>
           <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
-            <span className="font-semibold text-accent">Chơi trực tiếp trên trình duyệt</span>
+            <span className="font-semibold text-accent">
+              {isWeb ? "Chơi trực tiếp trên trình duyệt" : `Tải ${game.fileType} cho Android ${game.minAndroid}+`}
+            </span>
             {game.offline && <span className="font-semibold text-accent">Chơi offline</span>}
           </p>
         </div>
         <ShareButton title={`${game.name} trên ${SITE_NAME}`} />
       </div>
 
-      <section id="choi-ngay" className="mt-8 scroll-mt-24 rounded-2xl border border-line bg-surface p-5">
-        <h2 className="text-xl font-extrabold">Chơi ngay</h2>
+      <section
+        id={isWeb ? "choi-ngay" : "tai-xuong"}
+        className="mt-8 scroll-mt-24 rounded-2xl border border-line bg-surface p-5"
+      >
+        <h2 className="text-xl font-extrabold">{isWeb ? "Chơi ngay" : "Tải xuống"}</h2>
         <p className="mt-1 text-sm text-muted">
-          {`Phiên bản ${game.version} · ${formatSize(game.fileSizeBytes)} · Web — chơi trực tiếp trên trình duyệt điện thoại và máy tính, không cần cài đặt.`}
+          {isWeb
+            ? `Phiên bản ${game.version} · ${formatSize(game.fileSizeBytes)} · Web — chơi trực tiếp trên trình duyệt điện thoại và máy tính, không cần cài đặt.`
+            : `Phiên bản ${game.version} · ${formatSize(game.fileSizeBytes)} · ${game.fileType} cho Android ${game.minAndroid} trở lên. Kiểm tra SHA-256 bên dưới sau khi tải.`}
         </p>
         <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
           {game.downloadLinks.map((link, i) => (
@@ -207,7 +235,7 @@ export default async function GameDetailPage({
           <ReportButton label="Báo lỗi qua Facebook" />
           {game.sourceUrl && (
             <a href={game.sourceUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-accent underline">
-              Nguồn / trang chính thức
+              {game.sourceUrl.includes("laublog.vercel.app") ? "Bài giới thiệu trên Lẩu Blog" : "Nguồn / trang chính thức"}
             </a>
           )}
         </div>
@@ -229,7 +257,7 @@ export default async function GameDetailPage({
           </section>
 
           <section className="mt-10">
-            <h2 className="text-xl font-extrabold">Ảnh chụp màn hình</h2>
+            <h2 className="text-xl font-extrabold">{isWeb ? "Ảnh chụp màn hình" : "Ảnh giới thiệu"}</h2>
             <div className="mt-4">
               <Gallery screenshots={game.screenshots} gameName={game.name} />
             </div>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import InstallPwaButton from "@/components/InstallPwaButton";
+import GameCard from "@/components/GameCard";
 import PlayMenu from "@/components/PlayMenu";
 import { PUBLISHED_GAMES, formatSize } from "@/lib/games";
 import { SITE_NAME, SITE_SHARE_IMAGE, siteUrl } from "@/lib/site";
@@ -39,6 +40,7 @@ export const metadata: Metadata = {
 
 export default function PlayPage() {
   const games = PUBLISHED_GAMES.filter((g) => g.fileType === "Web");
+  const androidGames = PUBLISHED_GAMES.filter((g) => g.fileType !== "Web");
   const totalBytes = games.reduce((sum, g) => sum + g.fileSizeBytes, 0);
   const chips = [
     `${games.length} game chơi trực tiếp`,
@@ -71,6 +73,21 @@ export default function PlayPage() {
       <div className="mt-4">
         <PlayMenu games={games} />
       </div>
+
+      {androidGames.length > 0 && (
+        <section aria-label="Game Android việt hóa" className="mt-10">
+          <h2 className="text-xl font-extrabold sm:text-2xl">📱 Game Android việt hóa — tải APK</h2>
+          <p className="mt-1 text-sm text-muted">
+            Các game này không chơi trên trình duyệt: bấm vào thẻ để xem giới thiệu, dung lượng,
+            SHA-256 và tải file APK về cài trên Android.
+          </p>
+          <div className="mt-4 grid grid-cols-3 gap-3 sm:grid-cols-4 sm:gap-4 lg:grid-cols-5">
+            {androidGames.map((game) => (
+              <GameCard key={game.slug} game={game} />
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   );
 }

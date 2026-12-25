@@ -17,11 +17,11 @@ export default function AboutPage() {
       <div className="mt-4 space-y-4 leading-relaxed text-muted">
         <p>
           {SITE_NAME} là {SITE_SUBTITLE.toLowerCase()}. Mỗi game đều ghi rõ phiên bản, dung lượng,
-          ngôn ngữ và nguồn để bạn biết rõ trước khi bấm chơi — không cần đăng ký tài khoản.
+          ngôn ngữ và nguồn để bạn biết rõ trước khi bấm chơi hoặc tải APK — không cần đăng ký tài khoản.
         </p>
         <p>
           Bạn có thể tìm game không dấu, lọc theo thể loại, chơi offline hay online,
-          hoặc cài menu chơi ngay thành ứng dụng PWA trên điện thoại và máy tính.
+          cài menu chơi ngay thành ứng dụng PWA, hoặc tải game Android việt hóa từ trang chi tiết của từng game.
         </p>
         <h2 className="pt-2 text-xl font-extrabold text-ink">Báo lỗi game</h2>
         <p>

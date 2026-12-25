@@ -4,7 +4,7 @@ import { PUBLISHED_GAMES } from "@/lib/games";
 import { SITE_NAME, SITE_SHARE_IMAGE, siteUrl } from "@/lib/site";
 
 const GAMES_DESCRIPTION =
-  "Toàn bộ game thật trên Lẩu Game: chơi trực tiếp trên trình duyệt, lọc theo thể loại, ngôn ngữ, định dạng và chơi offline.";
+  "Toàn bộ game trên Lẩu Game: game chơi trực tiếp trên trình duyệt và game Android việt hóa tải APK, lọc theo thể loại, ngôn ngữ, định dạng và chơi offline.";
 
 export const metadata: Metadata = {
   title: "Tất cả game",

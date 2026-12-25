@@ -25,7 +25,7 @@ export default function GameCard({ game }: { game: Game }) {
       >
         <Image
           src={game.banner}
-          alt={`Ảnh thumbnail ${game.name} kèm mẫu nữ giới thiệu game`}
+          alt={`Ảnh thumbnail ${game.name}`}
           width={1200}
           height={630}
           sizes="(max-width: 640px) 33vw, (max-width: 1024px) 25vw, 220px"

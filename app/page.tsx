@@ -7,7 +7,7 @@ import { SITE_NAME, SITE_SHARE_IMAGE, SITE_SUBTITLE, SITE_TAGLINE, siteUrl } fro
 
 export const metadata: Metadata = {
   title: { absolute: `${SITE_NAME} — ${SITE_TAGLINE}` },
-  description: `${SITE_SUBTITLE}. Chơi ngay trên điện thoại và máy tính, không cần cài đặt.`,
+  description: `${SITE_SUBTITLE}. Chơi ngay trên trình duyệt hoặc tải APK Android việt hóa.`,
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",

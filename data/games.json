@@ -1,5 +1,83 @@
 [
   {
+    "slug": "co-dau-giay-9",
+    "name": "Cô Dâu Giấy 9: Giấc Mộng La Phù",
+    "developer": "Bản gốc của nhà phát triển Cô Dâu Giấy 9 · Việt hóa & MOD bởi khahdihdz",
+    "publisher": null,
+    "categories": [
+      "giai-do",
+      "phieu-luu"
+    ],
+    "tags": [
+      "android",
+      "apk",
+      "viet-hoa",
+      "kinh-di",
+      "giai-do",
+      "offline",
+      "menu-mod"
+    ],
+    "shortDescription": "Game giải đố kinh dị dân gian 16+ đã việt hóa đầy đủ, kèm menu MOD nhỏ kéo thả được: theo dấu cô gái trong mơ, ga tàu và những manh mối ở La Phù trên Android.",
+    "description": "Cô Dâu Giấy 9: Giấc Mộng La Phù là phần thứ chín của dòng game giải đố kinh dị dân gian Cô Dâu Giấy. Bạn lần theo những giấc mơ, ga tàu, đường ray và các địa điểm quanh La Phù, đọc thoại, nhặt vật phẩm, soi manh mối và giải từng câu đố để mở tiếp cốt truyện. Không khí u ám, hình vẽ tay và âm thanh rờn rợn là phần làm nên sức hút của game; game phù hợp người chơi từ 16 tuổi.\n\nBản đăng trên Lẩu Game là bản VI-MOD v10 do khahdihdz việt hóa: thoại, giao diện, vật phẩm, manh mối, hướng dẫn, cửa hàng, thông báo và phụ đề đã sang tiếng Việt, font PaperBrideVI đủ dấu kể cả dấu chồng. Dữ liệu game được đóng gói sẵn trong APK nên phần chơi chính không phải tải thêm dữ liệu lần đầu; quảng cáo và một số nội dung máy chủ của bản gốc vẫn có thể cần mạng. Menu MOD là nút nhỏ ở mép màn hình, kéo thả được, không tính năng nào tự bật.\n\nLưu ý cài đặt: bản việt hóa ký bằng chứng chỉ khác bản gốc tiếng Trung, nên nếu máy đang có bản gốc, bạn nhiều khả năng phải gỡ bản gốc trước khi cài và có nguy cơ mất dữ liệu lưu của bản gốc. Nếu đang dùng bản VI-MOD cũ cùng chữ ký, cài đè bản v10 để giữ dữ liệu. Hãy kiểm tra SHA-256 trên trang này sau khi tải để chắc chắn file không hỏng.",
+    "features": [
+      "Việt hóa đầy đủ thoại, giao diện, vật phẩm, manh mối, hướng dẫn, cửa hàng, thông báo và phụ đề",
+      "Font PaperBrideVI đủ dấu tiếng Việt, kể cả dấu chồng; logo và ảnh giao diện chính đã vẽ lại tiếng Việt",
+      "Menu MOD nút nhỏ kéo thả được, không tự bật: +100 vàng, hồi đầy thần trí (tối đa 3), +10 lượt gợi ý miễn phí",
+      "Menu MOD còn mở xem gợi ý manh mối/vật phẩm, tắt/bật quảng cáo xen kẽ trong màn và xóa thời gian chờ bấm sai",
+      "Dữ liệu game đóng gói trong APK, phần chơi chính chơi offline; quảng cáo/nội dung máy chủ bản gốc có thể cần mạng",
+      "Cài đè bản VI-MOD cũ cùng chữ ký để giữ dữ liệu; bản gốc tiếng Trung khác chữ ký nên có thể phải gỡ trước"
+    ],
+    "icon": "/images/games/co-dau-giay-9/icon.svg",
+    "banner": "/images/games/co-dau-giay-9/thumbnail.svg?v=2",
+    "shareImage": "/thumbnail/co-dau-giay-9.png?v=2",
+    "shareDescription": "Tải Cô Dâu Giấy 9: Giấc Mộng La Phù bản việt hóa + menu MOD cho Android trên Lẩu Game: giải đố kinh dị dân gian 16+, thoại và phụ đề tiếng Việt, dữ liệu đóng gói trong APK 357 MB.",
+    "screenshots": [
+      "/images/games/co-dau-giay-9/shot-1.svg",
+      "/images/games/co-dau-giay-9/shot-2.svg",
+      "/images/games/co-dau-giay-9/shot-3.svg"
+    ],
+    "version": "1.1.1 (VI-MOD v10)",
+    "versionCode": 10109,
+    "packageName": "com.funnygames.escape.zjy9",
+    "fileType": "APK",
+    "fileSizeBytes": 374607985,
+    "minAndroid": "7.0",
+    "architectures": [],
+    "languages": [
+      "vi"
+    ],
+    "offline": true,
+    "hasAds": true,
+    "hasInAppPurchases": true,
+    "rating": null,
+    "downloads": 0,
+    "releasedAt": "2026-12-24",
+    "updatedAt": "2026-12-25",
+    "sha256": "731384a31695bc332f96c1df411e9160d370c4b7c3daf2b07f734ae16c9d28a2",
+    "sourceUrl": "https://laublog.vercel.app/bai-viet/co-dau-giay-9-viet-hoa",
+    "downloadLinks": [
+      {
+        "label": "Tải APK",
+        "provider": "Gofile",
+        "url": "https://gofile.io/d/p5F7Qm6e"
+      }
+    ],
+    "changelog": [
+      {
+        "version": "1.1.1 (VI-MOD v10)",
+        "date": "2026-12-24",
+        "notes": [
+          "Rà soát toàn bộ phần còn sót: dịch màn hình đồng ý, 308 chuỗi thông báo trong dex và vẽ lại 17 ảnh giao diện còn chữ Trung/Anh.",
+          "Giá trong cửa hàng hiển thị dạng “<số> tệ”; phụ đề tiếng Việt phủ đủ 375/375 dòng thoại có lồng tiếng.",
+          "Giữ nguyên chữ trong cảnh/bùa/manh mối vẽ sẵn, ký tự đố kèm phiên âm, lồng tiếng Trung và quảng cáo máy chủ của bản gốc.",
+          "Cài đè bản VI-MOD v9 cùng chữ ký để giữ dữ liệu; file 374.607.985 byte, SHA-256 ghi trên trang chi tiết."
+        ]
+      }
+    ],
+    "featured": true,
+    "status": "published"
+  },
+  {
     "slug": "co-ty-phu-3d",
     "name": "Cờ Tỷ Phú 3D",
     "developer": "khahdihdz",

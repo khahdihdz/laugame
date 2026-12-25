@@ -1,9 +1,9 @@
 # Lẩu Game
 
 **Mỗi game một món, nhúng vào là chơi**
-Game thật chơi trực tiếp trên trình duyệt — rõ phiên bản, rõ dung lượng, rõ nguồn.
+Game chơi trực tiếp trên trình duyệt và game Android việt hóa — rõ phiên bản, rõ dung lượng, rõ nguồn.
 
-Website game tiếng Việt: menu chơi ngay tại `/play` cài được thành PWA và chơi offline sau lần mở đầu, tìm kiếm không dấu, lọc theo thể loại/ngôn ngữ/định dạng/offline, trang chi tiết từng game với phiên bản, dung lượng, SHA-256 và changelog. Hiện có 2 game thật (Cờ Tỷ Phú 3D và Nhảy Qua Mây), cả hai chơi trực tiếp trên trình duyệt; không cần tài khoản, không cần database.
+Website game tiếng Việt: menu chơi ngay tại `/play` cài được thành PWA và chơi offline sau lần mở đầu, tìm kiếm không dấu, lọc theo thể loại/ngôn ngữ/định dạng/offline, trang chi tiết từng game với phiên bản, dung lượng, SHA-256 và changelog. Hiện có 4 game: 3 game chơi trực tiếp trên trình duyệt (Cờ Tỷ Phú 3D, Nhảy Qua Mây, Jackal 2D) và Cô Dâu Giấy 9 bản việt hóa tải APK Android qua link ngoài; không cần tài khoản, không cần database.
 
 ## Công nghệ
 

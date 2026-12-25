@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Điều khoản & quyền sở hữu",
-  description: "Chính sách quyền sở hữu và gỡ bỏ nội dung trên Lẩu Game — web chỉ đăng game chơi trực tiếp trên trình duyệt.",
+  description: "Chính sách quyền sở hữu và gỡ bỏ nội dung trên Lẩu Game — game trình duyệt và game Android việt hóa.",
   alternates: { canonical: "/dieu-khoan" },
 };
 
@@ -15,7 +15,7 @@ export default function TermsPage() {
           <h2 className="text-xl font-extrabold text-ink">Quyền sở hữu game</h2>
           <p className="mt-2">
             Mọi game, tên gọi, hình ảnh và thương hiệu thuộc về nhà phát triển/nhà phát hành tương ứng.
-            Lẩu Game chỉ đăng game thật chơi trực tiếp trên trình duyệt do quản trị viên có quyền chia sẻ.
+            Lẩu Game đăng game chơi trực tiếp trên trình duyệt và bản việt hóa game Android; bản việt hóa/MOD ghi rõ người thực hiện, phiên bản và nguồn tải.
           </p>
         </section>
         <section>
@@ -29,7 +29,7 @@ export default function TermsPage() {
         <section>
           <h2 className="text-xl font-extrabold text-ink">Game trên Lẩu Game</h2>
           <p className="mt-2">
-            Các game đang đăng trên Lẩu Game là game thật chơi trực tiếp trên trình duyệt.
+            Các game đang đăng trên Lẩu Game gồm game chơi trực tiếp trên trình duyệt và game Android tải APK.
             Phiên bản, dung lượng và nguồn của từng game được ghi trên trang chi tiết;
             khi chưa có đánh giá hoặc số lượt chơi ghi nhận, web ghi rõ là chưa có thay vì hiển thị số liệu không có căn cứ.
           </p>
