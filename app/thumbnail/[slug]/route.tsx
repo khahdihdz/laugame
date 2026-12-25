@@ -539,7 +539,23 @@ function Jackal({ model }: { model: string | null }) {
   );
 }
 
-function CoDauGiay9({ model }: { model: string | null }) {
+/**
+ * Ảnh chụp thật trong game (ga tàu La Phù, thoại tiếng Việt) nhúng sẵn
+ * dạng JPEG trong shot-1.svg trên chính origin này; trích data URI để
+ * đưa vào ImageResponse, không thêm file binary vào repo.
+ */
+async function loadRealShot(origin: string): Promise<string | null> {
+  try {
+    const res = await fetch(`${origin}/images/games/co-dau-giay-9/shot-1.svg?v=3`);
+    if (!res.ok) return null;
+    const svg = await res.text();
+    return svg.match(/data:image\/jpeg;base64,[A-Za-z0-9+/=]+/)?.[0] ?? null;
+  } catch {
+    return null;
+  }
+}
+
+function CoDauGiay9({ shot }: { shot: string | null }) {
   return (
     <div
       style={{
@@ -554,20 +570,7 @@ function CoDauGiay9({ model }: { model: string | null }) {
         position: "relative",
       }}
     >
-      <div
-        style={{
-          position: "absolute",
-          right: 470,
-          top: 330,
-          width: 64,
-          height: 64,
-          borderRadius: "50%",
-          backgroundColor: "#fef3c7",
-          boxShadow: "0 0 70px rgba(253,230,138,0.75)",
-          display: "flex",
-        }}
-      />
-      <div style={{ marginTop: 42, marginLeft: 52, fontSize: 82, fontWeight: 900, lineHeight: 1.08, textShadow: "0 5px 0 #450a0a" }}>
+      <div style={{ marginTop: 52, marginLeft: 52, fontSize: 82, fontWeight: 900, lineHeight: 1.08, textShadow: "0 5px 0 #450a0a" }}>
         Cô Dâu Giấy 9
       </div>
       <div style={{ marginTop: 8, marginLeft: 56, fontSize: 40, fontWeight: 900, color: "#fde68a" }}>
@@ -584,22 +587,8 @@ function CoDauGiay9({ model }: { model: string | null }) {
           MENU MOD
         </div>
       </div>
-      <div
-        style={{
-          position: "absolute",
-          left: 330,
-          bottom: 132,
-          backgroundColor: "#fef3c7",
-          color: "#7f1d1d",
-          border: "6px solid #92400e",
-          borderRadius: 12,
-          padding: "10px 28px",
-          fontSize: 30,
-          fontWeight: 900,
-          display: "flex",
-        }}
-      >
-        GA LA PHÙ
+      <div style={{ marginTop: 22, marginLeft: 56, fontSize: 25, fontWeight: 700, color: "#a7f3d0" }}>
+        Ảnh chụp thật trong game
       </div>
       <div
         style={{
@@ -615,7 +604,25 @@ function CoDauGiay9({ model }: { model: string | null }) {
       >
         Tải APK Android · 357 MB
       </div>
-      <ModelGirl src={model} right={34} top={92} width={396} height={396} accent="#dc2626" />
+      {shot ? (
+        <div
+          style={{
+            position: "absolute",
+            right: 40,
+            top: 35,
+            width: 315,
+            height: 560,
+            borderRadius: 28,
+            overflow: "hidden",
+            border: "5px solid #ffffff",
+            display: "flex",
+            boxShadow: "0 28px 56px rgba(0,0,0,0.55)",
+          }}
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={shot} alt="" width={315} height={560} />
+        </div>
+      ) : null}
     </div>
   );
 }
@@ -630,10 +637,12 @@ export async function GET(
     return new Response("Không tìm thấy game", { status: 404 });
   }
 
-  const [bold, black, model] = await Promise.all([
+  const origin = new URL(request.url).origin;
+  const [bold, black, model, shot] = await Promise.all([
     loadFont(700),
     loadFont(900),
-    loadModelImage(new URL(request.url).origin),
+    slug === "co-dau-giay-9" ? Promise.resolve(null) : loadModelImage(origin),
+    slug === "co-dau-giay-9" ? loadRealShot(origin) : Promise.resolve(null),
   ]);
   const fonts = [
     ...(bold
@@ -650,7 +659,7 @@ export async function GET(
     ) : slug === "jackal-2d" ? (
       <Jackal model={model} />
     ) : slug === "co-dau-giay-9" ? (
-      <CoDauGiay9 model={model} />
+      <CoDauGiay9 shot={shot} />
     ) : (
       <NhayQuaMay model={model} />
     ),

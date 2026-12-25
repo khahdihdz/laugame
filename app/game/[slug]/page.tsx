@@ -257,7 +257,7 @@ export default async function GameDetailPage({
           </section>
 
           <section className="mt-10">
-            <h2 className="text-xl font-extrabold">{isWeb ? "Ảnh chụp màn hình" : "Ảnh giới thiệu"}</h2>
+            <h2 className="text-xl font-extrabold">Ảnh chụp màn hình</h2>
             <div className="mt-4">
               <Gallery screenshots={game.screenshots} gameName={game.name} />
             </div>
