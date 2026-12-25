@@ -91,7 +91,7 @@ function howToPlay(game: Game): string[] {
   }
   if (game.slug === "co-dau-giay-9") {
     return [
-      "Bấm “Tải APK — Gofile” ở mục Tải xuống, tải file CoDauGiay9_GiacMongLaPhu_VI-MOD-v10.apk về điện thoại Android 7.0 trở lên rồi cài đặt (cho phép cài từ trình duyệt/tệp nếu Android hỏi).",
+      "Bấm “Tải APK — Gofile” hoặc “Link dự phòng — Pixeldrain” ở mục Tải xuống, tải file CoDauGiay9_GiacMongLaPhu_VI-MOD-v10.apk về điện thoại Android 7.0 trở lên rồi cài đặt (cho phép cài từ trình duyệt/tệp nếu Android hỏi).",
       "Nếu máy đang có bản gốc tiếng Trung, hãy sao lưu dữ liệu nếu có thể rồi gỡ bản gốc trước khi cài, vì bản việt hóa khác chữ ký. Đang dùng bản VI-MOD cũ thì cài đè để giữ dữ liệu.",
       "Mở game và chờ màn hình chờ tự vào game, đừng bấm vội khi game đang khởi tạo. Chạm để đọc thoại, khám phá cảnh, nhặt vật phẩm và dùng manh mối để giải đố.",
       "Nút MOD nhỏ ở mép màn hình kéo thả được: chạm để mở bảng, chỉ bật tính năng bạn muốn dùng; không tính năng nào tự bật.",
