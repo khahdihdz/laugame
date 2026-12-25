@@ -155,7 +155,7 @@ export default async function GameDetailPage({
   };
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8">
+    <div className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -170,26 +170,38 @@ export default async function GameDetailPage({
         <Image src={game.banner} alt={`Ảnh bìa ${game.name}`} fill priority sizes="(max-width: 1152px) 100vw, 1152px" className="object-cover" />
       </div>
 
-      <div className="mt-6 flex flex-wrap items-start gap-4">
-        <Image src={game.icon} alt="" width={84} height={84} className="rounded-2xl border border-line" />
+      <div className="mt-5 flex items-start gap-3 sm:mt-6 sm:gap-4">
+        <Image
+          src={game.icon}
+          alt=""
+          width={84}
+          height={84}
+          className="h-[72px] w-[72px] shrink-0 rounded-2xl border border-line object-cover sm:h-[84px] sm:w-[84px]"
+        />
         <div className="min-w-0 flex-1">
-          <h1 className="text-3xl font-black leading-tight [overflow-wrap:anywhere]">{game.name}</h1>
-          <p className="mt-1 text-muted">
+          <h1 className="text-balance text-2xl font-black leading-snug sm:text-3xl">{game.name}</h1>
+          <p className="mt-1 text-sm leading-relaxed text-muted sm:text-base">
             {game.developer} · {game.categories.map(categoryName).join(" · ")}
           </p>
-          <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
-            <span className="font-semibold text-accent">
+          <div className="mt-2.5 flex flex-wrap items-center gap-2">
+            <span className="rounded-full bg-surface2 px-3 py-1 text-xs font-semibold text-accent sm:text-sm">
               {isWeb ? "Chơi trực tiếp trên trình duyệt" : `Tải ${game.fileType} cho Android ${game.minAndroid}+`}
             </span>
-            {game.offline && <span className="font-semibold text-accent">Chơi offline</span>}
-          </p>
+            {game.offline && (
+              <span className="rounded-full bg-surface2 px-3 py-1 text-xs font-semibold text-accent sm:text-sm">
+                Chơi offline
+              </span>
+            )}
+            <span className="ml-auto">
+              <ShareButton title={`${game.name} trên ${SITE_NAME}`} />
+            </span>
+          </div>
         </div>
-        <ShareButton title={`${game.name} trên ${SITE_NAME}`} />
       </div>
 
       <section
         id={isWeb ? "choi-ngay" : "tai-xuong"}
-        className="mt-8 scroll-mt-24 rounded-2xl border border-line bg-surface p-5"
+        className="mt-6 scroll-mt-24 rounded-2xl border border-line bg-surface p-4 sm:mt-8 sm:p-5"
       >
         <h2 className="text-xl font-extrabold">{isWeb ? "Chơi ngay" : "Tải xuống"}</h2>
         <p className="mt-1 text-sm text-muted">
@@ -232,7 +244,7 @@ export default async function GameDetailPage({
             <span className="mt-1 block text-sm text-muted">Chưa cập nhật.</span>
           )}
         </div>
-        <div className="mt-4 flex flex-wrap items-center gap-3 text-sm">
+        <div className="mt-4 flex flex-col items-start gap-2.5 text-sm sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
           <span>Game không mở được? Nhắn kèm tên game và phiên bản giúp mình nhé.</span>
           <ReportButton label="Báo lỗi qua Facebook" />
           {game.sourceUrl && (
@@ -243,37 +255,37 @@ export default async function GameDetailPage({
         </div>
       </section>
 
-      <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_360px]">
-        <div className="min-w-0">
-          <section>
+      <div className="mt-6 grid grid-cols-1 items-start gap-4 sm:mt-8 sm:gap-6 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-8">
+        <div className="min-w-0 space-y-4 sm:space-y-6">
+          <section className="rounded-2xl border border-line bg-surface p-4 sm:p-5">
             <h2 className="text-xl font-extrabold">Giới thiệu game</h2>
             {game.description.split(/\n\n+/).map((para, i) => (
-              <p key={i} className="mt-3 leading-relaxed text-muted">{para}</p>
+              <p key={i} className="mt-3 text-justify leading-relaxed text-muted">{para}</p>
             ))}
             <h3 className="mt-6 font-bold">Tính năng nổi bật</h3>
-            <ul className="mt-2 list-disc space-y-1 pl-5 text-muted">
+            <ul className="mt-2 list-disc space-y-1.5 pl-5 text-justify leading-relaxed text-muted">
               {game.features.map((f) => (
                 <li key={f}>{f}</li>
               ))}
             </ul>
           </section>
 
-          <section className="mt-10">
+          <section className="rounded-2xl border border-line bg-surface p-4 sm:p-5">
             <h2 className="text-xl font-extrabold">Ảnh chụp màn hình</h2>
             <div className="mt-4">
-              <Gallery screenshots={game.screenshots} gameName={game.name} />
+              <Gallery screenshots={game.screenshots} gameName={game.name} portrait={!isWeb} />
             </div>
           </section>
 
-          <section className="mt-10">
+          <section className="rounded-2xl border border-line bg-surface p-4 sm:p-5">
             <h2 className="text-xl font-extrabold">Có gì mới</h2>
             <div className="mt-4 space-y-4">
               {game.changelog.map((entry) => (
-                <article key={entry.version} className="rounded-2xl border border-line bg-surface p-4">
+                <article key={entry.version} className="rounded-xl bg-surface2 p-4">
                   <h3 className="font-bold">
                     Phiên bản {entry.version} <span className="text-sm font-medium text-muted">· {formatDate(entry.date)}</span>
                   </h3>
-                  <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-muted">
+                  <ul className="mt-2 list-disc space-y-1.5 pl-5 text-justify text-sm leading-relaxed text-muted">
                     {entry.notes.map((note) => (
                       <li key={note}>{note}</li>
                     ))}
@@ -283,9 +295,9 @@ export default async function GameDetailPage({
             </div>
           </section>
 
-          <section className="mt-10">
+          <section className="rounded-2xl border border-line bg-surface p-4 sm:p-5">
             <h2 className="text-xl font-extrabold">Cách chơi</h2>
-            <ol className="mt-3 list-decimal space-y-2 pl-5 leading-relaxed text-muted">
+            <ol className="mt-3 list-decimal space-y-2 pl-5 text-justify leading-relaxed text-muted">
               {howToPlay(game).map((note) => (
                 <li key={note}>{note}</li>
               ))}
@@ -293,13 +305,13 @@ export default async function GameDetailPage({
           </section>
         </div>
 
-        <aside className="h-fit min-w-0 rounded-2xl border border-line bg-surface p-5">
+        <aside className="h-fit min-w-0 rounded-2xl border border-line bg-surface p-4 sm:p-5 lg:sticky lg:top-24">
           <h2 className="text-lg font-extrabold">Thông tin game</h2>
           <dl className="mt-3 divide-y divide-line text-sm">
             {info.map(([label, value]) => (
-              <div key={label} className="flex gap-3 py-2.5">
-                <dt className="w-28 shrink-0 font-semibold text-muted sm:w-36">{label}</dt>
-                <dd className="min-w-0 [overflow-wrap:anywhere]">{value}</dd>
+              <div key={label} className="grid grid-cols-[7rem_minmax(0,1fr)] items-baseline gap-3 py-2.5 sm:grid-cols-[8.5rem_minmax(0,1fr)]">
+                <dt className="font-semibold text-muted">{label}</dt>
+                <dd className="min-w-0 text-right leading-relaxed [overflow-wrap:anywhere]">{value}</dd>
               </div>
             ))}
           </dl>
