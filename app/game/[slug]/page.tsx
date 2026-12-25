@@ -219,15 +219,17 @@ export default async function GameDetailPage({
             </a>
           ))}
         </div>
-        <div className="mt-4 flex flex-wrap items-center gap-3 text-sm">
-          <span className="font-semibold">SHA-256:</span>
+        <div className="mt-4 rounded-xl bg-surface2 px-3 py-2.5">
+          <div className="flex items-center justify-between gap-3">
+            <span className="text-sm font-semibold">SHA-256</span>
+            {game.sha256 && <CopyButton text={game.sha256} label="Sao chép" />}
+          </div>
           {game.sha256 ? (
-            <>
-              <code className="min-w-0 flex-1 break-all rounded-lg bg-surface2 px-3 py-2 text-xs">{game.sha256}</code>
-              <CopyButton text={game.sha256} label="Sao chép SHA-256" />
-            </>
+            <code className="mt-1 block break-all font-mono text-[11px] leading-relaxed text-muted">
+              {game.sha256}
+            </code>
           ) : (
-            <span className="text-muted">Chưa cập nhật.</span>
+            <span className="mt-1 block text-sm text-muted">Chưa cập nhật.</span>
           )}
         </div>
         <div className="mt-4 flex flex-wrap items-center gap-3 text-sm">
