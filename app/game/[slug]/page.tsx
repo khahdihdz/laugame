@@ -160,10 +160,12 @@ export default async function GameDetailPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <nav aria-label="Đường dẫn" className="text-sm text-muted">
-        <Link href="/" className="hover:underline">Trang chủ</Link> {" / "}
-        <Link href="/games" className="hover:underline">Tất cả game</Link> {" / "}
-        <span className="text-ink">{game.name}</span>
+      <nav aria-label="Đường dẫn" className="flex items-center gap-1.5 text-sm text-muted">
+        <Link href="/" className="shrink-0 hover:underline">Trang chủ</Link>
+        <span aria-hidden="true">/</span>
+        <Link href="/games" className="shrink-0 hover:underline">Tất cả game</Link>
+        <span aria-hidden="true">/</span>
+        <span className="min-w-0 truncate text-ink">{game.name}</span>
       </nav>
 
       <div className="relative mt-4 aspect-[1200/630] overflow-hidden rounded-2xl border border-line bg-surface2">
@@ -184,12 +186,23 @@ export default async function GameDetailPage({
             {game.developer} · {game.categories.map(categoryName).join(" · ")}
           </p>
           <div className="mt-2.5 flex flex-wrap items-center gap-2">
-            <span className="rounded-full bg-surface2 px-3 py-1 text-xs font-semibold text-accent sm:text-sm">
-              {isWeb ? "Chơi trực tiếp trên trình duyệt" : `Tải ${game.fileType} cho Android ${game.minAndroid}+`}
+            <span className="rounded-full bg-surface2 px-2.5 py-1 text-xs font-semibold text-accent sm:px-3 sm:text-sm">
+              {isWeb ? (
+                <>
+                  <span className="sm:hidden">Chơi trên trình duyệt</span>
+                  <span className="hidden sm:inline">Chơi trực tiếp trên trình duyệt</span>
+                </>
+              ) : (
+                <>
+                  <span className="sm:hidden">{game.fileType} · Android {game.minAndroid}+</span>
+                  <span className="hidden sm:inline">Tải {game.fileType} cho Android {game.minAndroid}+</span>
+                </>
+              )}
             </span>
             {game.offline && (
-              <span className="rounded-full bg-surface2 px-3 py-1 text-xs font-semibold text-accent sm:text-sm">
-                Chơi offline
+              <span className="rounded-full bg-surface2 px-2.5 py-1 text-xs font-semibold text-accent sm:px-3 sm:text-sm">
+                <span className="sm:hidden">Offline</span>
+                <span className="hidden sm:inline">Chơi offline</span>
               </span>
             )}
             <span className="ml-auto">
