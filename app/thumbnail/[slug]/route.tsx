@@ -540,13 +540,13 @@ function Jackal({ model }: { model: string | null }) {
 }
 
 /**
- * Ảnh chụp thật trong game (ga tàu La Phù, thoại tiếng Việt) nhúng sẵn
- * dạng JPEG trong shot-1.svg trên chính origin này; trích data URI để
- * đưa vào ImageResponse, không thêm file binary vào repo.
+ * Ảnh đại sứ Cô Dâu Giấy 9 (mẫu nữ mặc định, đèn lồng đỏ) nhúng sẵn
+ * dạng JPEG trong thumbnail.svg trên chính origin này; trích data URI
+ * để đưa vào ImageResponse, không thêm file binary vào repo.
  */
-async function loadRealShot(origin: string): Promise<string | null> {
+async function loadAmbassador(origin: string): Promise<string | null> {
   try {
-    const res = await fetch(`${origin}/images/games/co-dau-giay-9/shot-1.svg?v=3`);
+    const res = await fetch(`${origin}/images/games/co-dau-giay-9/thumbnail.svg?v=4`);
     if (!res.ok) return null;
     const svg = await res.text();
     return svg.match(/data:image\/jpeg;base64,[A-Za-z0-9+/=]+/)?.[0] ?? null;
@@ -562,67 +562,20 @@ function CoDauGiay9({ shot }: { shot: string | null }) {
         width: "100%",
         height: "100%",
         display: "flex",
-        flexDirection: "column",
-        alignItems: "flex-start",
-        backgroundImage: "linear-gradient(135deg, #042f2e 0%, #134e4a 55%, #450a0a 100%)",
+        backgroundColor: "#450a0a",
         fontFamily: "Be Vietnam Pro, sans-serif",
         color: "#ffffff",
         position: "relative",
       }}
     >
-      <div style={{ marginTop: 52, marginLeft: 52, fontSize: 82, fontWeight: 900, lineHeight: 1.08, textShadow: "0 5px 0 #450a0a" }}>
-        Cô Dâu Giấy 9
-      </div>
-      <div style={{ marginTop: 8, marginLeft: 56, fontSize: 40, fontWeight: 900, color: "#fde68a" }}>
-        Giấc Mộng La Phù
-      </div>
-      <div style={{ marginTop: 14, marginLeft: 56, fontSize: 29, fontWeight: 700, color: "#ccfbf1" }}>
-        Giải đố kinh dị dân gian · 16+
-      </div>
-      <div style={{ display: "flex", marginTop: 26, marginLeft: 52 }}>
-        <div style={{ backgroundColor: "#dc2626", borderRadius: 999, padding: "12px 30px", fontSize: 28, fontWeight: 900 }}>
-          VIỆT HÓA
-        </div>
-        <div style={{ backgroundColor: "#facc15", color: "#451a03", borderRadius: 999, padding: "12px 30px", fontSize: 28, fontWeight: 900, marginLeft: 16 }}>
-          MENU MOD
-        </div>
-      </div>
-      <div style={{ marginTop: 22, marginLeft: 56, fontSize: 25, fontWeight: 700, color: "#a7f3d0" }}>
-        Ảnh chụp thật trong game
-      </div>
-      <div
-        style={{
-          position: "absolute",
-          left: 52,
-          bottom: 34,
-          fontSize: 29,
-          fontWeight: 800,
-          backgroundColor: "rgba(69,10,10,0.95)",
-          borderRadius: 999,
-          padding: "13px 32px",
-        }}
-      >
-        Tải APK Android · 357 MB
-      </div>
       {shot ? (
-        <div
-          style={{
-            position: "absolute",
-            right: 40,
-            top: 35,
-            width: 315,
-            height: 560,
-            borderRadius: 28,
-            overflow: "hidden",
-            border: "5px solid #ffffff",
-            display: "flex",
-            boxShadow: "0 28px 56px rgba(0,0,0,0.55)",
-          }}
-        >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={shot} alt="" width={315} height={560} />
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={shot} alt="" width={1200} height={630} style={{ position: "absolute", left: 0, top: 0 }} />
+      ) : (
+        <div style={{ marginTop: 52, marginLeft: 52, fontSize: 82, fontWeight: 900 }}>
+          Cô Dâu Giấy 9
         </div>
-      ) : null}
+      )}
     </div>
   );
 }
@@ -642,7 +595,7 @@ export async function GET(
     loadFont(700),
     loadFont(900),
     slug === "co-dau-giay-9" ? Promise.resolve(null) : loadModelImage(origin),
-    slug === "co-dau-giay-9" ? loadRealShot(origin) : Promise.resolve(null),
+    slug === "co-dau-giay-9" ? loadAmbassador(origin) : Promise.resolve(null),
   ]);
   const fonts = [
     ...(bold
