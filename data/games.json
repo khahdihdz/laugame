@@ -17,11 +17,11 @@
       "offline"
     ],
     "shortDescription": "Plants vs Zombies: Fusion 4.2 đã việt hóa đầy đủ trên Android: ghép hai cây thành cây lai mới, giữ sân trước từng đợt zombie với các chế độ Phiêu lưu, Thử thách, Sinh tồn, Giải đố và Thời Không Song Song.",
-    "description": "Plants vs Zombies Fusion (PlantsVsZombiesRH 4.2 của LanPiaoPiao) là bản Plants vs Zombies fan-made với lối chơi phòng thủ quen thuộc nhưng thêm cơ chế ghép cây: trồng hai cây lên cùng một ô để hợp thành cây lai mang sức mạnh của cả hai, từ đó mở ra rất nhiều công thức và đội hình khác nhau. Bạn thu thập mặt trời, chọn thẻ cây, bố trí hàng phòng thủ trên sân và chặn từng đợt zombie trước khi chúng vào nhà.\n\nNgoài Phiêu lưu, game còn có Thêm thử thách, Sáng tạo, Sinh tồn, Giải đố, Vườn Thiền, Cửa hàng, Từ điển cây/zombie và chế độ Thời Không Song Song của bản 4.2 với cây, zombie và cốt truyện riêng. Mỗi màn là một bài toán bố trí: chọn đúng cây, ghép đúng công thức và giữ nhịp mặt trời để không vỡ trận ở đợt cuối.\n\nBản đăng trên Lẩu Game là bản VI v8 do khahdihdz việt hóa: 11.760/11.760 chuỗi người chơi thấy đã sang tiếng Việt, font chữ trong game đã đồng bộ về một họ Noto Sans đủ dấu tiếng Việt (kể cả dấu xếp chồng), chữ nằm gọn trong khung/bảng chữ, 74 ảnh giao diện có chữ vẽ sẵn (biển menu, logo, biển chế độ, trang truyện…) đã vẽ lại tiếng Việt. Bản này chỉ việt hóa, không kèm menu cheat/mod.\n\nLưu ý cài đặt: bản việt hóa ký bằng chứng chỉ khác bản gốc tiếng Trung, nên nếu máy đang có bản gốc, bạn phải gỡ bản gốc trước khi cài và dữ liệu lưu của bản Trung cũ có thể không tương thích. Nếu đang dùng bản việt hóa cũ cùng chữ ký, cài đè bản VI v8 để giữ dữ liệu. Hãy kiểm tra SHA-256 trên trang này sau khi tải để chắc chắn file không hỏng.",
+    "description": "Plants vs Zombies Fusion (PlantsVsZombiesRH 4.2 của LanPiaoPiao) là bản Plants vs Zombies fan-made với lối chơi phòng thủ quen thuộc nhưng thêm cơ chế ghép cây: trồng hai cây lên cùng một ô để hợp thành cây lai mang sức mạnh của cả hai, từ đó mở ra rất nhiều công thức và đội hình khác nhau. Bạn thu thập mặt trời, chọn thẻ cây, bố trí hàng phòng thủ trên sân và chặn từng đợt zombie trước khi chúng vào nhà.\n\nNgoài Phiêu lưu, game còn có Thêm thử thách, Sáng tạo, Sinh tồn, Giải đố, Vườn Thiền, Cửa hàng, Từ điển cây/zombie và chế độ Thời Không Song Song của bản 4.2 với cây, zombie và cốt truyện riêng. Mỗi màn là một bài toán bố trí: chọn đúng cây, ghép đúng công thức và giữ nhịp mặt trời để không vỡ trận ở đợt cuối.\n\nBản đăng trên Lẩu Game là bản VI v9 do khahdihdz việt hóa: 11.760/11.760 chuỗi người chơi thấy đã sang tiếng Việt, font chữ trong game đã đồng bộ về một họ Noto Sans đủ dấu tiếng Việt (kể cả dấu xếp chồng), bản v9 sửa các chỗ chữ tràn/cắt/chồng theo ảnh chụp thật (cột trái Từ điển Cây, dòng Tips chồng nút Tìm kiếm, nút xanh màn Cài đặt, tab đáy Từ điển Zombie) để chữ nằm gọn trong khung/bảng chữ, 74 ảnh giao diện có chữ vẽ sẵn (biển menu, logo, biển chế độ, trang truyện…) đã vẽ lại tiếng Việt. Bản này chỉ việt hóa, không kèm menu cheat/mod.\n\nLưu ý cài đặt: bản việt hóa ký bằng chứng chỉ khác bản gốc tiếng Trung, nên nếu máy đang có bản gốc, bạn phải gỡ bản gốc trước khi cài và dữ liệu lưu của bản Trung cũ có thể không tương thích. Nếu đang dùng bản việt hóa cũ cùng chữ ký, cài đè bản VI v9 để giữ dữ liệu. Hãy kiểm tra SHA-256 trên trang này sau khi tải để chắc chắn file không hỏng.",
     "features": [
       "Ghép hai cây thành cây lai mới theo công thức, mở nhiều đội hình phòng thủ khác nhau",
       "Nhiều chế độ: Phiêu lưu, Thêm thử thách, Sáng tạo, Sinh tồn, Giải đố, Vườn Thiền và Thời Không Song Song",
-      "Việt hóa 11.760/11.760 chuỗi, font trong game đồng bộ một họ Noto Sans đủ dấu, chữ gọn trong khung",
+      "Việt hóa 11.760/11.760 chuỗi, font trong game đồng bộ một họ Noto Sans đủ dấu, v9 sửa chữ tràn/cắt/chồng, chữ gọn trong khung",
       "74 ảnh giao diện có chữ vẽ sẵn đã vẽ lại tiếng Việt: biển menu, logo, biển chế độ, trang truyện",
       "Chỉ việt hóa, không kèm menu cheat/mod; chơi như bản gốc",
       "Cài đè bản việt hóa cũ cùng chữ ký để giữ dữ liệu; bản gốc tiếng Trung khác chữ ký nên phải gỡ trước"
@@ -29,7 +29,7 @@
     "icon": "/images/games/plants-vs-zombies-fusion/icon.svg",
     "banner": "/images/games/plants-vs-zombies-fusion/thumbnail.svg",
     "shareImage": "/thumbnail/plants-vs-zombies-fusion.png",
-    "shareDescription": "Tải Plants vs Zombies Fusion 4.2 bản việt hóa VI v8 cho Android trên Lẩu Game: ghép cây thành cây lai, giữ sân trước từng đợt zombie, 11.760 chuỗi tiếng Việt, APK 627 MB.",
+    "shareDescription": "Tải Plants vs Zombies Fusion 4.2 bản việt hóa VI v9 cho Android trên Lẩu Game: ghép cây thành cây lai, giữ sân trước từng đợt zombie, 11.760 chuỗi tiếng Việt, APK 627 MB.",
     "screenshots": [
       "/images/games/plants-vs-zombies-fusion/anh-chup-man-hinh-chinh.svg",
       "/images/games/plants-vs-zombies-fusion/anh-chup-tin-cap-nhat.svg",
@@ -38,7 +38,7 @@
       "/images/games/plants-vs-zombies-fusion/anh-chup-cai-dat.svg",
       "/images/games/plants-vs-zombies-fusion/anh-chup-doi-phat-trien-phim-tat.svg"
     ],
-    "version": "4.2 (VI v8)",
+    "version": "4.2 (VI v9)",
     "versionCode": 1,
     "packageName": "com.LanPiaoPiao.PlantsVsZombiesRH",
     "fileType": "APK",
@@ -58,13 +58,13 @@
     "downloads": 0,
     "releasedAt": "2026-12-13",
     "updatedAt": "2026-12-27",
-    "sha256": "65097b6ba34befa087f4e5afd08ca7f81435ba9f139a3eeda3d9c2ada39587ab",
+    "sha256": "b361129d008cc1d7ca8b1b56e7d4e5694da4f7387ad466dcb80453f1251c658e",
     "sourceUrl": null,
     "downloadLinks": [
       {
         "label": "Tải APK",
         "provider": "Pixeldrain",
-        "url": "https://pixeldrain.com/u/zUN71ZLo"
+        "url": "https://pixeldrain.com/u/9AxvYuFN"
       }
     ],
     "changelog": [
