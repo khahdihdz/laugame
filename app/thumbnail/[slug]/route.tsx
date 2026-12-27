@@ -544,9 +544,12 @@ function Jackal({ model }: { model: string | null }) {
  * dạng JPEG trong thumbnail.svg trên chính origin này; trích data URI
  * để đưa vào ImageResponse, không thêm file binary vào repo.
  */
-async function loadAmbassador(origin: string): Promise<string | null> {
+async function loadAmbassador(
+  origin: string,
+  path = "/images/games/co-dau-giay-9/thumbnail.svg?v=4",
+): Promise<string | null> {
   try {
-    const res = await fetch(`${origin}/images/games/co-dau-giay-9/thumbnail.svg?v=4`);
+    const res = await fetch(`${origin}${path}`);
     if (!res.ok) return null;
     const svg = await res.text();
     return svg.match(/data:image\/jpeg;base64,[A-Za-z0-9+/=]+/)?.[0] ?? null;
@@ -555,14 +558,14 @@ async function loadAmbassador(origin: string): Promise<string | null> {
   }
 }
 
-function CoDauGiay9({ shot }: { shot: string | null }) {
+function FullArt({ shot, title, bg }: { shot: string | null; title: string; bg: string }) {
   return (
     <div
       style={{
         width: "100%",
         height: "100%",
         display: "flex",
-        backgroundColor: "#450a0a",
+        backgroundColor: bg,
         fontFamily: "Be Vietnam Pro, sans-serif",
         color: "#ffffff",
         position: "relative",
@@ -573,7 +576,7 @@ function CoDauGiay9({ shot }: { shot: string | null }) {
         <img src={shot} alt="" width={1200} height={630} style={{ position: "absolute", left: 0, top: 0 }} />
       ) : (
         <div style={{ marginTop: 52, marginLeft: 52, fontSize: 82, fontWeight: 900 }}>
-          Cô Dâu Giấy 9
+          {title}
         </div>
       )}
     </div>
@@ -586,7 +589,7 @@ export async function GET(
 ) {
   const { slug: rawSlug } = await params;
   const slug = rawSlug.replace(/\.png$/i, "");
-  if (slug !== "co-ty-phu-3d" && slug !== "nhay-qua-may" && slug !== "jackal-2d" && slug !== "co-dau-giay-9") {
+  if (slug !== "co-ty-phu-3d" && slug !== "nhay-qua-may" && slug !== "jackal-2d" && slug !== "co-dau-giay-9" && slug !== "plants-vs-zombies-fusion") {
     return new Response("Không tìm thấy game", { status: 404 });
   }
 
@@ -594,8 +597,14 @@ export async function GET(
   const [bold, black, model, shot] = await Promise.all([
     loadFont(700),
     loadFont(900),
-    slug === "co-dau-giay-9" ? Promise.resolve(null) : loadModelImage(origin),
-    slug === "co-dau-giay-9" ? loadAmbassador(origin) : Promise.resolve(null),
+    slug === "co-dau-giay-9" || slug === "plants-vs-zombies-fusion"
+      ? Promise.resolve(null)
+      : loadModelImage(origin),
+    slug === "co-dau-giay-9"
+      ? loadAmbassador(origin)
+      : slug === "plants-vs-zombies-fusion"
+        ? loadAmbassador(origin, "/images/games/plants-vs-zombies-fusion/thumbnail.svg")
+        : Promise.resolve(null),
   ]);
   const fonts = [
     ...(bold
@@ -612,7 +621,9 @@ export async function GET(
     ) : slug === "jackal-2d" ? (
       <Jackal model={model} />
     ) : slug === "co-dau-giay-9" ? (
-      <CoDauGiay9 shot={shot} />
+      <FullArt shot={shot} title="Cô Dâu Giấy 9" bg="#450a0a" />
+    ) : slug === "plants-vs-zombies-fusion" ? (
+      <FullArt shot={shot} title="Plants vs Zombies Fusion" bg="#082012" />
     ) : (
       <NhayQuaMay model={model} />
     ),
