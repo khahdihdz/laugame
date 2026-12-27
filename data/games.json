@@ -69,6 +69,15 @@
     ],
     "changelog": [
       {
+        "version": "4.2 (VI v9)",
+        "date": "2026-12-27",
+        "notes": [
+          "Sửa các chỗ chữ tràn/cắt/chồng theo ảnh chụp thật: cột trái Từ điển Cây không còn bị cắt hai phía, dòng Tips không còn chồng nút Tìm kiếm, nút xanh màn Cài đặt và tab đáy Từ điển Zombie chữ nằm gọn trong khung.",
+          "Giữ nguyên bản dịch, font Noto đồng bộ của v8 và gameplay; chỉ việt hóa, không kèm menu cheat/mod.",
+          "Cài đè bản VI v8 cùng chữ ký để giữ dữ liệu; file PvZRH-4.2-VI-v9.apk 657.353.632 byte, SHA-256 ghi trên trang chi tiết."
+        ]
+      },
+      {
         "version": "4.2 (VI v8)",
         "date": "2026-12-27",
         "notes": [
