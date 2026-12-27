@@ -31,8 +31,12 @@
     "shareImage": "/thumbnail/plants-vs-zombies-fusion.png",
     "shareDescription": "Tải Plants vs Zombies Fusion 4.2 bản việt hóa VI v8 cho Android trên Lẩu Game: ghép cây thành cây lai, giữ sân trước từng đợt zombie, 11.760 chuỗi tiếng Việt, APK 627 MB.",
     "screenshots": [
-      "/images/games/plants-vs-zombies-fusion/shot-1.svg",
-      "/images/games/plants-vs-zombies-fusion/shot-2.svg"
+      "/images/games/plants-vs-zombies-fusion/anh-chup-man-hinh-chinh.svg",
+      "/images/games/plants-vs-zombies-fusion/anh-chup-tin-cap-nhat.svg",
+      "/images/games/plants-vs-zombies-fusion/anh-chup-tu-dien-cay.svg",
+      "/images/games/plants-vs-zombies-fusion/anh-chup-tu-dien-zombie.svg",
+      "/images/games/plants-vs-zombies-fusion/anh-chup-cai-dat.svg",
+      "/images/games/plants-vs-zombies-fusion/anh-chup-doi-phat-trien-phim-tat.svg"
     ],
     "version": "4.2 (VI v8)",
     "versionCode": 1,
