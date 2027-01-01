@@ -1,5 +1,89 @@
 [
   {
+    "slug": "the-breeze-in-the-night",
+    "name": "The Breeze in the Night",
+    "developer": "Bản gốc của nhà phát triển The Breeze in the Night · Việt hóa & MOD bởi khahdihdz",
+    "publisher": null,
+    "categories": [
+      "phieu-luu",
+      "indie"
+    ],
+    "tags": [
+      "android",
+      "apk",
+      "18+",
+      "viet-hoa",
+      "menu-mod",
+      "visual-novel",
+      "renpy",
+      "goi-y-sao",
+      "offline"
+    ],
+    "shortDescription": "Visual novel 18+ (Làn gió trong đêm) 0.2.1 đã việt hóa mặc định tiếng Việt, kèm menu MOD nhỏ kéo thả và gợi ý lựa chọn tốt nhất ★. Chỉ dành cho người chơi từ 18 tuổi trở lên.",
+    "description": "The Breeze in the Night (Làn gió trong đêm) là visual novel 18+ kể chuyện theo ngày và buổi trong ngày: bạn trở về nhà sau thời gian học xa, gặp lại những người thân quen và từng bước mở các nhiệm vụ, sự kiện cùng thư viện cảnh qua những lựa chọn trong hội thoại. Game có hệ thống nhiệm vụ, đồng hồ theo buổi, điện thoại và thư viện xem lại cảnh; mọi nhân vật trong game đều trên 18 tuổi.\n\nBản đăng trên Lẩu Game là bản 0.2.1 VI-MOD v2 do khahdihdz việt hóa: 1.919 chuỗi duy nhất (2.046 lượt thay) đã sang tiếng Việt, mặc định mở game bằng tiếng Việt, font gốc đủ dấu tiếng Việt kể cả dấu chồng và ký tự ★. Gợi ý lựa chọn tốt nhất ★ áp cho 10 lựa chọn và tắt/bật được trong menu MOD. Menu MOD là nút nhỏ ở góc màn hình, kéo thả được, không tính năng nào tự bật: mở toàn bộ thư viện cảnh, mở nhiệm vụ đang ẩn, hoàn thành mọi nhiệm vụ, bật cờ sự kiện thân mật, qua buổi tiếp theo hoặc qua ngày hôm sau, và chuyển nhanh Tiếng Việt/English.\n\nLưu ý cài đặt: file APK 1.710.506.517 byte (khoảng 1,6 GB) tải từ MediaFire. Bản việt hóa ký bằng chứng chỉ khác bản gốc nên nếu máy đang có bản gốc, bạn cần gỡ bản gốc trước khi cài và dữ liệu lưu của bản gốc có thể mất; cài đè lên bản VI-MOD v1 cùng chữ ký thì giữ được dữ liệu chơi. Hãy kiểm tra SHA-256 trên trang này sau khi tải để chắc chắn file không hỏng. Chỉ dành cho người chơi từ 18 tuổi trở lên.",
+    "features": [
+      "Việt hóa 1.919 chuỗi duy nhất / 2.046 lượt thay, mặc định tiếng Việt, font gốc đủ dấu kể cả dấu chồng",
+      "Gợi ý lựa chọn tốt nhất ★ cho 10 lựa chọn, tắt/bật được trong menu MOD",
+      "Menu MOD nút nhỏ kéo thả được, không tự bật: mở thư viện cảnh, mở/hoàn thành nhiệm vụ, bật cờ sự kiện thân mật",
+      "Menu MOD còn có qua buổi tiếp theo, qua ngày hôm sau và chuyển nhanh Tiếng Việt/English",
+      "Chơi offline sau khi cài đặt; cảnh báo 18+ và xác nhận tuổi ngay khi mở game",
+      "Cài đè bản VI-MOD v1 cùng chữ ký để giữ dữ liệu; bản gốc khác chữ ký nên phải gỡ trước"
+    ],
+    "icon": "/images/games/the-breeze-in-the-night/icon.svg",
+    "banner": "/images/games/the-breeze-in-the-night/thumbnail.svg",
+    "shareImage": "/thumbnail/the-breeze-in-the-night.png",
+    "shareDescription": "Tải The Breeze in the Night 0.2.1 bản việt hóa VI-MOD v2 cho Android trên Lẩu Game: visual novel 18+, mặc định tiếng Việt, menu MOD kéo thả, gợi ý ★, APK khoảng 1,6 GB.",
+    "screenshots": [
+      "/images/games/the-breeze-in-the-night/shot-1.svg",
+      "/images/games/the-breeze-in-the-night/shot-2.svg"
+    ],
+    "version": "0.2.1 (VI-MOD v2)",
+    "versionCode": 1795711882,
+    "packageName": "com.kose.breeze",
+    "fileType": "APK",
+    "fileSizeBytes": 1710506517,
+    "minAndroid": "4.4",
+    "architectures": [
+      "arm64-v8a",
+      "armeabi-v7a",
+      "x86_64"
+    ],
+    "languages": [
+      "vi",
+      "en"
+    ],
+    "offline": true,
+    "hasAds": false,
+    "hasInAppPurchases": false,
+    "rating": null,
+    "downloads": 0,
+    "releasedAt": "2027-01-01",
+    "updatedAt": "2027-01-01",
+    "sha256": "3a01aed7d1f8735be7d7bdf2fa1a156a9604ba1ee4f6f2a8e5a8275f947e80bb",
+    "sourceUrl": null,
+    "downloadLinks": [
+      {
+        "label": "Tải APK",
+        "provider": "MediaFire",
+        "url": "https://www.mediafire.com/file/e4e8ml5imfh2bzd/TheBreezeintheNight-0.2.1-VI-MOD-v2.apk/file"
+      }
+    ],
+    "changelog": [
+      {
+        "version": "0.2.1 (VI-MOD v2)",
+        "date": "2027-01-01",
+        "notes": [
+          "Việt hóa 1.919 chuỗi duy nhất / 2.046 lượt thay, mặc định tiếng Việt; font gốc đủ dấu tiếng Việt kể cả dấu chồng và ký tự ★.",
+          "Menu MOD nút nhỏ kéo thả được, không tính năng nào tự bật: mở thư viện cảnh, mở/hoàn thành nhiệm vụ, bật cờ sự kiện thân mật, qua buổi/ngày, chuyển Tiếng Việt/English.",
+          "Gợi ý lựa chọn tốt nhất ★ cho 10 lựa chọn, tắt/bật được trong menu MOD.",
+          "File TheBreezeintheNight-0.2.1-VI-MOD-v2.apk 1.710.506.517 byte, SHA-256 ghi trên trang chi tiết; cài đè bản VI-MOD v1 cùng chữ ký để giữ dữ liệu."
+        ]
+      }
+    ],
+    "featured": true,
+    "status": "published"
+  },
+  {
     "slug": "plants-vs-zombies-fusion",
     "name": "Plants vs Zombies Fusion",
     "developer": "LanPiaoPiao · Việt hóa bởi khahdihdz",

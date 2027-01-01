@@ -589,7 +589,7 @@ export async function GET(
 ) {
   const { slug: rawSlug } = await params;
   const slug = rawSlug.replace(/\.png$/i, "");
-  if (slug !== "co-ty-phu-3d" && slug !== "nhay-qua-may" && slug !== "jackal-2d" && slug !== "co-dau-giay-9" && slug !== "plants-vs-zombies-fusion") {
+  if (slug !== "co-ty-phu-3d" && slug !== "nhay-qua-may" && slug !== "jackal-2d" && slug !== "co-dau-giay-9" && slug !== "plants-vs-zombies-fusion" && slug !== "the-breeze-in-the-night") {
     return new Response("Không tìm thấy game", { status: 404 });
   }
 
@@ -597,14 +597,16 @@ export async function GET(
   const [bold, black, model, shot] = await Promise.all([
     loadFont(700),
     loadFont(900),
-    slug === "co-dau-giay-9" || slug === "plants-vs-zombies-fusion"
+    slug === "co-dau-giay-9" || slug === "plants-vs-zombies-fusion" || slug === "the-breeze-in-the-night"
       ? Promise.resolve(null)
       : loadModelImage(origin),
     slug === "co-dau-giay-9"
       ? loadAmbassador(origin)
       : slug === "plants-vs-zombies-fusion"
         ? loadAmbassador(origin, "/images/games/plants-vs-zombies-fusion/thumbnail.svg")
-        : Promise.resolve(null),
+        : slug === "the-breeze-in-the-night"
+          ? loadAmbassador(origin, "/images/games/the-breeze-in-the-night/thumbnail.svg")
+          : Promise.resolve(null),
   ]);
   const fonts = [
     ...(bold
@@ -624,6 +626,8 @@ export async function GET(
       <FullArt shot={shot} title="Cô Dâu Giấy 9" bg="#450a0a" />
     ) : slug === "plants-vs-zombies-fusion" ? (
       <FullArt shot={shot} title="Plants vs Zombies Fusion" bg="#082012" />
+    ) : slug === "the-breeze-in-the-night" ? (
+      <FullArt shot={shot} title="The Breeze in the Night" bg="#1a0010" />
     ) : (
       <NhayQuaMay model={model} />
     ),

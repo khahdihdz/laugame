@@ -1,6 +1,6 @@
 /* Lẩu Game — service worker cho menu chơi trực tiếp + PWA.
    Không cache /admin, /api/ hay dữ liệu đăng nhập. */
-const VERSION = "laugame-pwa-v30";
+const VERSION = "laugame-pwa-v31";
 const STATIC_CACHE = VERSION + "-static";
 const PAGE_CACHE = VERSION + "-pages";
 const PRECACHE = [
@@ -22,6 +22,8 @@ const PRECACHE = [
   "/images/games/co-dau-giay-9/thumbnail.svg?v=4",
   "/images/games/plants-vs-zombies-fusion/icon.svg",
   "/images/games/plants-vs-zombies-fusion/thumbnail.svg",
+  "/images/games/the-breeze-in-the-night/icon.svg",
+  "/images/games/the-breeze-in-the-night/thumbnail.svg",
 ];
 
 self.addEventListener("install", (event) => {
