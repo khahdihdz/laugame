@@ -158,8 +158,8 @@
         ]
       }
     ],
-    "featured": true,
-    "status": "published"
+    "featured": false,
+    "status": "draft"
   },
   {
     "slug": "the-breeze-in-the-night",
