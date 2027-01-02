@@ -23,6 +23,7 @@ export default function GameCard({ game }: { game: Game }) {
         className="flex w-full min-w-0 flex-col items-center"
         aria-label={`Xem chi tiết ${game.name}`}
       >
+        <span className="relative block w-full shrink-0">
         <Image
           src={game.banner}
           alt={`Ảnh thumbnail ${game.name}`}
@@ -31,6 +32,15 @@ export default function GameCard({ game }: { game: Game }) {
           sizes="(max-width: 640px) 33vw, (max-width: 1024px) 25vw, 220px"
           className="aspect-[1200/630] w-full shrink-0 object-cover"
         />
+        {game.tags.includes("18+") && (
+          <span
+            aria-label="Chỉ dành cho người từ 18 tuổi"
+            className="absolute bottom-1.5 right-1.5 grid h-9 w-9 place-items-center rounded-full border-2 border-white bg-red-600 text-[11px] font-black text-white shadow-lg sm:h-10 sm:w-10 sm:text-xs"
+          >
+            18+
+          </span>
+        )}
+        </span>
         <div className="flex w-full min-w-0 flex-col items-center px-2 pt-2 sm:px-3">
           <h3 className="line-clamp-2 min-h-10 w-full text-sm font-bold leading-snug [overflow-wrap:anywhere] sm:text-base">
             {game.name}

@@ -186,6 +186,14 @@ export default async function GameDetailPage({
 
       <div className="relative mt-4 aspect-[1200/630] overflow-hidden rounded-2xl border border-line bg-surface2">
         <Image src={game.banner} alt={`Ảnh bìa ${game.name}`} fill priority sizes="(max-width: 1152px) 100vw, 1152px" className="object-cover" />
+        {game.tags.includes("18+") && (
+          <span
+            aria-label="Chỉ dành cho người từ 18 tuổi"
+            className="absolute bottom-3 right-3 grid h-14 w-14 place-items-center rounded-full border-[3px] border-white bg-red-600 text-base font-black text-white shadow-xl sm:h-16 sm:w-16 sm:text-lg"
+          >
+            18+
+          </span>
+        )}
       </div>
 
       <div className="mt-5 flex items-start gap-3 sm:mt-6 sm:gap-4">
@@ -215,6 +223,11 @@ export default async function GameDetailPage({
                 </>
               )}
             </span>
+            {game.tags.includes("18+") && (
+              <span className="rounded-full bg-red-600 px-2.5 py-1 text-xs font-black text-white sm:px-3 sm:text-sm">
+                18+ · Chỉ dành cho người từ 18 tuổi
+              </span>
+            )}
             {game.offline && (
               <span className="rounded-full bg-surface2 px-2.5 py-1 text-xs font-semibold text-accent sm:px-3 sm:text-sm">
                 <span className="sm:hidden">Offline</span>
