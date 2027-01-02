@@ -589,7 +589,7 @@ export async function GET(
 ) {
   const { slug: rawSlug } = await params;
   const slug = rawSlug.replace(/\.png$/i, "");
-  if (slug !== "co-ty-phu-3d" && slug !== "nhay-qua-may" && slug !== "jackal-2d" && slug !== "co-dau-giay-9" && slug !== "plants-vs-zombies-fusion" && slug !== "the-breeze-in-the-night" && slug !== "neighbours-back-from-hell") {
+  if (slug !== "co-ty-phu-3d" && slug !== "nhay-qua-may" && slug !== "jackal-2d" && slug !== "co-dau-giay-9" && slug !== "plants-vs-zombies-fusion" && slug !== "the-breeze-in-the-night" && slug !== "neighbours-back-from-hell" && slug !== "norikas-case") {
     return new Response("Không tìm thấy game", { status: 404 });
   }
 
@@ -597,7 +597,7 @@ export async function GET(
   const [bold, black, model, shot] = await Promise.all([
     loadFont(700),
     loadFont(900),
-    slug === "co-dau-giay-9" || slug === "plants-vs-zombies-fusion" || slug === "the-breeze-in-the-night" || slug === "neighbours-back-from-hell"
+    slug === "co-dau-giay-9" || slug === "plants-vs-zombies-fusion" || slug === "the-breeze-in-the-night" || slug === "neighbours-back-from-hell" || slug === "norikas-case"
       ? Promise.resolve(null)
       : loadModelImage(origin),
     slug === "co-dau-giay-9"
@@ -608,6 +608,8 @@ export async function GET(
           ? loadAmbassador(origin, "/images/games/the-breeze-in-the-night/thumbnail.svg")
           : slug === "neighbours-back-from-hell"
             ? loadAmbassador(origin, "/images/games/neighbours-back-from-hell/thumbnail.svg")
+            : slug === "norikas-case"
+              ? loadAmbassador(origin, "/images/games/norikas-case/thumbnail.svg")
             : Promise.resolve(null),
   ]);
   const fonts = [
@@ -632,6 +634,8 @@ export async function GET(
       <FullArt shot={shot} title="The Breeze in the Night" bg="#1a0010" />
     ) : slug === "neighbours-back-from-hell" ? (
       <FullArt shot={shot} title="Neighbours back From Hell" bg="#2a1206" />
+    ) : slug === "norikas-case" ? (
+      <FullArt shot={shot} title="Norika's Case" bg="#140a24" />
     ) : (
       <NhayQuaMay model={model} />
     ),

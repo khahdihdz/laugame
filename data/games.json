@@ -1,5 +1,91 @@
 [
   {
+    "slug": "norikas-case",
+    "name": "Norika's Case",
+    "developer": "Bản gốc của staxxik · Việt hóa & MOD bởi khahdihdz",
+    "publisher": null,
+    "categories": [
+      "phieu-luu",
+      "indie"
+    ],
+    "tags": [
+      "android",
+      "apk",
+      "18+",
+      "viet-hoa",
+      "menu-mod",
+      "visual-novel",
+      "renpy",
+      "goi-y-sao",
+      "offline"
+    ],
+    "shortDescription": "Visual novel 18+ Norika's Case 1.1 đã việt hóa mặc định tiếng Việt, kèm menu MOD nhỏ kéo thả và gợi ý lựa chọn tốt nhất ★: lần theo vụ em gái Norika mất tích giữa thế giới ngầm của thành phố. Chỉ dành cho người chơi từ 18 tuổi trở lên.",
+    "description": "Norika's Case là visual novel 18+ pha trinh thám và quản lý: bạn vào vai Kai, lần theo dấu vết em gái Norika mất tích, đối mặt các tổ chức tội phạm trong thành phố — trong đó có liên minh mafia Seven Elites — đồng thời gây dựng tiền bạc, cơ sở kinh doanh, xe cộ và lực lượng lính đánh thuê của riêng mình. Xen giữa các chương điều tra là những mối quan hệ với Emily, Agnes, Katie, Monica, Oni, Azumi cùng thư viện cảnh để xem lại; lựa chọn của bạn ảnh hưởng tới điểm quan hệ và hướng đi của câu chuyện. Chỉ dành cho người chơi từ 18 tuổi trở lên.\n\nBản đăng trên Lẩu Game là bản 1.1 VI-MOD v2 do khahdihdz việt hóa: 12.131 chuỗi duy nhất (14.829 lượt thay) đã sang tiếng Việt, mặc định mở game bằng tiếng Việt. Gợi ý lựa chọn tốt nhất ★ áp cho 35 lựa chọn quan trọng và tắt/bật được trong menu MOD. Menu MOD là nút nhỏ ở góc màn hình, kéo thả được, không tính năng nào tự bật: cộng tiền, lính đánh thuê, cơ sở kinh doanh, xe, tài chính, điểm quan hệ, sức bền, qua ngày, mở toàn bộ thư viện cảnh, bật cờ đường tình cảm và chuyển nhanh Tiếng Việt/English/Русский/Español. Bản v2 sửa lỗi chữ nhòe trong bong bóng chat điện thoại ở v1 (bỏ viền đen riêng cho bong bóng chat, giữ cỡ chữ và viền thoại chính).\n\nLưu ý cài đặt: file APK 1.370.907.937 byte (khoảng 1,3 GB) tải từ MediaFire, nên tải bằng Wi-Fi. Cài đè lên bản VI-MOD v1 cùng chữ ký thì giữ được dữ liệu chơi; bản việt hóa ký bằng chứng chỉ khác bản gốc nên nếu máy đang có bản gốc, bạn cần gỡ bản gốc trước khi cài và dữ liệu lưu của bản gốc có thể mất. Hãy kiểm tra SHA-256 trên trang này sau khi tải để chắc chắn file không hỏng. Chỉ dành cho người chơi từ 18 tuổi trở lên.",
+    "features": [
+      "Việt hóa 12.131 chuỗi duy nhất / 14.829 lượt thay, mặc định mở game bằng tiếng Việt",
+      "Gợi ý lựa chọn tốt nhất ★ cho 35 lựa chọn quan trọng, tắt/bật được trong menu MOD",
+      "Menu MOD nút nhỏ kéo thả được, không tự bật: cộng tiền, lính đánh thuê, cơ sở kinh doanh, xe và tài chính",
+      "Menu MOD còn có điểm quan hệ, sức bền, qua ngày, mở thư viện cảnh, bật đường tình cảm và chuyển nhanh ngôn ngữ",
+      "Bản v2 sửa lỗi chữ nhòe trong bong bóng chat điện thoại, thoại chính vẫn giữ viền rõ nét",
+      "Cài đè lên bản VI-MOD v1 cùng chữ ký để giữ dữ liệu chơi; bản gốc khác chữ ký nên phải gỡ trước"
+    ],
+    "icon": "/images/games/norikas-case/icon.svg",
+    "banner": "/images/games/norikas-case/thumbnail.svg",
+    "shareImage": "/thumbnail/norikas-case.png",
+    "shareDescription": "Tải Norika's Case 1.1 bản việt hóa VI-MOD v2 cho Android trên Lẩu Game: visual novel 18+, mặc định tiếng Việt, menu MOD kéo thả, gợi ý ★, APK khoảng 1,3 GB.",
+    "screenshots": [
+      "/images/games/norikas-case/shot-1.svg",
+      "/images/games/norikas-case/shot-2.svg",
+      "/images/games/norikas-case/shot-3.svg",
+      "/images/games/norikas-case/shot-4.svg"
+    ],
+    "version": "1.1 (VI-MOD v2)",
+    "versionCode": 1754819084,
+    "packageName": "com.norikascase",
+    "fileType": "APK",
+    "fileSizeBytes": 1370907937,
+    "minAndroid": "5.0",
+    "architectures": [
+      "arm64-v8a",
+      "armeabi-v7a",
+      "x86_64"
+    ],
+    "languages": [
+      "vi",
+      "en"
+    ],
+    "offline": true,
+    "hasAds": false,
+    "hasInAppPurchases": false,
+    "rating": null,
+    "downloads": 0,
+    "releasedAt": "2027-01-02",
+    "updatedAt": "2027-01-02",
+    "sha256": "899288bba816958caef9fb00de51a8aa53fd547007172d50503114af67c98087",
+    "sourceUrl": null,
+    "downloadLinks": [
+      {
+        "label": "Tải APK",
+        "provider": "MediaFire",
+        "url": "https://www.mediafire.com/file/bdzf010fv7gao4b/NorikasCase-1.1-VI-MOD-v2.apk/file"
+      }
+    ],
+    "changelog": [
+      {
+        "version": "1.1 (VI-MOD v2)",
+        "date": "2027-01-02",
+        "notes": [
+          "Sửa lỗi chữ nhòe trong bong bóng chat điện thoại ở v1: bỏ viền đen riêng cho bong bóng chat (nvl_dialogue), giữ cỡ chữ 32 và viền của thoại chính.",
+          "Việt hóa 12.131 chuỗi duy nhất / 14.829 lượt thay, mặc định tiếng Việt; gợi ý lựa chọn tốt nhất ★ cho 35 lựa chọn quan trọng, tắt/bật được trong menu MOD.",
+          "Menu MOD nút nhỏ kéo thả được, không tự bật: tiền, lính đánh thuê, cơ sở kinh doanh, xe, tài chính, điểm quan hệ, sức bền, qua ngày, mở thư viện cảnh, bật đường tình cảm, chuyển nhanh ngôn ngữ.",
+          "File NorikasCase-1.1-VI-MOD-v2.apk 1.370.907.937 byte, SHA-256 ghi trên trang chi tiết; cùng chứng chỉ ký với v1 nên cài đè giữ dữ liệu chơi."
+        ]
+      }
+    ],
+    "featured": true,
+    "status": "published"
+  },
+  {
     "slug": "neighbours-back-from-hell",
     "name": "Neighbours back From Hell",
     "developer": "HandyGames · Việt hóa & MOD bởi khahdihdz",

@@ -105,6 +105,14 @@ function howToPlay(game: Game): string[] {
       "Nút MOD bo tròn bán trong suốt kéo thả được: chạm để mở bảng, chỉ bật tính năng bạn muốn dùng; không tính năng nào tự bật.",
     ];
   }
+  if (game.slug === "norikas-case") {
+    return [
+      "Bấm “Tải APK” ở mục Tải xuống, tải file NorikasCase-1.1-VI-MOD-v2.apk (khoảng 1,3 GB) từ MediaFire bằng Wi-Fi rồi cài đặt; kiểm tra SHA-256 trên trang này sau khi tải.",
+      "Đang dùng bản VI-MOD v1 thì cài đè để giữ dữ liệu chơi. Nếu máy đang có bản gốc, gỡ bản gốc trước vì bản việt hóa khác chữ ký và dữ liệu lưu của bản gốc có thể mất.",
+      "Mở game là tiếng Việt mặc định. Chạm để đọc thoại, đưa ra lựa chọn (lựa chọn tốt nhất được đánh dấu ★) và quản lý tiền, kinh doanh, quan hệ giữa các chương điều tra.",
+      "Nút MOD nhỏ ở góc màn hình kéo thả được: chạm để mở bảng, chỉ bật tính năng bạn muốn dùng; không tính năng nào tự bật. Chỉ dành cho người chơi từ 18 tuổi trở lên.",
+    ];
+  }
   if (game.fileType !== "Web") {
     return [
       `Bấm nút tải ${game.fileType} ở mục Tải xuống, tải file về điện thoại Android rồi cài đặt.`,
