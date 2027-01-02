@@ -91,8 +91,8 @@ for (const game of games) {
   if (!["published", "draft"].includes(game.status)) {
     fail(slug, `status phải là "published" hoặc "draft" (đang là: ${game.status})`);
   }
-  if (!Array.isArray(game.downloadLinks) || game.downloadLinks.length === 0) {
-    fail(slug, "thiếu link tải (downloadLinks rỗng).");
+  if (!Array.isArray(game.downloadLinks)) {
+    fail(slug, "downloadLinks phải là mảng (rỗng = link tải cập nhật sau).");
   } else {
     for (const link of game.downloadLinks) {
       if (!link.label || !link.provider) fail(slug, "mỗi link tải cần label và provider.");

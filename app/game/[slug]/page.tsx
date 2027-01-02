@@ -97,6 +97,14 @@ function howToPlay(game: Game): string[] {
       "Nút MOD nhỏ ở mép màn hình kéo thả được: chạm để mở bảng, chỉ bật tính năng bạn muốn dùng; không tính năng nào tự bật.",
     ];
   }
+  if (game.slug === "neighbours-back-from-hell") {
+    return [
+      "Link tải đang được cập nhật sau tại mục Tải xuống ở đầu bài. Khi có link, tải file Neighbours-back-From-Hell-1.4-VI-MOD.apk (khoảng 1,5 GB, đã gồm dữ liệu OBB) bằng Wi-Fi rồi cài đặt; nếu máy đang có bản gốc/bản khác chữ ký, gỡ bản cũ trước vì bản việt hóa khác chữ ký và dữ liệu lưu cũ có thể mất.",
+      "Mở game, nếu giao diện đang ở ngôn ngữ khác thì vào tùy chọn ngôn ngữ và chọn Tiếng Việt.",
+      "Trong mỗi màn, quan sát thói quen của ông hàng xóm, nhặt đồ vật quanh nhà, bày trò nghịch ở các điểm tương tác rồi trốn vào tủ/điểm ẩn nấp trước khi ông ta quay lại; bị tóm sẽ mất mạng.",
+      "Nút MOD bo tròn bán trong suốt kéo thả được: chạm để mở bảng, chỉ bật tính năng bạn muốn dùng; không tính năng nào tự bật.",
+    ];
+  }
   if (game.fileType !== "Web") {
     return [
       `Bấm nút tải ${game.fileType} ở mục Tải xuống, tải file về điện thoại Android rồi cài đặt.`,
@@ -223,6 +231,17 @@ export default async function GameDetailPage({
             : `Phiên bản ${game.version} · ${formatSize(game.fileSizeBytes)} · ${game.fileType} cho Android ${game.minAndroid} trở lên. Kiểm tra SHA-256 bên dưới sau khi tải.`}
         </p>
         <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+          {game.downloadLinks.length === 0 && !isWeb && (
+            <div
+              aria-disabled="true"
+              className="flex min-h-14 flex-col items-center justify-center rounded-xl border border-dashed border-line bg-surface2 px-4 py-3 text-center font-bold text-muted sm:col-span-2"
+            >
+              <span>Link tải cập nhật sau</span>
+              <span className="text-xs font-medium opacity-80">
+                Bài đăng đã lên kèm ảnh màn hình, link {game.fileType} sẽ bổ sung ngay tại đây khi sẵn sàng
+              </span>
+            </div>
+          )}
           {game.downloadLinks.map((link, i) => (
             <a
               key={`${link.provider}-${i}`}

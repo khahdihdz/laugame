@@ -61,7 +61,11 @@ export default function GameCard({ game }: { game: Game }) {
           aria-label={isWeb ? `Chơi ngay ${game.name}` : `Tải ${game.fileType} ${game.name}`}
           className="flex min-h-11 w-full items-center justify-center whitespace-nowrap rounded-full bg-accent px-2 text-sm font-bold text-accentink transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
-          {isWeb ? "Chơi ngay" : `Tải ${game.fileType}`}
+          {isWeb
+            ? "Chơi ngay"
+            : game.downloadLinks.length === 0
+              ? "Link cập nhật sau"
+              : `Tải ${game.fileType}`}
         </Link>
       </div>
     </article>
